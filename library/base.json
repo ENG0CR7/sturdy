@@ -1,0 +1,135 @@
+{
+  "themeSettings": {
+    "romantic": {
+      "colors": {
+        "bg": "#fff1f4",
+        "accent": "#b85d78",
+        "primary": "#e7a7b8",
+        "text": "#492d37"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 34,
+        "scale": 1.04,
+        "spacing": 36,
+        "width": 620,
+        "font": "amiri"
+      }
+    },
+    "modern": {
+      "colors": {
+        "bg": "#f4f3ef",
+        "accent": "#9b765e",
+        "primary": "#b9a18d",
+        "text": "#282725"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 18,
+        "scale": 1,
+        "spacing": 42,
+        "width": 820,
+        "font": "tajawal"
+      }
+    },
+    "night": {
+      "colors": {
+        "bg": "#0b1224",
+        "accent": "#e9c978",
+        "primary": "#7185d8",
+        "text": "#edf1ff"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 22,
+        "scale": 1.03,
+        "spacing": 36,
+        "width": 680,
+        "font": "amiri"
+      }
+    },
+    "y2k": {
+      "colors": {
+        "bg": "#17152b",
+        "accent": "#65f5dc",
+        "primary": "#c78bff",
+        "text": "#f7efff"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 30,
+        "scale": 1.06,
+        "spacing": 34,
+        "width": 700,
+        "font": "tajawal"
+      }
+    },
+    "editorial": {
+      "colors": {
+        "bg": "#fffaf2",
+        "accent": "#ef654f",
+        "primary": "#252525",
+        "text": "#24211f"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 5,
+        "scale": 1.05,
+        "spacing": 44,
+        "width": 780,
+        "font": "tajawal"
+      }
+    },
+    "scrapbook": {
+      "colors": {
+        "bg": "#f8edf2",
+        "accent": "#9879b5",
+        "primary": "#d99ab2",
+        "text": "#493d50"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 26,
+        "scale": 1.03,
+        "spacing": 34,
+        "width": 650,
+        "font": "cairo"
+      }
+    },
+    "moon": {
+      "colors": {
+        "bg": "#080f24",
+        "accent": "#d8c8ff",
+        "primary": "#79a7d8",
+        "text": "#f2efff"
+      },
+      "backgroundImage": "",
+      "design": {
+        "radius": 30,
+        "scale": 1.04,
+        "spacing": 32,
+        "width": 690,
+        "font": "amiri"
+      }
+    }
+  },
+  "themeSettingsVersion": 1,
+  "countdownEnabled": false,
+  "countdownTarget": "2026-12-29T15:24:00.000Z",
+  "countdownMessage": "استنى شوية... الرسالة جاية 💗",
+  "congratsText": "عقبال إمضتك في كتب الكتاب",
+  "backgroundImage": "",
+  "final": {
+    "title": "قبل ما تقفلي، اكتبيلي أي حاجة 💗",
+    "prompt": "كلامك هيوصلني على طول.",
+    "placeholder": "اكتبي هنا...",
+    "button": "ابعت 💌",
+    "thanks": "شكراً يا N 💗",
+    "emptyError": "لسه مكتبتيش حاجة 🥺"
+  },
+  "continuePrompt": "اكتبي حاجة عشان تكملي 💕",
+  "continueButton": "كملي 💕",
+  "continueEmptyError": "اكتبي حاجة الأول 🥺",
+  "typingSpeed": 85,
+  "whatsappNumber": ""
+}
