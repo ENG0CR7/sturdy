@@ -49,3 +49,18 @@ That is the only case that touches the template.
 `/workspace/reel/drive.js` takes a page slug, display URL, password and two
 reply lines and renders the vertical reel with the URL typing, password gate,
 letter typing, reply box and the ENG. MOHAREB end card.
+
+## Order pages
+
+The same design files build the public order pages:
+
+```
+library/order.tmpl        the order page: brand, pitch, one WhatsApp button.
+                          No letter, no price, no name.
+library/build_orders.py   variants + base.json + order.tmpl -> <slug>/index.html
+```
+
+`python3 library/build_orders.py` rewrites all sixteen `demo*/index.html` as
+order pages, each keeping its design's palette, font, radius, spacing and
+entrance motion. `library/build.py` is the letter version, used only when a
+real order comes in and the page is rebuilt for one person.

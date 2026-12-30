@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENG. MOHAREB — صفحة رسالة مخصوصة</title>
+<meta name="description" content="صفحة رسالة حب مخصوصة: اسمها، كلمة سر، رسالة بتتكتب قدام عينها، وأغنية، وردّها بيوصلك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fff5f0;
+    --accent: #a8324a;
+    --primary: #e0a2a8;
+    --text: #3a1f26;
+    --radius: 6px;
+    --spacing: 40px;
+    --maxw: 580px;
+    --font: 'Cairo', 'Segoe UI', sans-serif;
+    --wa: #25d366;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:var(--bg);
+    background-image:radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 58%);
+    color:var(--text);
+    font-family:var(--font);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:26px 18px 34px;
+  }
+  .card{
+    width:100%;max-width:min(var(--maxw), 520px);
+    background:color-mix(in srgb, var(--bg) 84%, #ffffff 16%);
+    border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius:var(--radius);
+    padding:calc(var(--spacing) * 0.9) calc(var(--spacing) * 0.8);
+    text-align:center;
+    box-shadow:0 22px 60px color-mix(in srgb, var(--accent) 16%, transparent);
+    animation:mvSlide 1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes mvRise{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+  @keyframes mvZoom{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:none}}
+  @keyframes mvSlide{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+  @keyframes mvTilt{from{opacity:0;transform:rotate(-1.6deg) translateY(26px)}to{opacity:1;transform:none}}
+  .seal{
+    width:64px;height:64px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--accent);color:var(--accent);
+    font-family:Georgia,serif;font-size:27px;
+    background:color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  .brand{
+    font-family:'Reem Kufi',var(--font);font-size:.72rem;letter-spacing:5px;
+    color:var(--accent);margin-bottom:calc(var(--spacing) * .55);
+  }
+  h1{
+    font-size:1.62rem;line-height:1.5;margin:0 0 12px;font-weight:700;color:var(--text);
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{
+    font-size:1.02rem;line-height:1.9;margin:0 0 calc(var(--spacing) * .6);
+    color:color-mix(in srgb, var(--text) 86%, transparent);
+  }
+  ul{list-style:none;margin:0 0 calc(var(--spacing) * .75);padding:0;text-align:right}
+  li{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:.98rem;line-height:1.8;padding:9px 0;
+    border-top:1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  li:first-child{border-top:0}
+  li b{color:var(--accent);font-weight:700;flex:0 0 auto}
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;padding:17px 20px;border-radius:calc(var(--radius) * .55);
+    background:var(--wa);color:#04231a;text-decoration:none;
+    font-family:var(--font);font-weight:700;font-size:1.12rem;
+    box-shadow:0 12px 30px rgba(37,211,102,.28);
+  }
+  .cta svg{width:21px;height:21px;fill:#04231a;flex:0 0 auto}
+  .num{
+    margin-top:14px;font-family:-apple-system,Segoe UI,sans-serif;
+    font-size:.86rem;letter-spacing:1px;direction:ltr;
+    color:color-mix(in srgb, var(--text) 62%, transparent);
+  }
+  .foot{
+    margin-top:calc(var(--spacing) * .5);font-size:.72rem;letter-spacing:2px;
+    color:color-mix(in srgb, var(--text) 45%, transparent);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="seal">M</div>
+    <div class="brand">ENG. MOHAREB</div>
+    <h1>من أول مرة، <em>لآخر مرة</em></h1>
+    <p class="lead">صفحة بتتعمل مخصوص لشخص واحد: اسمها، وكلمة سر، ورسالة بتتكتب قدام عينها، ومعاها أغنية، وسؤال بترد عليه، وردّها بيوصلك إنت.</p>
+    <ul>
+      <li><b>✦</b><span>اسمها في أول الصفحة، وكلمة سر تفتحها هي بس.</span></li>
+      <li><b>✦</b><span>رسالة بتتكتب قدام عينها حرف حرف، ومعاها أغنية.</span></li>
+      <li><b>✦</b><span>سؤال في الآخر، وردّها بيوصلك إنت على طول.</span></li>
+    </ul>
+    <a class="cta" href="https://wa.me/201558435174" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg>
+      اطلب من هنا
+    </a>
+    <div class="num">01558435174</div>
+    <div class="foot">صفحة بتتعمل مخصوص لشخص واحد</div>
+  </main>
+</body>
+</html>
