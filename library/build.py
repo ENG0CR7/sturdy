@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TEMPLATE = os.path.join(HERE, "template", "index.html")
+TEMPLATE = os.path.join(HERE, "template", "page.tmpl")
 BASE = os.path.join(HERE, "base.json")
 VARIANTS = os.path.join(HERE, "variants")
 MARKER = "const DEFAULT_CONFIG = __VARIANT_CONFIG__;\n"
