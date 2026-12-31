@@ -6,6 +6,7 @@
   var ENDPOINT = 'https://flowform.to/' + ['abokamalmostafa', '555', '@gmail', '.com'].join('');
   var MAILTO   = ['abokamalmostafa', '555', '@gmail', '.com'].join('');
   var PAY_NUMBER = '01159691190';
+  var PAY_WA = '201159691190';
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -221,8 +222,18 @@
       'المناسبة: ' + answers.occasion,
       'الباقة: ' + answers.package,
       'الرد على: ' + answers.channel + ' — ' + answers.contact,
-      'صورة التحويل: لسه موصلتش — مطلوب من العميل يبعتها على ' + MAILTO,
+      'صورة التحويل: لسه موصلتش — مطلوب من العميل يبعتها على واتساب ' + PAY_NUMBER,
       'صفحة الطلب: ' + PAGE_URL
+    ].join('\n');
+  }
+
+  function waText() {
+    return [
+      'صورة تحويل — طلب صفحة ENG. MOHAREB',
+      'التصميم: ' + answers.design,
+      'الاسم: ' + answers.name,
+      'الباقة: ' + answers.package,
+      'المبلغ: ' + payAmount()
     ].join('\n');
   }
 
@@ -261,22 +272,13 @@
     num.appendChild(cp);
     box.appendChild(num);
 
-    box.appendChild(el('div', 'oc-pay-note', 'بعد التحويل ابعتلنا صورة التحويل هنا، واللينك بيوصلك بعد التأكيد.'));
-    box.appendChild(el('div', 'oc-pay-note', 'صورة التحويل بتتبعت على ' + MAILTO + ' — واللينك مش بيتبعت غير بعد ما نتأكد من التحويل والصورة.'));
+    box.appendChild(el('div', 'oc-pay-note', 'بعد التحويل ابعت صورة التحويل على واتساب على نفس الرقم، واللينك بيوصلك بعد التأكيد.'));
 
-    var mailBtn = el('button', 'oc-copy oc-pay-mail', 'ابعت صورة التحويل على الإيميل');
-    mailBtn.type = 'button';
-    mailBtn.addEventListener('click', function () {
-      var subj = 'صورة تحويل — ' + answers.design + ' — ' + answers.name;
-      var body = ['صورة التحويل في المرفقات.', '',
-        'التصميم: ' + answers.design,
-        'اسم صاحب الصفحة: ' + answers.name,
-        'الباقة: ' + answers.package,
-        'المبلغ: ' + payAmount(),
-        'الرد على: ' + answers.channel + ' — ' + answers.contact].join('\n');
-      window.location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    });
-    box.appendChild(mailBtn);
+    var wa = el('a', 'oc-copy oc-pay-mail', 'ابعت صورة التحويل على واتساب');
+    wa.href = 'https://wa.me/' + PAY_WA + '?text=' + encodeURIComponent(waText());
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    box.appendChild(wa);
     logBox.appendChild(box); scrollDown();
   }
 
@@ -295,7 +297,7 @@
     fd.set('المناسبة: ', answers.occasion);
     fd.set('الباقة: ', answers.package);
     fd.set('الرد على: ', answers.channel + ' — ' + answers.contact);
-    fd.set('صورة التحويل: ', 'لسه موصلتش — مطلوب من العميل يبعتها على ' + MAILTO);
+    fd.set('صورة التحويل: ', 'لسه موصلتش — مطلوب من العميل يبعتها على واتساب ' + PAY_NUMBER);
     fd.set('صفحة الطلب: ', PAGE_URL);
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
     fd.set('_gotcha', '');
