@@ -152,3 +152,54 @@ a.oc-page-link:hover{text-decoration:underline}
 .oc-pack-name{font-size:.82rem;color:#e9c978;font-weight:700}
 .oc-pack-line{font-size:.78rem;line-height:1.65;color:rgba(237,241,255,.8)}
 .oc-pay-imp{font-size:.78rem;font-weight:700;color:#f6ecd2;background:rgba(233,201,120,.12);border:1px solid rgba(233,201,120,.3);border-radius:9px;padding:8px 10px;line-height:1.6}
+
+/* ---------- builder: date, photos, live preview ---------- */
+.oc-date{font-family:inherit;font-size:.9rem;color:#edf1ff;background:rgba(4,8,20,.55);
+  border:1px solid rgba(233,201,120,.45);border-radius:11px;padding:11px;width:100%}
+.oc-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.oc-thumb{position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(233,201,120,.35);aspect-ratio:1}
+.oc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.oc-thumb-x{position:absolute;top:2px;left:2px;width:20px;height:20px;border:0;border-radius:50%;
+  background:rgba(4,8,20,.75);color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
+
+.oc-pv{position:fixed;inset:0;z-index:2147483002;background:#05080f;overflow-y:auto;
+  -webkit-overflow-scrolling:touch;padding:0 0 30px;direction:rtl;font-family:'Cairo','Segoe UI',sans-serif}
+.oc-pv-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;background:rgba(5,8,15,.94);border-bottom:1px solid rgba(233,201,120,.2)}
+.oc-pv-bar b{font-size:.8rem;letter-spacing:2px;color:#e9c978}
+.oc-pv-back{border:1px solid rgba(233,201,120,.5);background:rgba(233,201,120,.12);color:#f6ecd2;
+  border-radius:999px;padding:8px 14px;font-family:inherit;font-size:.8rem;cursor:pointer}
+.oc-pv-card{margin:16px auto 0;width:calc(100% - 32px);max-width:420px;background:var(--pv-bg);color:var(--pv-text);
+  border-radius:24px;padding:26px 20px 22px;text-align:center;font-family:var(--pv-font);
+  border:1px solid color-mix(in srgb, var(--pv-accent) 34%, transparent);
+  box-shadow:0 22px 60px color-mix(in srgb, var(--pv-accent) 18%, transparent);
+  background-image:radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--pv-accent) 24%, transparent) 0%, transparent 58%)}
+.oc-pv-seal{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--pv-accent);color:var(--pv-accent);font-family:Georgia,serif;font-size:25px;
+  background:color-mix(in srgb, var(--pv-accent) 10%, transparent)}
+.oc-pv-brand{font-family:'Reem Kufi',var(--pv-font);font-size:.64rem;letter-spacing:5px;color:var(--pv-accent);margin-bottom:16px}
+.oc-pv-h{font-size:1.45rem;line-height:1.5;margin:0 0 12px;font-weight:700}
+.oc-pv-h em{font-style:normal;color:var(--pv-accent)}
+.oc-pv-msg{font-size:.99rem;line-height:2;margin:0 0 18px;white-space:pre-wrap;word-break:break-word;opacity:.92}
+.oc-pv-count{border:1px solid color-mix(in srgb, var(--pv-accent) 40%, transparent);border-radius:16px;
+  padding:14px 10px;margin:0 0 16px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:color-mix(in srgb, var(--pv-accent) 10%, transparent)}
+.oc-pv-count b{font-size:2rem;line-height:1;color:var(--pv-accent);font-weight:700}
+.oc-pv-count span{font-size:.8rem;opacity:.8}
+.oc-pv-count small{font-size:.7rem;opacity:.6}
+.oc-pv-count i{font-style:normal;font-size:.66rem;opacity:.55;margin-top:4px}
+.oc-pv-song{display:flex;flex-wrap:wrap;align-items:center;gap:10px;text-align:right;
+  border-top:1px solid color-mix(in srgb, var(--pv-accent) 22%, transparent);padding-top:14px;margin-top:6px}
+.oc-pv-song-ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--pv-accent);color:var(--pv-accent);flex:0 0 auto}
+.oc-pv-song-meta{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.oc-pv-song-meta b{font-size:.85rem}
+.oc-pv-song-meta small{font-size:.7rem;opacity:.6;word-break:break-all}
+.oc-pv-song-link{color:var(--pv-accent);font-size:.78rem;text-decoration:none;border-bottom:1px dotted currentColor}
+.oc-pv-song audio{width:100%;margin-top:8px}
+.oc-pv-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 6px}
+.oc-pv-photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;
+  border:1px solid color-mix(in srgb, var(--pv-accent) 30%, transparent)}
+.oc-pv-occ{display:inline-block;margin:14px auto 0;font-size:.72rem;padding:6px 12px;border-radius:999px;
+  border:1px solid color-mix(in srgb, var(--pv-accent) 45%, transparent);color:var(--pv-accent)}
+.oc-pv-foot{margin-top:16px;font-size:.64rem;letter-spacing:2px;opacity:.45}

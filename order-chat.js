@@ -10,9 +10,34 @@
   /* Transfer-screenshot upload. Set endpoint to a free anonymous host that expires files on its
      own (uguu.se style, no account). While it is empty the chat skips the upload step and the
      order email carries no screenshot line. */
-  var UPLOAD = { endpoint: 'https://qu.ax/upload', field: 'files[]', expiry: '1', ttl: '24h' };
+  /* Asset upload (transfer screenshot, song, photos). Needs a host that allows browser uploads
+     from this page (CORS) and expires files on its own. Empty endpoint = uploads off: the chat
+     then asks for a song link and the customer writes the order code in the transfer note. */
+  var UPLOAD = { endpoint: '', field: 'files[]', expiry: '', ttl: '', maxMB: 12 };
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
+  var PALETTE = {
+    'وردي دافي':      { bg:'#fff1f4', accent:'#b85d78', primary:'#e7a7b8', font:"'Amiri', Georgia, serif", dark:false },
+    'نص الليل':       { bg:'#0b1224', accent:'#e9c978', primary:'#7185d8', font:"'Amiri', Georgia, serif", dark:true },
+    'تحت القمر':      { bg:'#080f24', accent:'#d8c8ff', primary:'#79a7d8', font:"'Amiri', Georgia, serif", dark:true },
+    'قبل ما تنامي':   { bg:'#0a0f1e', accent:'#b8c6ff', primary:'#4a5c9e', font:"'Tajawal', 'Segoe UI', sans-serif", dark:true },
+    'أمنية ونجمة':    { bg:'#0a0a1f', accent:'#cbb8ff', primary:'#6a7bd8', font:"'Cairo', 'Segoe UI', sans-serif", dark:true },
+    'ليلة مطر':       { bg:'#071a1c', accent:'#d9b06a', primary:'#3f7d7a', font:"'Amiri', Georgia, serif", dark:true },
+    'صباح الخير':     { bg:'#fff8ef', accent:'#d98c4a', primary:'#f0c48a', font:"'Tajawal', 'Segoe UI', sans-serif", dark:false },
+    'أول مرة':        { bg:'#fff5f0', accent:'#a8324a', primary:'#e0a2a8', font:"'Cairo', 'Segoe UI', sans-serif", dark:false },
+    'مودرن هادي':     { bg:'#f4f3ef', accent:'#9b765e', primary:'#b9a18d', font:"'Tajawal', 'Segoe UI', sans-serif", dark:false },
+    'ورق مجلة':       { bg:'#fffaf2', accent:'#ef654f', primary:'#252525', font:"'Amiri', Georgia, serif", dark:false },
+    'غلاف مجلة':      { bg:'#ffffff', accent:'#111111', primary:'#777777', font:"'Tajawal', 'Segoe UI', sans-serif", dark:false },
+    'خطة مرتبة':      { bg:'#f2efe6', accent:'#6b7d4f', primary:'#9aa87c', font:"'Amiri', Georgia, serif", dark:false },
+    'تذكرتين':        { bg:'#f3efe2', accent:'#b06a3b', primary:'#d9a86c', font:"'Amiri', Georgia, serif", dark:false },
+    'دفتر صغير':      { bg:'#f8edf2', accent:'#9879b5', primary:'#d99ab2', font:"'Cairo', 'Segoe UI', sans-serif", dark:false },
+    '١٦٠ حرف':        { bg:'#101820', accent:'#7bf1a8', primary:'#3fa9f5', font:"'Cairo', 'Segoe UI', sans-serif", dark:true },
+    'أيام الكاسيت':   { bg:'#17152b', accent:'#65f5dc', primary:'#c78bff', font:"'Tajawal', 'Segoe UI', sans-serif", dark:true }
+  };
+  function palOf(name) {
+    return PALETTE[name] || { bg:'#0b1224', accent:'#e9c978', primary:'#7185d8', font:"'Amiri', Georgia, serif", dark:true };
+  }
+
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
   var PACKAGES = [
     { name: 'أساسي — ١٥٠ جنيه', reply: false, desc: [
@@ -44,7 +69,7 @@
   var PAGE_URL = location.origin + location.pathname;
 
   var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
-  var answers = { design: '', name: '', message: '', occasion: '', package: '', replyTo: '', code: '', receipt: '' };
+  var answers = { design: '', from: '', name: '', message: '', occasion: '', package: '', replyTo: '', code: '', receipt: '', startDate: '', song: null, photos: [] };
   var pending = null;      // {resolve, kind, opts}
   var busy = false, finished = false, built = false;
 
@@ -157,6 +182,12 @@
       answers.replyTo = '';
     }
 
+    await bot('اسمك إنت إيه؟ بيتكتب إن الصفحة منك.');
+    do {
+      answers.from = (await askText({ placeholder: 'مثلاً: محمد' })).trim();
+      if (answers.from.length < 2) await reject('اكتب اسمك من فضلك');
+    } while (answers.from.length < 2);
+
     await bot('الصفحة لمين؟ اكتب اسم اللي بتحبه 💛');
     do {
       answers.name = (await askText({ placeholder: 'مثلاً: سارة' })).trim();
@@ -179,6 +210,26 @@
     }
     setStep(5);
 
+    await bot('أغنية الصفحة 🎵 ارفع ملف mp3 أو m4a، أو الصق لينك يوتيوب أو سبوتيفاي في الرسالة تحت.');
+    answers.song = await askSong();
+    while (answers.song && answers.song.kind === 'link' && !/^https?:\/\/\S+$/i.test(answers.song.url || '')) {
+      await bot('اللينك مش شكله صح. الصق اللينك كامل يبدأ بـ https://');
+      answers.song = await askSong();
+    }
+
+    if (UPLOAD.endpoint) {
+      await bot('صور مع بعض؟ تقدر تضيف لحد ٦ صور للصفحة (اختياري).');
+      answers.photos = await askPhotos();
+    } else {
+      answers.photos = [];
+    }
+
+    await bot('تاريخ حبكم بدأ إمتى؟ الصفحة هتعرض عدّاد بيفضل يزيد كل يوم من التاريخ ده.');
+    answers.startDate = await askDate();
+
+    await bot('جاهزة 👀 شوف المعاينة الأول، وبعدين نبعت الطلب.');
+    await showPreview();
+
     await bot('تمام، دي خلاصة طلبك 👇');
     var action = await showSummary();
     if (action === 'edit') return runFlow();
@@ -196,8 +247,12 @@
   function showSummary() {
     return new Promise(function (resolve) {
       var card = el('div', 'oc-summary');
-      [['التصميم', answers.design], ['اسم صاحب الصفحة', answers.name], ['الرسالة', answers.message],
-       ['المناسبة', answers.occasion], ['الباقة', answers.package]]
+      [['التصميم', answers.design], ['اسمك', answers.from], ['اسم صاحب الصفحة', answers.name],
+       ['الرسالة', answers.message], ['المناسبة', answers.occasion],
+       ['بداية الحب', arDate(answers.startDate) + ' — ' + counterParts(answers.startDate).days + ' يوم'],
+       ['الأغنية', songLine()],
+       ['الصور', answers.photos && answers.photos.length ? answers.photos.length + ' صور' : 'من غير صور'],
+       ['الباقة', answers.package]]
         .concat(answers.replyTo ? [['للرد', answers.replyTo]] : [])
         .forEach(function (row) {
           var r = el('div', 'oc-row');
@@ -209,9 +264,11 @@
       var actions = el('div', 'oc-actions');
       var go = el('button', 'oc-go', 'ابعت الطلب');
       go.type = 'button';
+      var look = el('button', 'oc-again', 'شوف المعاينة');
+      look.type = 'button';
       var again = el('button', 'oc-again', 'تعديل');
       again.type = 'button';
-      actions.appendChild(go); actions.appendChild(again);
+      actions.appendChild(go); actions.appendChild(look); actions.appendChild(again);
       card.appendChild(actions);
       logBox.appendChild(card); scrollDown();
 
@@ -224,9 +281,10 @@
         me('ابعت الطلب');
         resolve('send');
       });
+      look.addEventListener('click', function () { showPreview(); });
       again.addEventListener('click', function () {
         card.removeChild(actions);
-        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.replyTo = ''; answers.code = ''; answers.receipt = '';
+        answers.from = ''; answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.replyTo = ''; answers.code = ''; answers.receipt = ''; answers.startDate = ''; answers.song = null; answers.photos = [];
         logBox.removeChild(card);
         resolve('edit');
       });
@@ -239,9 +297,13 @@
       'كود الطلب: ' + answers.code,
       'المبلغ: ' + payAmount(),
       'التصميم: ' + answers.design,
+      'اسمك: ' + answers.from,
       'اسم صاحب الصفحة: ' + answers.name,
       'الرسالة: ' + answers.message,
       'المناسبة: ' + answers.occasion,
+      'تاريخ البداية: ' + answers.startDate + ' (' + counterParts(answers.startDate).days + ' يوم)',
+      'الأغنية: ' + songLine(),
+      (answers.photos && answers.photos.length ? 'الصور (' + answers.photos.length + '): ' + answers.photos.join(' | ') : null),
       'الباقة: ' + answers.package,
       (answers.replyTo ? 'للرد: ' + answers.replyTo : null),
       (answers.receipt ? 'صورة التحويل: ' + answers.receipt : null),
@@ -346,7 +408,7 @@
     logBox.appendChild(box); scrollDown();
   }
 
-  function uploadImage(file) {
+  function uploadFile(file) {
     var body = new FormData();
     body.append(UPLOAD.field, file, file.name || 'transfer.png');
     if (UPLOAD.expiry) body.append('expiry', UPLOAD.expiry);
@@ -384,7 +446,7 @@
         if (!input.files || !input.files[0]) { status.textContent = 'اختار الصورة الأول'; return; }
         go.disabled = true; skip.disabled = true;
         status.textContent = 'بنرفع الصورة…';
-        uploadImage(input.files[0]).then(function (url) {
+        uploadFile(input.files[0]).then(function (url) {
           if (url) {
             status.textContent = 'وصلت الصورة ✓';
             wrap.parentNode && wrap.parentNode.removeChild(wrap);
@@ -404,6 +466,233 @@
     else await bot('صورة التحويل مش اترفعت. اكتب كود الطلب (' + answers.code + ') في خانة الملاحظات في التحويل عشان نعرف طلبك.');
   }
 
+  /* ---------- builder widgets ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoDate(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function arDate(iso) {
+    try { return new Date(iso + 'T00:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return iso; }
+  }
+  function counterParts(iso) {
+    var start = new Date(iso + 'T00:00:00');
+    var ms = Date.now() - start.getTime();
+    if (!(ms > 0)) ms = 0;
+    return { days: Math.floor(ms / 86400000), hours: Math.floor(ms % 86400000 / 3600000), mins: Math.floor(ms % 3600000 / 60000) };
+  }
+  function daysLine(iso) {
+    var c = counterParts(iso);
+    return c.days + ' يوم و' + c.hours + ' ساعة و' + c.mins + ' دقيقة';
+  }
+
+  function songLine() {
+    if (!answers.song) return 'من غير أغنية';
+    if (answers.song.kind === 'upload') return (answers.song.name || 'ملف مرفوع') + ' — ' + answers.song.url;
+    return answers.song.url;
+  }
+
+  function askSong() {
+    return new Promise(function (resolve) {
+      var done = false;
+      var wrap = el('div', 'oc-upload');
+      function finish(v) {
+        if (done) return;
+        done = true;
+        if (pending && pending.kind === 'text') pending = null;
+        wrap.parentNode && wrap.parentNode.removeChild(wrap);
+        resolve(v);
+      }
+      if (UPLOAD.endpoint) {
+        var input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'audio/mpeg,audio/mp4,.mp3,.m4a,audio/*';
+        input.className = 'oc-file';
+        var go = el('button', 'oc-copy oc-pay-mail', 'ارفع الأغنية');
+        go.type = 'button';
+        var status = el('div', 'oc-pay-note', '');
+        wrap.appendChild(input); wrap.appendChild(go); wrap.appendChild(status);
+        go.addEventListener('click', function () {
+          var f = input.files && input.files[0];
+          if (!f) { status.textContent = 'اختار ملف الأغنية الأول'; return; }
+          if (f.size > UPLOAD.maxMB * 1024 * 1024) { status.textContent = 'الملف أكبر من ' + UPLOAD.maxMB + ' ميجا. جرّب ملف أصغر أو لينك.'; return; }
+          go.disabled = true;
+          status.textContent = 'بنرفع الأغنية… استنى شوية';
+          uploadFile(f).then(function (url) {
+            if (url) { status.textContent = 'وصلت الأغنية ✓'; finish({ kind: 'upload', url: url, name: f.name }); }
+            else { status.textContent = 'الأغنية مش رضيت تترفع. جرّب ملف أصغر، أو الصق لينك يوتيوب/سبوتيفاي في الرسالة.'; go.disabled = false; }
+          });
+        });
+      }
+      logBox.appendChild(wrap); scrollDown();
+      pending = { kind: 'text', opts: { placeholder: 'الصق لينك يوتيوب أو سبوتيفاي…' }, resolve: function (v) { finish({ kind: 'link', url: v }); } };
+      field.value = ''; field.style.height = '';
+      field.disabled = false; sendBtn.disabled = false;
+      field.placeholder = 'الصق لينك يوتيوب أو سبوتيفاي…';
+      setTimeout(function () { try { field.focus(); } catch (e) {} }, 60);
+    });
+  }
+
+  function askPhotos() {
+    return new Promise(function (resolve) {
+      var urls = [];
+      var wrap = el('div', 'oc-upload');
+      var input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*'; input.multiple = true; input.className = 'oc-file';
+      var go = el('button', 'oc-copy oc-pay-mail', 'ارفع الصور');
+      go.type = 'button';
+      var done = el('button', 'oc-copy', 'كمّل من غير صور');
+      done.type = 'button';
+      var status = el('div', 'oc-pay-note', '');
+      var thumbs = el('div', 'oc-thumbs');
+      wrap.appendChild(input); wrap.appendChild(go); wrap.appendChild(thumbs); wrap.appendChild(done); wrap.appendChild(status);
+      logBox.appendChild(wrap); scrollDown();
+      field.disabled = true; sendBtn.disabled = true; field.placeholder = 'ارفع الصور من فوق ☝️';
+
+      function render() {
+        thumbs.innerHTML = '';
+        urls.forEach(function (u, i) {
+          var t = el('div', 'oc-thumb');
+          var im = document.createElement('img'); im.src = u; im.alt = '';
+          var x = el('button', 'oc-thumb-x', '×'); x.type = 'button';
+          x.addEventListener('click', function () { urls.splice(i, 1); render(); });
+          t.appendChild(im); t.appendChild(x); thumbs.appendChild(t);
+        });
+        done.textContent = urls.length ? 'خلصت (' + urls.length + ' صور)' : 'كمّل من غير صور';
+      }
+      render();
+
+      go.addEventListener('click', async function () {
+        var files = input.files ? Array.prototype.slice.call(input.files) : [];
+        if (!files.length) { status.textContent = 'اختار الصور الأول'; return; }
+        var room = 6 - urls.length;
+        if (room <= 0) { status.textContent = 'الحد ٦ صور'; return; }
+        files = files.slice(0, room);
+        go.disabled = true;
+        for (var i = 0; i < files.length; i++) {
+          status.textContent = 'بنرفع صورة ' + (i + 1) + ' من ' + files.length + '…';
+          var u = await uploadFile(files[i]);
+          if (u) { urls.push(u); render(); }
+          else { status.textContent = 'صورة مش رضيت تترفع. جرّب صورة تانية.'; }
+        }
+        input.value = '';
+        go.disabled = false;
+        if (urls.length) status.textContent = 'وصلت ' + urls.length + ' صورة ✓';
+      });
+      done.addEventListener('click', function () {
+        wrap.parentNode && wrap.parentNode.removeChild(wrap);
+        resolve(urls.slice());
+      });
+    });
+  }
+
+  function askDate() {
+    return new Promise(function (resolve) {
+      var wrap = el('div', 'oc-upload');
+      var input = document.createElement('input');
+      input.type = 'date'; input.className = 'oc-date';
+      input.min = '1950-01-01';
+      input.max = isoDate(new Date());
+      var go = el('button', 'oc-copy oc-pay-mail', 'تمام');
+      go.type = 'button';
+      var status = el('div', 'oc-pay-note', '');
+      wrap.appendChild(input); wrap.appendChild(go); wrap.appendChild(status);
+      logBox.appendChild(wrap); scrollDown();
+      field.disabled = true; sendBtn.disabled = true; field.placeholder = 'اختار التاريخ من فوق ☝️';
+      go.addEventListener('click', function () {
+        var v = (input.value || '').trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) { status.textContent = 'اختار التاريخ الأول'; return; }
+        if (new Date(v + 'T00:00:00').getTime() > Date.now()) { status.textContent = 'التاريخ لازم يكون في الماضي'; return; }
+        wrap.parentNode && wrap.parentNode.removeChild(wrap);
+        resolve(v);
+      });
+    });
+  }
+
+  var previewTimer = null;
+  function showPreview() {
+    return new Promise(function (resolve) {
+      var pal = palOf(answers.design);
+      var pv = el('div', 'oc-pv');
+      pv.style.setProperty('--pv-bg', pal.bg);
+      pv.style.setProperty('--pv-accent', pal.accent);
+      pv.style.setProperty('--pv-primary', pal.primary);
+      pv.style.setProperty('--pv-font', pal.font);
+      pv.style.setProperty('--pv-text', pal.dark ? '#eef2ff' : '#1d2230');
+
+      var bar = el('div', 'oc-pv-bar');
+      bar.appendChild(el('b', '', 'معاينة الصفحة'));
+      var back = el('button', 'oc-pv-back', 'رجوع للطلب');
+      back.type = 'button';
+      bar.appendChild(back);
+      pv.appendChild(bar);
+
+      var card = el('div', 'oc-pv-card');
+      card.appendChild(el('div', 'oc-pv-seal', 'M'));
+      card.appendChild(el('div', 'oc-pv-brand', 'ENG. MOHAREB'));
+      var h = el('h2', 'oc-pv-h');
+      h.appendChild(el('span', '', 'إلى '));
+      h.appendChild(el('em', '', answers.name));
+      card.appendChild(h);
+      card.appendChild(el('p', 'oc-pv-msg', answers.message));
+
+      var counter = el('div', 'oc-pv-count');
+      var num = el('b', '', '0');
+      counter.appendChild(num);
+      counter.appendChild(el('span', '', 'يوم'));
+      counter.appendChild(el('small', '', 'من ' + arDate(answers.startDate)));
+      var live = el('i', '', '');
+      counter.appendChild(live);
+      card.appendChild(counter);
+
+      if (answers.song) {
+        var song = el('div', 'oc-pv-song');
+        song.appendChild(el('span', 'oc-pv-song-ico', '♪'));
+        var meta = el('div', 'oc-pv-song-meta');
+        meta.appendChild(el('b', '', 'أغنية الصفحة'));
+        if (answers.song.kind === 'upload') {
+          meta.appendChild(el('small', '', answers.song.name || 'ملف مرفوع'));
+          var au = document.createElement('audio');
+          au.controls = true; au.preload = 'none'; au.src = answers.song.url;
+          song.appendChild(meta); song.appendChild(au);
+        } else {
+          meta.appendChild(el('small', '', 'لينك'));
+          var a = el('a', 'oc-pv-song-link', 'افتح الأغنية');
+          a.href = answers.song.url; a.target = '_blank'; a.rel = 'noopener';
+          meta.appendChild(a);
+          song.appendChild(meta);
+        }
+        card.appendChild(song);
+      }
+
+      if (answers.photos && answers.photos.length) {
+        var grid = el('div', 'oc-pv-photos');
+        answers.photos.forEach(function (u) {
+          var im = document.createElement('img'); im.src = u; im.alt = '';
+          grid.appendChild(im);
+        });
+        card.appendChild(grid);
+      }
+
+      card.appendChild(el('div', 'oc-pv-occ', answers.occasion));
+      card.appendChild(el('div', 'oc-pv-foot', 'صفحة باسمك من ENG. MOHAREB'));
+      pv.appendChild(card);
+      document.body.appendChild(pv);
+
+      function tick() {
+        var c = counterParts(answers.startDate);
+        num.textContent = c.days;
+        live.textContent = 'و' + c.hours + ' ساعة و' + c.mins + ' دقيقة';
+      }
+      tick();
+      previewTimer = setInterval(tick, 30000);
+
+      back.addEventListener('click', function () {
+        if (previewTimer) { clearInterval(previewTimer); previewTimer = null; }
+        pv.parentNode && pv.parentNode.removeChild(pv);
+        resolve();
+      });
+    });
+  }
+
   async function submit() {
     if (!answers.code) answers.code = makeCode();
     if (!pkgOf(answers.package)) {
@@ -420,9 +709,14 @@
     fd.set('كود الطلب: ', answers.code);
     fd.set('المبلغ: ', payAmount());
     fd.set('التصميم: ', answers.design);
+    fd.set('اسمك: ', answers.from);
     fd.set('اسم صاحب الصفحة: ', answers.name);
     fd.set('الرسالة: ', answers.message);
     fd.set('المناسبة: ', answers.occasion);
+    fd.set('تاريخ البداية: ', answers.startDate + ' (' + counterParts(answers.startDate).days + ' يوم)');
+    fd.set('الأغنية: ', songLine());
+    (answers.photos || []).forEach(function (u, i) { fd.set('صورة ' + (i + 1) + ': ', u); });
+    if (answers.photos && answers.photos.length) fd.set('عدد الصور: ', String(answers.photos.length));
     fd.set('الباقة: ', answers.package);
     if (answers.replyTo) fd.set('للرد: ', answers.replyTo);
     if (answers.receipt) fd.set('صورة التحويل: ', answers.receipt);
@@ -584,7 +878,8 @@
     if (!logBox.childNodes.length || finished) {
       logBox.innerHTML = '';
       chipsBox.innerHTML = '';
-      answers.name = answers.message = answers.occasion = answers.package = answers.replyTo = answers.code = answers.receipt = '';
+      answers.from = answers.name = answers.message = answers.occasion = answers.package = answers.replyTo = answers.code = answers.receipt = answers.startDate = '';
+      answers.song = null; answers.photos = [];
       finished = false;
       setStep(0);
       start();
