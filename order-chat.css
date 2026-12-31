@@ -139,3 +139,5 @@
 }
 .oc-copy:active{transform:scale(.98)}
 .oc-pay-note{font-size:.76rem;line-height:1.65;color:rgba(237,241,255,.72)}
+
+.oc-pay-mail{width:100%;text-align:center;padding:9px 12px;font-size:.8rem}
