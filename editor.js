@@ -23,7 +23,8 @@
     'ستارة':['#5c0f1b','#e2b757',"'Amiri', Georgia, serif",true],
     'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true],
     'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
-    'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true]
+    'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true],
+    'رسالة حب':['#231f26','#e0bac6',"'Cairo', 'Segoe UI', sans-serif",true]
   };
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];

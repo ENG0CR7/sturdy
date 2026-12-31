@@ -18,7 +18,7 @@ DESIGNS = {
     "ظرف مختوم": "makhtoum", "درج مقفول": "moqfal",
     "حكايتنا": "hikayatna-asl", "رسالة خاصة": "khasa",
     "ستارة": "setara", "تذكرة": "tazkara",
-    "فانوس": "fanoos", "كاسيت": "kasit",
+    "فانوس": "fanoos", "كاسيت": "kasit", "رسالة حب": "rasala-hob",
     # out of the gallery, still buildable for pages already sold
     "مظروف": "mazrouf", "درج": "darg", "ظرف بريدي": "barid",
     "رسالة من القلب": "risala", "حكايتنا القديم": "hikayatna",
