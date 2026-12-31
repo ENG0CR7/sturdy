@@ -87,7 +87,7 @@
         <div class="ask"><b>إيه أكتر حاجة ضحكتك السنة دي؟</b>
           <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
           <button id="ansBtn" type="button">ابعت الرد</button>
-          <small>الرد بيوصل للي بعتلك الصفحة</small></div>
+          <small>الرد بيوصل لصاحب الصفحة</small></div>
       </div>
     </div>
   </div>
@@ -126,7 +126,17 @@
   setInterval(tick,30000);
   document.getElementById('ansBtn').addEventListener('click',function(){
     var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
-    window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
+    var btn = this, fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE);
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    fetch('https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join(''), { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: fd.toString(), redirect:'manual' })
+      .then(function(r){ if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) { btn.textContent = 'اتبعت ✓'; btn.disabled = true; document.getElementById('ans').value = ''; } else { btn.textContent = 'جرّب تاني'; } })
+      .catch(function(){ btn.textContent = 'جرّب تاني'; });
   });
 })();
 </script>

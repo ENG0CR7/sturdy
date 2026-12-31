@@ -110,14 +110,14 @@
     </div>
     <div class="knob">
       <button id="playbtn" type="button" aria-label="شغّل الأغنية">▶</button>
-      <span>الموسيقى · song.mp3</span>
+      <span>الموسيقى · song (3).mp3</span>
     </div>
     <audio id="au" preload="metadata" src="assets/song.mp3" style="display:none"></audio>
     <div class="fold">
       <b>إيه أكتر حاجة ضحكتك السنة دي؟</b>
       <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
       <button id="ansBtn" type="button">ابعت الرد</button>
-      <small>الرد بيوصل للي بعتلك الصفحة</small>
+      <small>الرد بيوصل لصاحب الصفحة</small>
     </div>
   </div>
   <div class="foot">ENG. MOHAREB</div>
@@ -125,6 +125,7 @@
 <script>
 (function(){
   var CODE = '7391', START='2024-02-11', entered='';
+  var META={"design":"فانوس","to":"منة","from":"أحمد","phone":"01005556677"};
   var gate=document.getElementById('gate'), dots=document.getElementById('dots').children, err=document.getElementById('err');
   ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
     var b=document.createElement('button'); b.type='button'; b.className='key'+(k===''?' ghost':''); b.textContent=k;
@@ -157,9 +158,40 @@
   if(pb&&au){ pb.addEventListener('click',function(){
     if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; }
   }); au.addEventListener('ended',function(){ pb.textContent='▶'; }); }
-  document.getElementById('ansBtn').addEventListener('click',function(){
-    var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
-    window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
+  var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+  function sendReply(v, btn){
+    var note = btn.parentNode.querySelector('small, .note'), old = btn.textContent;
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('التصميم: ', META.design || '');
+    fd.set('اسم صاحب الصفحة: ', META.to || '');
+    fd.set('اسم الزبون: ', META.from || '');
+    fd.set('رقم الزبون: ', META.phone || '');
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: fd.toString(), redirect:'manual' })
+      .then(function(r){
+        if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
+          btn.textContent = 'اتبعت ✓';
+          document.getElementById('ans').value = '';
+          document.getElementById('ans').placeholder = 'وصل ردك ✓';
+          if (note) note.textContent = 'وصل الرد ✓';
+        } else { throw new Error('status ' + r.status); }
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = old;
+        if (note) note.textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+      });
+  }
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
+    sendReply(v, this);
   });
 })();
 </script>

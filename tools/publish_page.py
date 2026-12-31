@@ -20,7 +20,7 @@ DESIGNS = {
 DEFAULT_NAME = "سارة"
 DEFAULT_MSG = "كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك."
 DEFAULT_ASK = "إيه أحلى حاجة حصلت ليك السنة دي؟"
-DEFAULT_REPLY = "201005556677"
+REPLY_EMAIL = "abokamalmostafa555@gmail.com"   # every page emails its reply here (Mustafa, 31 Dec 2026)
 DEFAULT_CODE = "4729"
 DEFAULT_START = "2023-05-14"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; sturdy-publish/1.0)"}
@@ -60,15 +60,10 @@ def ext_for(url, ctype, fallback):
 
 
 def wa_number(raw):
+    """Normalise a phone number only so it can be recognised; never used for the reply link."""
     d = re.sub(r"\D", "", raw or "")
-    if not d:
-        return None
     if d.startswith("00"):
         d = d[2:]
-    if d.startswith("20"):
-        return d
-    if d.startswith("0"):
-        return "20" + d[1:]
     return d
 
 
@@ -143,16 +138,10 @@ def build(order):
     doc, n6 = re.subn(r'(<b id="startDate">)[^<]*(</b>)',
                       lambda m: m.group(1) + start + m.group(2), doc)
 
-    # reply button
-    if reply:
-        if "@" in reply:
-            doc, n7 = re.subn(r"'https://wa\.me/" + DEFAULT_REPLY + r"\?text='\s*\+\s*encodeURIComponent\(v\)",
-                              "'mailto:%s?body=' + encodeURIComponent(v)" % reply.replace("'", ""), doc)
-        else:
-            num = wa_number(reply)
-            doc, n7 = re.subn(r"https://wa\.me/" + DEFAULT_REPLY, "https://wa.me/" + num, doc)
-    else:
-        n7 = 0
+    # reply box metadata: what the reply email must carry so the order is identifiable
+    meta = json.dumps({"design": design, "to": name, "from": order.get("from") or "",
+                       "phone": reply}, ensure_ascii=False, separators=(",", ":"))
+    doc, n7 = re.subn(r"var META=\{[^}]*\};", lambda m: "var META=" + meta + ";", doc)
 
     # ---- photos
     tags = list(re.finditer(r'<img src="assets/p\d+\.png"[^>]*>', doc))
@@ -193,11 +182,11 @@ def build(order):
         die("built page still points at litter.catbox.moe — refusing to write it")
     if page_code != DEFAULT_CODE and DEFAULT_CODE in doc:
         die("built page still contains the default gate code %s" % DEFAULT_CODE)
-    for field, hits in (("name", n1), ("message", n2), ("question", n3), ("code", n4), ("start", n5)):
+    for field, hits in (("name", n1), ("message", n2), ("question", n3), ("code", n4), ("start", n5), ("reply meta", n7)):
         if hits == 0:
             die("substitution for %s matched nothing — the template placeholder changed" % field)
-    if reply and n7 == 0:
-        print("WARN: reply number not replaced (template wa.me link changed)")
+    if n7 == 0:
+        die("template has no var META={...} line — the reply email would carry no order details")
 
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
         f.write(doc)

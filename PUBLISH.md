@@ -34,7 +34,7 @@ Repo: `ENG0CR7/sturdy`, branch `main`, GitHub Pages. Local checkout lives at `/w
    | `الأغنية:` | `song`, `songName` | `<name> — https://litter.catbox.moe/xxx.mp3` |
    | `صورة 1..N:` | `photos[]` | one litterbox URL each |
    | `عدد الصور:` | — | |
-   | `للرد:` | `replyTo` | phone or email; the page turns it into a WhatsApp or mail link |
+   | `للرد:` | `replyTo` | the buyer's phone or email. It no longer routes anything: it is copied into the page's `META` and printed in the reply email so the owner knows who to forward the answer to |
    | `لينك الصفحة:` | — | the URL the page will live at |
 
 3. **Write the order JSON** to `/workspace/orders/<code>.json`:
@@ -137,7 +137,9 @@ layouts were tuned for. A desktop check proves nothing.
    nothing.
 3. Type the customer's four-digit page code. The page must open.
 4. Check the content: «إلى <name>», the message, the day counter, the photo in the design's
-   photo slot, the question card, and the reply button.
+   photo slot, the question card, and the reply button. `grep -o 'var META=[^;]*;'` must show the
+   order's design, «إلى» name, buyer name and buyer number, and the page must contain no `wa.me`
+   or `mailto:` at all.
 5. Check the sources are local, not temporary:
 
    ```bash
@@ -180,8 +182,7 @@ and substitutes into it, so:
   published page inherits it.
 - The substitution is **string matching on the template's placeholder text**: the name
   `<em>سارة</em>` (or `<em id="toName">`), the default message «كل سنة وانتوا مع بعض، وكل يوم
-  بيزيد حبي ليك.», the default question «إيه أحلى حاجة حصلت ليك السنة دي؟», the default reply
-  number `201005556677`, the date `2023-05-14`, and `var CODE = '…'`. Change any of those
+  بيزيد حبي ليك.», the default question «إيه أحلى حاجة حصلت ليك السنة دي؟», the `var META={…}` line (design, «إلى» name, buyer name, buyer number), the date `2023-05-14`, and `var CODE = '…'`. Change any of those
   strings in a design and that field silently stops being filled in. If you must change one,
   change the regex in `build_gated()` in the same commit.
 - Each design also has its own photo slot markup (`.photos`, `.wire` polaroids, `.tapewin`
@@ -214,9 +215,10 @@ Nothing in this pipeline pushes `index.html` at the repo root. Do not "fix" it.
   the input, which is normal.
 - **The editor keeps everything in memory.** A reload loses the whole order draft; the uploads
   that already went to litterbox are orphaned. Fill the form in one pass.
-- **Phone number on the site.** The transfer number `01159691190` on the payment sheet is
-  deliberate. The owner's own number must never appear on any page; the reply number always
-  belongs to the sender, never to him.
+- **Where a reply goes.** Since 31 Dec 2026 «ابعت الرد» emails the answer to
+  `abokamalmostafa555@gmail.com` (see §8). It is not WhatsApp, not `mailto:`, and not the
+  buyer's number. The transfer number `01159691190` on the payment sheet is separate and
+  deliberate; the buyer's own number never appears on the page, only inside the reply payload.
 - **Prices.** One offer only: ١٥٠ جنيه. No tiers, no أساسي/مميز wording anywhere.
 - **Pages build lag.** 45–90 s; a 60 s sleep has been too short, see §1 step 5.
 - **The publish scripts were not in the repo.** `publish_page.py` and `push_site.py` lived in
@@ -238,6 +240,8 @@ sleep 50
 curl -s https://eng0cr7.github.io/sturdy/p/<code>/ | grep -o "var CODE[^;]*;"
 ```
 
+- No page may contain `wa.me` or `mailto:` — replies go by email, §8. `grep -rl 'wa\.me\|mailto:'
+  d/ p/` must print nothing.
 - Published pages so far: `p/r26fmd`, `p/fef3cx`, `p/gated1` (test, code 8142), `p/ctvnr4`
   (code 7391, the full end-to-end proof).
 - Order JSONs live in `/workspace/orders/`.
@@ -258,3 +262,43 @@ curl -s https://eng0cr7.github.io/sturdy/p/<code>/ | grep -o "var CODE[^;]*;"
 - **Confirming the transfer is manual, by design.** The page exists as soon as it is published;
   nothing checks that the money arrived. The order code in the transfer note is what the owner
   matches in his wallet.
+
+---
+
+## 8. The reply box: how a recipient's answer reaches Mustafa
+
+Every gated page has a question card with a textarea and «ابعت الرد». What that button does:
+
+1. It POSTs `application/x-www-form-urlencoded` to
+   `https://flowform.to/` + `['abokamalmostafa','555','@gmail','.com'].join('')` — the same
+   FlowForm endpoint the order form uses, written in the same obfuscated way so the address is
+   not sitting in the HTML for scrapers. `redirect:'manual'`, exactly like `editor.js`, because
+   the endpoint answers with a redirect and the page only needs to know the request left.
+2. FlowForm emails the submission to `abokamalmostafa555@gmail.com` from `forms@flowform.to`.
+   The subject is `رد على صفحة <CODE> — <design>`, so replies sort apart from orders in the inbox.
+3. The fields it sends, all of which the builder injects through `var META={...}`:
+
+   | Field | Value |
+   |---|---|
+   | `_subject` | `رد على صفحة <CODE> — <design>` |
+   | `نوع الرسالة: ` | `رد على صفحة` |
+   | `كود الصفحة: ` | the page's gate code — the order key |
+   | `التصميم: ` | the Arabic design name |
+   | `اسم صاحب الصفحة: ` | the «إلى …» name |
+   | `اسم الزبون: ` | the buyer's own name (`from` in the order) |
+   | `رقم الزبون: ` | the buyer's number (`replyTo` in the order) |
+   | `الرد: ` | what the recipient typed |
+   | `لينك الصفحة: ` | the page URL |
+   | `الوقت: ` | `toLocaleString('ar-EG')` |
+   | `_gotcha` | empty honeypot, same as the order form |
+
+   No CORS preflight: `application/x-www-form-urlencoded` is a simple request type.
+4. The button shows «بنبعت…» then «اتبعت ✓», clears the textarea and replaces the line under it
+   with «وصل الرد ✓». On failure it restores the button and says «مش عارفين نبعت دلوقتي — جرّب تاني».
+
+**Testing it for real** (there is no other honest test): open a published page at 390 px, enter
+the gate code, type something in the box, tap «ابعت الرد», then read the mail in
+`abokamalmostafa555@gmail.com` and confirm the subject carries the code and the body carries the
+design, both names, the buyer's number and the text. Do this after any change to the handler.
+The line under the box reads «الرد بيوصل لصاحب الصفحة» — neutral, and true: it reaches the page
+owner (through Mustafa), without exposing the forwarding to the recipient.
