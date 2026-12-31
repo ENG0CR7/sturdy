@@ -24,7 +24,7 @@ DEFAULT_PRICES = (100, 150)
 # these two carry their content in a var ORDER={...} line instead of template text
 ORDER_TEMPLATES = {"hikayatna", "risala"}
 PLACEHOLDER_NAME = "اسمها"
-DEFAULT_NAME = "سارة"
+DEFAULT_NAME = "اسمها"
 DEFAULT_MSG = "كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك."
 DEFAULT_ASK = "إيه أحلى حاجة حصلت ليك السنة دي؟"
 REPLY_EMAIL = "abokamalmostafa555@gmail.com"   # every page emails its reply here (Mustafa, 31 Dec 2026)
@@ -105,6 +105,9 @@ def build_order_page(doc, slug, order, name, message, ask, start, page_code, rep
         if n2 != 1:
             die("template %s has no single 'var PHOTOS = ...' line" % slug)
     doc = doc.replace("assets/song.mp3", "assets/song" + song_ext)
+    # the static placeholder name in the markup (the envelope title and the seal)
+    doc = doc.replace(">إلى " + PLACEHOLDER_NAME + "<", ">إلى " + html.escape(name, quote=False) + "<")
+    doc = doc.replace(">" + PLACEHOLDER_NAME + "<", ">" + html.escape(name, quote=False) + "<")
     if PLACEHOLDER_NAME in doc:
         die("built page still shows the placeholder name %r — the order name did not fill" % PLACEHOLDER_NAME)
     if '"name": "%s"' % name not in doc.replace('"name":"', '"name": "'):
@@ -253,6 +256,8 @@ def build(order):
         doc = re.sub(r'(?<!assets/)song\.mp3', lambda m: esc(song_name), doc)
     doc, n8 = re.subn(r'src="assets/song\.mp3"', 'src="assets/song%s"' % song_ext, doc)
 
+    if PLACEHOLDER_NAME in doc:
+        die("built page still shows the placeholder name %r — the order name did not fill" % PLACEHOLDER_NAME)
     if "litter.catbox.moe" in doc:
         die("built page still points at litter.catbox.moe — refusing to write it")
     if page_code != DEFAULT_CODE and DEFAULT_CODE in doc:

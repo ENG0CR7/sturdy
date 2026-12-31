@@ -14,7 +14,7 @@ Every one of these must appear exactly once, or the build dies loudly instead of
 
 | What | Exact string in the template | Replaced with |
 |---|---|---|
-| recipient name | `<em>سارة</em>` (and `<em id="toName">سارة</em>` if present) | the order's `name` |
+| recipient name | `<em>اسمها</em>` (and `<em id="toName">اسمها</em>` if present) | the order's `name` |
 | message | `<p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>` | the order's `message` |
 | question | `إيه أحلى حاجة حصلت ليك السنة دي؟` | the order's `ask` |
 | gate code | `var CODE='4729'` or `var CODE = '4729'` | the customer's four digits |
@@ -38,7 +38,7 @@ These carry their content in one object, not in template text:
   `ORDER.name`, the song from `assets/song.mp3`, the photos from `PHOTOS`, and the reply must carry
   `ORDER.phone` and `ORDER.price`.
 
-A rich template must ship with a neutral placeholder name (`اسمها`) and a neutral placeholder
+A template — flat or rich — must ship with the same neutral placeholder name, `اسمها` and a neutral placeholder
 message — never a real person's name or letter. The builder refuses to write a page that still
 contains the placeholder name, or that has no name or message in the order.
 
