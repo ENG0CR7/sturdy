@@ -411,7 +411,7 @@
       </section>
 
       <section class="act" id="a3">
-        <p class="eyebrow">الفصل الثاني</p>
+        <p class="eyebrow">الفصل الأول</p>
         <h2 class="actitle">الليلة رقم</h2>
         <div class="board">
           <div class="cap">الستارة اتفتحت، والعداد لسه بيلف</div>
@@ -429,7 +429,7 @@
       </section>
 
       <section class="act" id="a4">
-        <p class="eyebrow">الفصل الثالث</p>
+        <p class="eyebrow">الفصل الثاني</p>
         <h2 class="actitle">الأوركسترا</h2>
         <div class="pit" id="pit">
           <div class="stands"><i></i><i></i><i></i><i></i><i></i></div>
@@ -444,7 +444,7 @@
       </section>
 
       <section class="act" id="a5">
-        <p class="eyebrow">الفصل الرابع</p>
+        <p class="eyebrow">الفصل الثالث</p>
         <h2 class="actitle">الجمهور</h2>
         <p class="aside">آخر كل عرض، الجمهور بيسيب كلمة</p>
         <div class="seatcard">
@@ -457,7 +457,7 @@
       </section>
 
       <section class="act" id="a6">
-        <p class="eyebrow">الفصل الخامس</p>
+        <p class="eyebrow">الفصل الرابع</p>
         <h2 class="actitle">تصفيق</h2>
         <p class="aside">الستارة بتنزل بالتصفيق. تلات تصفيقات وخلاص</p>
         <button class="clap" id="clap" type="button">صفّق للعرض<small>كل تصفيقة بتقرّب الستارة</small><span class="hands" id="hands"></span></button>
@@ -531,7 +531,7 @@
   var HAS_SCENES = document.querySelectorAll('#scenes img').length > 0;
   var SKIP = HAS_SCENES ? -1 : 1;
   if(!HAS_SCENES){ var _a2=document.getElementById('a2'); if(_a2) _a2.style.display='none'; }
-  var ORD=['الافتتاحية','الفصل الأول','الفصل الثاني','الفصل الثالث','الفصل الرابع','الفصل الخامس'];
+  var ORD=['الافتتاحية','الفصل الأول','الفصل الأول','الفصل الثاني','الفصل الثالث','الفصل الرابع'];
   var cur=0, moving=false;
 
   function setAct(i){
@@ -580,10 +580,12 @@
 
   (function(){
     var ol=document.getElementById('prog');
+    var shown=0;
     NAMES.forEach(function(nm,idx){
       if(idx===SKIP) return;
+      shown++;
       var li=document.createElement('li');
-      li.innerHTML='<span class="no">'+(idx+1)+'</span><span class="nm">'+nm+'</span><span class="ar">›</span>';
+      li.innerHTML='<span class="no">'+shown+'</span><span class="nm">'+nm+'</span><span class="ar">›</span>';
       li.addEventListener('click',function(){ goto(idx); });
       ol.appendChild(li);
     });
