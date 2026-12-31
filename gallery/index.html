@@ -127,6 +127,8 @@
   .pr{display:flex;align-items:center;gap:6px;font-size:.8rem;color:#4b4038;margin-top:3px}
   .pr s{color:#a89279;text-decoration:line-through;font-size:.76rem}
   .pr b{color:#c4662c;font-size:1.02rem;font-weight:700}
+  .card.premium{border-color:rgba(196,102,44,.5);box-shadow:0 12px 30px rgba(196,102,44,.14)}
+  .pv .badge{position:absolute;top:8px;right:8px;z-index:2;background:linear-gradient(180deg,#f7c479,#eaa64b);color:#3a2405;font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:10px}
   .pr i{font-style:normal;font-size:.62rem;background:#ffe6cd;color:#a9531f;border-radius:9px;padding:2px 7px;font-weight:700}
   .pricebar{margin:16px auto 0;display:flex;align-items:baseline;justify-content:center;gap:9px;color:#4b4038}
   .pricebar b{font-size:2.15rem;font-weight:700;color:#c4662c;line-height:1}
@@ -249,7 +251,44 @@
 
   <h2 class="designs" id="designs">التصاميم</h2>
   <div class="grid">
-      <a class="card" href="../d/mazrouf/" data-design="مظروف" aria-label="مظروف — شوف التصميم">
+<a class="card premium" href="../d/hikayatna/" data-design="حكايتنا" aria-label="حكايتنا — شوف التصميم">
+        <div class="pv" style="--pbg:#0a0a0a;--pac:#ff5a76;--ptx:#ffd6de;--pfont:'Cairo',sans-serif;--prad:26px"><span class="badge">بريميوم</span>
+          <div class="pv-card">
+            <span class="pv-seal">M</span>
+            <span class="pv-brand">ENG. MOHAREB</span>
+            <span class="pv-title">حكايتنا</span>
+            <span class="pv-bars"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="name">حكايتنا</span>
+          <span class="desc">ظرف وكروت وتايم لاين</span>
+          <span class="go">شوف التصميم <b>←</b></span>
+          <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
+        </div>
+      </a>
+<a class="card premium" href="../d/risala/" data-design="رسالة من القلب" aria-label="رسالة من القلب — شوف التصميم">
+        <div class="pv" style="--pbg:#fffcf9;--pac:#7a1c36;--ptx:#7a1c36;--pfont:'Amiri',Georgia,serif;--prad:26px"><span class="badge">بريميوم</span>
+          <div class="pv-card">
+            <span class="pv-seal">M</span>
+            <span class="pv-brand">ENG. MOHAREB</span>
+            <span class="pv-title">رسالة من القلب</span>
+            <span class="pv-bars"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="name">رسالة من القلب</span>
+          <span class="desc">ظرف بختم وكلام بيتكتب</span>
+          <span class="go">شوف التصميم <b>←</b></span>
+          <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
+        </div>
+      </a>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="grid">
+<a class="card" href="../d/mazrouf/" data-design="مظروف" aria-label="مظروف — شوف التصميم">
         <div class="pv" style="--pbg:#f6ead6;--pac:#a32a34;--ptx:#2a1d12;--pfont:'Amiri',Georgia,serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -265,7 +304,7 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
-      <a class="card" href="../d/darg/" data-design="درج" aria-label="درج — شوف التصميم">
+<a class="card" href="../d/darg/" data-design="درج" aria-label="درج — شوف التصميم">
         <div class="pv" style="--pbg:#2b1a12;--pac:#c9a227;--ptx:#f7efe2;--pfont:'Tajawal','Segoe UI',sans-serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -281,7 +320,7 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
-      <a class="card" href="../d/kasit/" data-design="كاسيت" aria-label="كاسيت — شوف التصميم">
+<a class="card" href="../d/kasit/" data-design="كاسيت" aria-label="كاسيت — شوف التصميم">
         <div class="pv" style="--pbg:#1b1f24;--pac:#ff7a2f;--ptx:#f2f0eb;--pfont:'Reem Kufi',sans-serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -297,7 +336,7 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
-      <a class="card" href="../d/setara/" data-design="ستارة" aria-label="ستارة — شوف التصميم">
+<a class="card" href="../d/setara/" data-design="ستارة" aria-label="ستارة — شوف التصميم">
         <div class="pv" style="--pbg:#5c0f1b;--pac:#e2b757;--ptx:#fbf3e4;--pfont:'Amiri',Georgia,serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -313,7 +352,7 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
-      <a class="card" href="../d/fanoos/" data-design="فانوس" aria-label="فانوس — شوف التصميم">
+<a class="card" href="../d/fanoos/" data-design="فانوس" aria-label="فانوس — شوف التصميم">
         <div class="pv" style="--pbg:#06222b;--pac:#f2b544;--ptx:#fdf6e6;--pfont:'Cairo','Segoe UI',sans-serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -329,7 +368,7 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
-      <a class="card" href="../d/tazkara/" data-design="تذكرة" aria-label="تذكرة — شوف التصميم">
+<a class="card" href="../d/tazkara/" data-design="تذكرة" aria-label="تذكرة — شوف التصميم">
         <div class="pv" style="--pbg:#101a33;--pac:#c8402f;--ptx:#f6efdd;--pfont:'Tajawal','Segoe UI',sans-serif;--prad:26px">
           <div class="pv-card">
             <span class="pv-seal">M</span>
@@ -343,38 +382,6 @@
           <span class="desc">تذكرة سينما</span>
           <span class="go">شوف التصميم <b>←</b></span>
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
-        </div>
-      </a>
-      <a class="card" href="../d/hikayatna/" data-design="حكايتنا" aria-label="حكايتنا — شوف التصميم">
-        <div class="pv" style="--pbg:#0a0a0a;--pac:#ff5a76;--ptx:#ffd6de;--pfont:'Cairo',sans-serif;--prad:26px">
-          <div class="pv-card">
-            <span class="pv-seal">M</span>
-            <span class="pv-brand">ENG. MOHAREB</span>
-            <span class="pv-title">حكايتنا</span>
-            <span class="pv-bars"><i></i><i></i><i></i></span>
-          </div>
-        </div>
-        <div class="meta">
-          <span class="name">حكايتنا</span>
-          <span class="desc">ظرف وكروت وتايم لاين</span>
-          <span class="go">شوف التصميم <b>←</b></span>
-          <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
-        </div>
-      </a>
-      <a class="card" href="../d/risala/" data-design="رسالة من القلب" aria-label="رسالة من القلب — شوف التصميم">
-        <div class="pv" style="--pbg:#fffcf9;--pac:#7a1c36;--ptx:#7a1c36;--pfont:'Amiri',Georgia,serif;--prad:26px">
-          <div class="pv-card">
-            <span class="pv-seal">M</span>
-            <span class="pv-brand">ENG. MOHAREB</span>
-            <span class="pv-title">رسالة من القلب</span>
-            <span class="pv-bars"><i></i><i></i><i></i></span>
-          </div>
-        </div>
-        <div class="meta">
-          <span class="name">رسالة من القلب</span>
-          <span class="desc">ظرف بختم وكلام بيتكتب</span>
-          <span class="go">شوف التصميم <b>←</b></span>
-          <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
         </div>
       </a>
   </div>
