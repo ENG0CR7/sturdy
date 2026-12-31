@@ -413,6 +413,8 @@
     if (note) note.style.display = free ? 'none' : '';
     if (shot) shot.style.display = free ? 'none' : '';
     if (head) head.textContent = free ? 'العرض — أول ٣ طلبات مجاني' : 'الدفع — اتصالات كاش';
+    var h3 = $('mhPayStep') && $('mhPayStep').querySelector('h3');
+    if (h3) h3.textContent = free ? 'العرض — أول ٣ طلبات مجاني' : 'الدفع — اتصالات كاش';
     var ol = $('mhOffer');
     if (ol) {
       if (free) { ol.style.display='block'; ol.textContent = OFFER.label + ' · فاضل ' + ((OFFER.total||0)-(OFFER.used||0)) + ' طلبات'; }
