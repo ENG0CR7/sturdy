@@ -13,7 +13,12 @@
   /* Asset upload (transfer screenshot, song, photos). Needs a host that allows browser uploads
      from this page (CORS) and expires files on its own. Empty endpoint = uploads off: the chat
      then asks for a song link and the customer writes the order code in the transfer note. */
-  var UPLOAD = { endpoint: '', field: 'files[]', expiry: '', ttl: '', maxMB: 12 };
+  var UPLOAD = {
+    endpoint: 'https://litterbox.catbox.moe/resources/internals/api.php',
+    field: 'fileToUpload',
+    times: { shot: '24h', asset: '72h' },
+    maxMB: 40
+  };
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var PALETTE = {
@@ -408,10 +413,11 @@
     logBox.appendChild(box); scrollDown();
   }
 
-  function uploadFile(file) {
+  function uploadFile(file, kind) {
     var body = new FormData();
-    body.append(UPLOAD.field, file, file.name || 'transfer.png');
-    if (UPLOAD.expiry) body.append('expiry', UPLOAD.expiry);
+    body.append('reqtype', 'fileupload');
+    body.append('time', (UPLOAD.times && UPLOAD.times[kind || 'asset']) || '24h');
+    body.append(UPLOAD.field, file, file.name || 'file');
     return fetch(UPLOAD.endpoint, { method: 'POST', body: body })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) {
@@ -446,7 +452,7 @@
         if (!input.files || !input.files[0]) { status.textContent = 'اختار الصورة الأول'; return; }
         go.disabled = true; skip.disabled = true;
         status.textContent = 'بنرفع الصورة…';
-        uploadFile(input.files[0]).then(function (url) {
+        uploadFile(input.files[0], 'shot').then(function (url) {
           if (url) {
             status.textContent = 'وصلت الصورة ✓';
             wrap.parentNode && wrap.parentNode.removeChild(wrap);
@@ -516,7 +522,7 @@
           if (f.size > UPLOAD.maxMB * 1024 * 1024) { status.textContent = 'الملف أكبر من ' + UPLOAD.maxMB + ' ميجا. جرّب ملف أصغر أو لينك.'; return; }
           go.disabled = true;
           status.textContent = 'بنرفع الأغنية… استنى شوية';
-          uploadFile(f).then(function (url) {
+          uploadFile(f, 'asset').then(function (url) {
             if (url) { status.textContent = 'وصلت الأغنية ✓'; finish({ kind: 'upload', url: url, name: f.name }); }
             else { status.textContent = 'الأغنية مش رضيت تترفع. جرّب ملف أصغر، أو الصق لينك يوتيوب/سبوتيفاي في الرسالة.'; go.disabled = false; }
           });
@@ -569,7 +575,7 @@
         go.disabled = true;
         for (var i = 0; i < files.length; i++) {
           status.textContent = 'بنرفع صورة ' + (i + 1) + ' من ' + files.length + '…';
-          var u = await uploadFile(files[i]);
+          var u = await uploadFile(files[i], 'asset');
           if (u) { urls.push(u); render(); }
           else { status.textContent = 'صورة مش رضيت تترفع. جرّب صورة تانية.'; }
         }
@@ -717,6 +723,7 @@
     fd.set('الأغنية: ', songLine());
     (answers.photos || []).forEach(function (u, i) { fd.set('صورة ' + (i + 1) + ': ', u); });
     if (answers.photos && answers.photos.length) fd.set('عدد الصور: ', String(answers.photos.length));
+    if (answers.song || (answers.photos && answers.photos.length)) fd.set('ملاحظة: ', 'لينك الأغنية والصور مؤقت (٧٢ ساعة) — نزّلهم وارفعهم على حسابك.');
     fd.set('الباقة: ', answers.package);
     if (answers.replyTo) fd.set('للرد: ', answers.replyTo);
     if (answers.receipt) fd.set('صورة التحويل: ', answers.receipt);
