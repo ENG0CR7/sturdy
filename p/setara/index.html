@@ -423,7 +423,7 @@
             <div class="cell"><b id="d2">0</b><span>دقيقة</span></div>
           </div>
         </div>
-        <p class="opened">أول ما اتفتحت الستارة: <b id="startDate">2023-05-14</b></p>
+        <p class="opened">أول ما اتفتحت الستارة: <b id="startDate">2026-04-16</b></p>
         <div class="run">
           <div class="rh">سجل الليالي</div>
           <ul id="runlist"></ul>
@@ -582,6 +582,17 @@
   for(var i=0;i<stops.length;i++){
     (function(k){ stops[k].style.cursor='pointer'; stops[k].addEventListener('click',function(){ goto(k); }); })(i);
   }
+
+  /* ---------- the start date reads D/M/YYYY ---------- */
+  (function(){
+    var sd=document.getElementById('startDate');
+    if(!sd) return;
+    var v=sd.textContent.trim();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(v)){
+      var q=v.split('-');
+      sd.textContent=(+q[2])+'/'+(+q[1])+'/'+q[0];
+    }
+  })();
 
   /* ---------- counter ---------- */
   var lastDay=-1;
