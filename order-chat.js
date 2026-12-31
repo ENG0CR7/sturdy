@@ -14,15 +14,36 @@
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
   var PACKAGES = [
-    'أساسي — ١٥٠ جنيه — من غير أي تعديل',
-    'مميز — ٢٠٠ جنيه — تعديل مجاني لمدة ٣ أيام',
-    'بريميوم — ٣٠٠ جنيه — تسليم في ساعة، ولينك باسمه'
+    { name: 'أساسي — ١٥٠ جنيه', reply: false, desc: [
+      'صفحة باسم اللي بتحبه، فيها الرسالة والأغنية.',
+      'من غير أي تعديل، ومن غير خاصية الرد.'
+    ] },
+    { name: 'مميز — ٢٠٠ جنيه', reply: true, desc: [
+      'كل حاجة في الأساسي، وكمان تعديل مجاني لمدة ٣ أيام، وخاصية الرد: اللي بيستلم الصفحة يرد عليك، والرد يوصلنا واحنا نبعتهولك.'
+    ] },
+    { name: 'بريميوم — ٣٠٠ جنيه', reply: true, desc: [
+      'كل حاجة في المميز، وكمان تسليم في ساعة، ولينك باسمه.'
+    ] }
   ];
+
+  function pkgNames() {
+    return PACKAGES.map(function (p) { return p.name; });
+  }
+
+  function pkgOf(name) {
+    for (var i = 0; i < PACKAGES.length; i++) if (PACKAGES[i].name === name) return PACKAGES[i];
+    return null;
+  }
+
+  function packageText() {
+    var p = pkgOf(answers.package);
+    return p ? p.name + ' — ' + p.desc.join(' ') : answers.package;
+  }
 
   var PAGE_URL = location.origin + location.pathname;
 
   var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
-  var answers = { design: '', name: '', message: '', occasion: '', package: '', code: '', receipt: '' };
+  var answers = { design: '', name: '', message: '', occasion: '', package: '', replyTo: '', code: '', receipt: '' };
   var pending = null;      // {resolve, kind, opts}
   var busy = false, finished = false, built = false;
 
@@ -119,10 +140,21 @@
     setStep(1);
 
     await bot('اختار الباقة الأول 👇 كل باقة واللي فيها:');
+    showPackages();
     do {
-      answers.package = await askChoice(PACKAGES);
-    } while (PACKAGES.indexOf(answers.package) < 0);
+      answers.package = await askChoice(pkgNames());
+    } while (!pkgOf(answers.package));
     setStep(2);
+
+    if (pkgOf(answers.package).reply) {
+      await bot('عشان الرد يوصلك، اكتب رقمك أو إيميلك');
+      do {
+        answers.replyTo = (await askText({ placeholder: '01xxxxxxxxx أو name@example.com' })).trim();
+        if (!validPhone(answers.replyTo) && !validEmail(answers.replyTo)) await reject('اكتب رقم أو إيميل صحيح من فضلك');
+      } while (!validPhone(answers.replyTo) && !validEmail(answers.replyTo));
+    } else {
+      answers.replyTo = '';
+    }
 
     await bot('الصفحة لمين؟ اكتب اسم اللي بتحبه 💛');
     do {
@@ -149,11 +181,11 @@
     await bot('تمام، دي خلاصة طلبك 👇');
     var action = await showSummary();
     if (action === 'edit') return runFlow();
-    if (PACKAGES.indexOf(answers.package) < 0) {
+    if (!pkgOf(answers.package)) {
       await bot('لحظة، ناقص أعرف الباقة 👇');
       do {
-        answers.package = await askChoice(PACKAGES);
-      } while (PACKAGES.indexOf(answers.package) < 0);
+        answers.package = await askChoice(pkgNames());
+      } while (!pkgOf(answers.package));
       await bot('تمام، دي خلاصة طلبك 👇');
       var again2 = await showSummary();
       if (again2 === 'edit') return runFlow();
@@ -165,6 +197,7 @@
       var card = el('div', 'oc-summary');
       [['التصميم', answers.design], ['اسم صاحب الصفحة', answers.name], ['الرسالة', answers.message],
        ['المناسبة', answers.occasion], ['الباقة', answers.package]]
+        .concat(answers.replyTo ? [['للرد', answers.replyTo]] : [])
         .forEach(function (row) {
           var r = el('div', 'oc-row');
           r.appendChild(el('span', '', row[0]));
@@ -192,7 +225,7 @@
       });
       again.addEventListener('click', function () {
         card.removeChild(actions);
-        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.code = ''; answers.receipt = '';
+        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.replyTo = ''; answers.code = ''; answers.receipt = '';
         logBox.removeChild(card);
         resolve('edit');
       });
@@ -207,11 +240,12 @@
       'الرسالة: ' + answers.message,
       'المناسبة: ' + answers.occasion,
       'الباقة: ' + answers.package,
+      (answers.replyTo ? 'للرد: ' + answers.replyTo : null),
       'صورة التحويل: ' + (answers.receipt || 'لسه موصلتش — مطلوب من العميل يبعتها'),
       'كود الطلب: ' + answers.code,
       'لينك الصفحة: ' + pageLink(),
       'صفحة الطلب: ' + PAGE_URL
-    ].join('\n');
+    ].filter(Boolean).join('\n');
   }
 
   function waText() {
@@ -256,6 +290,17 @@
   function payAmount() {
     var parts = (answers.package || '').split('—');
     return (parts[1] || '').trim();
+  }
+
+  function showPackages() {
+    var box = el('div', 'oc-packs');
+    PACKAGES.forEach(function (p) {
+      var b = el('div', 'oc-pack');
+      b.appendChild(el('b', 'oc-pack-name', p.name));
+      p.desc.forEach(function (line) { b.appendChild(el('span', 'oc-pack-line', line)); });
+      box.appendChild(b);
+    });
+    logBox.appendChild(box); scrollDown();
   }
 
   function copyText(txt, btn) {
@@ -350,11 +395,11 @@
 
   async function submit() {
     if (!answers.code) answers.code = makeCode();
-    if (PACKAGES.indexOf(answers.package) < 0) {
+    if (!pkgOf(answers.package)) {
       await bot('لحظة، ناقص أعرف الباقة 👇');
       do {
-        answers.package = await askChoice(PACKAGES);
-      } while (PACKAGES.indexOf(answers.package) < 0);
+        answers.package = await askChoice(pkgNames());
+      } while (!pkgOf(answers.package));
     }
     showPayment();
     await askUpload();
@@ -366,6 +411,7 @@
     fd.set('الرسالة: ', answers.message);
     fd.set('المناسبة: ', answers.occasion);
     fd.set('الباقة: ', answers.package);
+    if (answers.replyTo) fd.set('للرد: ', answers.replyTo);
     fd.set('صورة التحويل: ', answers.receipt ? answers.receipt : 'لسه موصلتش — مطلوب من العميل يبعتها');
     fd.set('كود الطلب: ', answers.code);
     fd.set('لينك الصفحة: ', pageLink());
@@ -525,7 +571,7 @@
     if (!logBox.childNodes.length || finished) {
       logBox.innerHTML = '';
       chipsBox.innerHTML = '';
-      answers.name = answers.message = answers.occasion = answers.package = answers.code = answers.receipt = '';
+      answers.name = answers.message = answers.occasion = answers.package = answers.replyTo = answers.code = answers.receipt = '';
       finished = false;
       setStep(0);
       start();
