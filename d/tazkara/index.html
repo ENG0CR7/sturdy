@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>تذكرة — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#101a33;--navy2:#16233f;--cream:#f6efdd;--red:#c8402f;--ink:#17203a;--dim:#8c94a8}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:#080d18;background-image:radial-gradient(circle at 50% -10%, #1d2c4e 0%, transparent 60%);
+    color:var(--cream);font-family:'Tajawal',sans-serif;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:20px 16px 40px}
+  .hall{width:100%;max-width:430px}
+  .brand{font-family:'Reem Kufi',sans-serif;font-size:.58rem;letter-spacing:6px;color:#e8c37a;text-align:center;margin-bottom:12px}
+  .gate{background:var(--cream);color:var(--ink);border-radius:14px;padding:18px 16px;text-align:center;
+    box-shadow:0 22px 50px rgba(0,0,0,.55);border-top:6px solid var(--red)}
+  .gate.gone{display:none}
+  .gate.shake{animation:shk .42s}
+  @keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  .gate h1{font-family:'Reem Kufi',sans-serif;font-size:1.05rem;margin:0 0 4px;color:var(--red)}
+  .gate p{font-size:.8rem;color:#6b6f7d;margin:0 0 12px}
+  .dots{display:flex;gap:9px;justify-content:center;direction:ltr;margin-bottom:12px}
+  .dots i{width:13px;height:13px;border-radius:3px;border:1.5px solid rgba(200,64,47,.6)}
+  .dots i.on{background:var(--red)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;direction:ltr}
+  .key{border:1px solid rgba(23,32,58,.18);border-radius:7px;padding:12px 0;font-family:'Tajawal';font-size:1rem;
+    background:#fffdf6;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(23,32,58,.12)}
+  .key:active{transform:translateY(2px);box-shadow:none}
+  .key.ghost{background:transparent;border-color:transparent;box-shadow:none;color:#9aa0ad}
+  .err{min-height:18px;font-size:.74rem;color:var(--red);margin-top:9px}
+  /* ticket */
+  .twrap{opacity:0;pointer-events:none}
+  .twrap.live{opacity:1;pointer-events:auto}
+  .ticket{display:flex;flex-direction:column;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+  .stub{background:var(--red);color:#fff5e8;border-radius:14px 14px 0 0;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+    transform-origin:bottom center;transition:transform .9s cubic-bezier(.3,.8,.2,1),opacity .8s ease}
+  .ticket.open .stub{transform:translateY(-26px) rotate(-7deg);opacity:0}
+  .stub b{font-family:'Reem Kufi',sans-serif;font-size:.9rem}
+  .stub small{font-size:.62rem;opacity:.85;letter-spacing:2px}
+  .perf{height:14px;background:
+     radial-gradient(circle at 8px 7px, transparent 6px, var(--cream) 7px) repeat-x;
+     background-size:16px 14px;margin:-1px 0}
+  .body{background:var(--cream);color:var(--ink);border-radius:0 0 14px 14px;padding:18px 16px;text-align:center}
+  .body .to{font-family:'Reem Kufi',sans-serif;font-size:1.4rem;margin:0 0 10px}
+  .body .to em{font-style:normal;color:var(--red)}
+  .body .msg{font-size:.96rem;line-height:2.05;margin:0 0 14px;white-space:pre-wrap}
+  .rows{border-top:1px dashed rgba(23,32,58,.25);border-bottom:1px dashed rgba(23,32,58,.25);padding:12px 0;margin:12px 0}
+  .count b{font-family:'Reem Kufi',sans-serif;font-size:2.1rem;color:var(--red);line-height:1;display:block}
+  .count span{font-size:.74rem;color:#6b6f7d}.count i{font-style:normal;font-size:.62rem;color:#6b6f7d}
+  .song{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:right;margin-top:4px}
+  .song .ico{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;flex:0 0 auto}
+  .song .meta{display:flex;flex-direction:column;flex:1 1 auto}
+  .song .meta b{font-size:.78rem}.song .meta small{font-size:.62rem;color:#6b6f7d}
+  .song audio{width:100%;margin-top:6px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid rgba(23,32,58,.2)}
+  .ask{margin-top:12px;border:1px dashed rgba(200,64,47,.5);border-radius:8px;padding:10px;text-align:right;background:#fffdf6}
+  .ask b{display:block;font-size:.86rem;color:var(--red);margin-bottom:6px}
+  .ask textarea{width:100%;min-height:58px;border-radius:6px;border:1px solid rgba(23,32,58,.2);padding:8px;font-family:inherit;font-size:.86rem;resize:vertical}
+  .ask button{margin-top:6px;width:100%;border:0;border-radius:6px;padding:9px;font-family:inherit;font-weight:700;background:var(--red);color:#fff;cursor:pointer}
+  .ask small{display:block;margin-top:6px;font-size:.58rem;color:#6b6f7d}
+  .foot{margin-top:12px;font-size:.56rem;letter-spacing:3px;color:rgba(246,239,221,.45);text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hall">
+  <div class="brand">ENG. MOHAREB</div>
+  <div class="gate" id="gate">
+    <h1>التذكرة مقفولة</h1>
+    <p>اكتب الكود اللي وصلك عشان التذكرة تتفتح</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="twrap" id="wrap">
+    <div class="ticket" id="ticket">
+      <div class="stub"><b>تذكرة دخول</b><small>ADMIT ONE</small></div>
+      <div class="perf"></div>
+      <div class="body">
+        <p class="to">إلى <em>سارة</em></p>
+        <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+        <div class="rows">
+          <div class="count"><b id="days">0</b><span>يوم مع بعض</span><i id="live"></i></div>
+        </div>
+        <div class="song"><span class="ico">♪</span><div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
+          <audio controls preload="metadata" src="assets/song.mp3"></audio></div>
+        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
+        <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
+          <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
+          <button id="ansBtn" type="button">ابعت الرد</button>
+          <small>الرد بيوصل للي بعتلك الصفحة</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">ENG. MOHAREB</div>
+</div>
+<script>
+(function(){
+  var CODE='4729', START='2023-05-14', entered='';
+  var gate=document.getElementById('gate'), dots=document.getElementById('dots').children, err=document.getElementById('err');
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='key'+(k===''?' ghost':''); b.textContent=k;
+    if(k==='') b.disabled=true;
+    b.addEventListener('click',function(){
+      if(k==='⌫'){entered=entered.slice(0,-1);paint();return;}
+      if(entered.length>=4) return; entered+=k; paint(); if(entered.length===4) setTimeout(check,180);
+    });
+    document.getElementById('pad').appendChild(b);
+  });
+  function paint(){for(var i=0;i<dots.length;i++)dots[i].className=i<entered.length?'on':'';}
+  function check(){
+    if(entered===CODE){
+      gate.classList.add('gone');
+      document.getElementById('wrap').classList.add('live');
+      setTimeout(function(){document.getElementById('ticket').classList.add('open');},80);
+      tick(); return;
+    }
+    err.textContent='الكود مش صح، جرّب تاني'; gate.classList.add('shake');
+    setTimeout(function(){gate.classList.remove('shake');},420); entered=''; paint();
+  }
+  function tick(){
+    var ms=Date.now()-new Date(START+'T00:00:00').getTime(); if(!(ms>0))ms=0;
+    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
+    document.getElementById('days').textContent=d;
+    document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
+  }
+  setInterval(tick,30000);
+  document.getElementById('ansBtn').addEventListener('click',function(){
+    var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
+    window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ستارة — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#5c0f1b;--red2:#7d1626;--velvet:#3d0a12;--gold:#e2b757;--gold-d:#a97e22;--cream:#fbf3e4;--ink:#2a1216}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:#1a0509;background-image:radial-gradient(circle at 50% -8%, #6d1220 0%, transparent 58%);
+    color:var(--cream);font-family:'Amiri',Georgia,serif;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:20px 16px 40px}
+  .house{width:100%;max-width:430px}
+  .brand{font-family:'Reem Kufi',sans-serif;font-size:.58rem;letter-spacing:6px;color:var(--gold);text-align:center;margin-bottom:12px}
+  .gate{background:linear-gradient(180deg,#6b1421,#4a0d16);border:1px solid rgba(226,183,87,.5);border-radius:6px;
+    padding:20px 16px;text-align:center;box-shadow:0 22px 50px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,220,150,.12)}
+  .gate.gone{display:none}
+  .gate.shake{animation:shk .42s}
+  @keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  .gate h1{font-size:1.15rem;margin:0 0 6px;color:var(--gold)}
+  .gate p{font-size:.85rem;color:rgba(251,243,228,.8);margin:0 0 14px}
+  .dots{display:flex;gap:10px;justify-content:center;direction:ltr;margin-bottom:14px}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(226,183,87,.7)}
+  .dots i.on{background:var(--gold);box-shadow:0 0 12px rgba(226,183,87,.7)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+  .key{border:1px solid rgba(226,183,87,.45);border-radius:4px;padding:13px 0;font-family:'Amiri',serif;font-size:1.05rem;
+    background:rgba(0,0,0,.25);color:var(--gold);cursor:pointer}
+  .key:active{background:rgba(226,183,87,.2)}
+  .key.ghost{background:transparent;border-color:transparent;color:rgba(251,243,228,.6)}
+  .err{min-height:18px;font-size:.78rem;color:#ffb3a8;margin-top:10px}
+  .stagewrap{position:relative;overflow:hidden;border-radius:8px;opacity:0;pointer-events:none}
+  .stagewrap.live{opacity:1;pointer-events:auto}
+  .curtains{position:relative;overflow:hidden;border-radius:8px;border:1px solid rgba(226,183,87,.35)}
+  .panel{position:absolute;top:0;bottom:0;width:50%;z-index:3;
+    background:repeating-linear-gradient(90deg,#5c0f1b 0 14px,#7d1626 14px 28px);
+    box-shadow:inset 0 0 60px rgba(0,0,0,.7);transition:transform 1.1s cubic-bezier(.3,.8,.2,1)}
+  .panel.l{left:0}.panel.r{right:0}
+  .curtains.open .panel.l{transform:translateX(-101%)}
+  .curtains.open .panel.r{transform:translateX(101%)}
+  .scene{background:var(--cream);color:var(--ink);padding:20px 16px;text-align:center;min-height:420px}
+  .scene .to{font-size:1.5rem;margin:0 0 10px}
+  .scene .to em{font-style:normal;color:var(--red2)}
+  .scene .msg{font-size:1rem;line-height:2.1;margin:0 0 16px;white-space:pre-wrap}
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold-d),transparent);margin:14px 0}
+  .count b{font-size:2.2rem;color:var(--red2);line-height:1;display:block}
+  .count span{font-size:.76rem;color:#6b4a4f}.count i{font-style:normal;font-size:.64rem;color:#6b4a4f}
+  .song{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:right;margin-top:4px}
+  .song .ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--gold-d);color:var(--red2);flex:0 0 auto}
+  .song .meta{display:flex;flex-direction:column;flex:1 1 auto}
+  .song .meta b{font-size:.8rem}.song .meta small{font-size:.64rem;color:#6b4a4f}
+  .song audio{width:100%;margin-top:6px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:1px solid rgba(169,126,34,.5)}
+  .ask{margin-top:14px;border:1px solid rgba(169,126,34,.45);border-radius:6px;padding:11px;text-align:right;background:#fffaf0}
+  .ask b{display:block;font-size:.9rem;color:var(--red2);margin-bottom:7px}
+  .ask textarea{width:100%;min-height:60px;border-radius:4px;border:1px solid rgba(169,126,34,.4);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
+  .ask button{margin-top:7px;width:100%;border:0;border-radius:4px;padding:10px;font-family:inherit;font-weight:700;background:var(--red2);color:var(--cream);cursor:pointer}
+  .ask small{display:block;margin-top:6px;font-size:.6rem;color:#6b4a4f}
+  .foot{margin-top:12px;font-size:.56rem;letter-spacing:3px;color:rgba(251,243,228,.5);text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="house">
+  <div class="brand">ENG. MOHAREB</div>
+  <div class="gate" id="gate">
+    <h1>الستارة لسه مقفولة</h1>
+    <p>اكتب الكود اللي وصلك عشان الستارة تتفتح</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="stagewrap" id="wrap">
+    <div class="curtains" id="curtains">
+      <div class="scene">
+        <p class="to">إلى <em>سارة</em></p>
+        <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+        <div class="rule"></div>
+        <div class="count"><b id="days">0</b><span>يوم مع بعض</span><i id="live"></i></div>
+        <div class="rule"></div>
+        <div class="song"><span class="ico">♪</span><div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
+          <audio controls preload="metadata" src="assets/song.mp3"></audio></div>
+        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
+        <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
+          <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
+          <button id="ansBtn" type="button">ابعت الرد</button>
+          <small>الرد بيوصل للي بعتلك الصفحة</small></div>
+      </div>
+      <div class="panel l"></div><div class="panel r"></div>
+    </div>
+  </div>
+  <div class="foot">ENG. MOHAREB</div>
+</div>
+<script>
+(function(){
+  var CODE='4729', START='2023-05-14', entered='';
+  var gate=document.getElementById('gate'), dots=document.getElementById('dots').children, err=document.getElementById('err');
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='key'+(k===''?' ghost':''); b.textContent=k;
+    if(k==='') b.disabled=true;
+    b.addEventListener('click',function(){
+      if(k==='⌫'){entered=entered.slice(0,-1);paint();return;}
+      if(entered.length>=4) return; entered+=k; paint(); if(entered.length===4) setTimeout(check,180);
+    });
+    document.getElementById('pad').appendChild(b);
+  });
+  function paint(){for(var i=0;i<dots.length;i++)dots[i].className=i<entered.length?'on':'';}
+  function check(){
+    if(entered===CODE){
+      gate.classList.add('gone');
+      document.getElementById('wrap').classList.add('live');
+      setTimeout(function(){document.getElementById('curtains').classList.add('open');},80);
+      tick(); return;
+    }
+    err.textContent='الكود مش صح، جرّب تاني'; gate.classList.add('shake');
+    setTimeout(function(){gate.classList.remove('shake');},460); entered=''; paint();
+  }
+  function tick(){
+    var ms=Date.now()-new Date(START+'T00:00:00').getTime(); if(!(ms>0))ms=0;
+    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
+    document.getElementById('days').textContent=d;
+    document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
+  }
+  setInterval(tick,30000);
+  document.getElementById('ansBtn').addEventListener('click',function(){
+    var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
+    window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
