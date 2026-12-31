@@ -7,9 +7,9 @@
   var MAILTO   = ['abokamalmostafa', '555', '@gmail', '.com'].join('');
   var PAY_NUMBER = '01159691190';
   var PAY_WA = '201159691190';
-  /* Transfer-screenshot upload. Left empty until a host and preset are chosen; while it is
-     empty the chat asks for the screenshot after the order and the email says it is pending. */
-  var UPLOAD = { cloud: '', preset: '' };
+  /* Transfer-screenshot upload. While endpoint is empty the chat skips the upload step and the
+     order email says the screenshot is still pending. Fill these three values to switch it on. */
+  var UPLOAD = { endpoint: '', field: 'attachment', key: '' };
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -294,16 +294,21 @@
 
   function uploadReceipt(file) {
     var body = new FormData();
-    body.append('file', file);
-    body.append('upload_preset', UPLOAD.preset);
-    return fetch('https://api.cloudinary.com/v1_1/' + UPLOAD.cloud + '/image/upload', { method: 'POST', body: body })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { return (j && j.secure_url) ? j.secure_url : ''; })
-      .catch(function () { return ''; });
+    body.append(UPLOAD.field, file, 'transfer.' + ((file.name || '').split('.').pop() || 'jpg'));
+    body.append('name', answers.name);
+    body.append('design', answers.design);
+    body.append('package', answers.package);
+    body.append('amount', payAmount());
+    body.append('code', answers.code || '');
+    body.append('_subject', 'صورة تحويل — ' + answers.design + ' — ' + answers.name + ' — ' + (answers.code || ''));
+    if (UPLOAD.key) body.append('access_key', UPLOAD.key);
+    return fetch(UPLOAD.endpoint, { method: 'POST', body: body })
+      .then(function (r) { return !!r.ok; })
+      .catch(function () { return false; });
   }
 
   async function askUpload() {
-    if (!UPLOAD.cloud || !UPLOAD.preset) {
+    if (!UPLOAD.endpoint) {
       return;
     }
     await bot('ارفع صورة التحويل 👇');
@@ -323,11 +328,11 @@
         if (!input.files || !input.files[0]) { status.textContent = 'اختار الصورة الأول'; return; }
         go.disabled = true; skip.disabled = true;
         status.textContent = 'بنرفع الصورة…';
-        uploadReceipt(input.files[0]).then(function (url) {
-          if (url) {
+        uploadReceipt(input.files[0]).then(function (sent) {
+          if (sent) {
             status.textContent = 'وصلت الصورة ✓';
             wrap.parentNode && wrap.parentNode.removeChild(wrap);
-            resolve(url);
+            resolve('وصلت في إيميل منفصل مع الصورة');
           } else {
             status.textContent = 'الصورة مش رضيت تترفع. جرّب تاني، أو كمّل وهنستلمها منك بعد كده.';
             go.disabled = false; skip.disabled = false;
