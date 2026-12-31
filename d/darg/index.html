@@ -67,6 +67,15 @@
   .ask textarea{width:100%;min-height:62px;border-radius:8px;border:1px solid rgba(138,106,18,.35);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
   .ask button{margin-top:7px;width:100%;border:0;border-radius:8px;padding:10px;font-family:inherit;font-weight:700;background:#8a6a12;color:#fff8e6;cursor:pointer}
   .ask small{display:block;margin-top:6px;font-size:.6rem;color:#6a5747}
+  .dbox{margin-top:12px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#432a1a,#2d1a10);border:1px solid rgba(201,162,39,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .dbox .front{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+  .dbox .front .handle{width:70px;height:8px;margin:0;flex:0 0 auto}
+  .dbox .front b{font-family:'Tajawal',sans-serif;font-size:.86rem;color:var(--brass-lite);flex:1 1 auto;text-align:right}
+  .dbox .front .chev{color:var(--brass);font-size:.8rem;transition:transform .3s}
+  .dbox.open .front .chev{transform:rotate(180deg)}
+  .dbox .inner{max-height:0;overflow:hidden;transition:max-height .55s ease;background:var(--cream);color:var(--ink)}
+  .dbox.open .inner{max-height:1100px}
+  .dbox .pad2{padding:14px;text-align:center}
   .foot{margin-top:12px;font-size:.58rem;letter-spacing:3px;color:rgba(201,185,164,.6);text-align:center}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -88,19 +97,37 @@
         <p class="to">إلى <em>سارة</em></p>
         <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
         <div class="brassline"></div>
+        <p class="hintd" style="font-size:.62rem;color:#6a5747;margin:0">تحت الدرج ده تلات أدراج — اسحب كل واحد من مقبضه</p>
+      </div>
+    </div>
+  </div>
+
+    <div class="dbox" id="dbox1">
+      <div class="front"><span class="handle"></span><b>درج الصور</b><span class="chev">▾</span></div>
+      <div class="inner"><div class="pad2">
+        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
+      </div></div>
+    </div>
+    <div class="dbox" id="dbox2">
+      <div class="front"><span class="handle"></span><b>درج العداد</b><span class="chev">▾</span></div>
+      <div class="inner"><div class="pad2">
         <div class="count"><b id="days">0</b><span>يوم مع بعض</span><i id="live"></i></div>
         <div class="brassline"></div>
         <div class="song"><span class="ico">♪</span><div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
           <audio controls preload="metadata" src="assets/song.mp3"></audio></div>
-        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
-        <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
+      </div></div>
+    </div>
+    <div class="dbox" id="dbox3">
+      <div class="front"><span class="handle"></span><b>درج سؤالك</b><span class="chev">▾</span></div>
+      <div class="inner"><div class="pad2">
+                <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
           <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
           <button id="ansBtn" type="button">ابعت الرد</button>
           <small>الرد بيوصل للي بعتلك الصفحة</small></div>
         <div class="foot">ENG. MOHAREB</div>
-      </div>
+
+      </div></div>
     </div>
-  </div>
 </div>
 <script>
 (function(){
@@ -129,6 +156,10 @@
     document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
   }
   setInterval(tick,30000);
+  ['dbox1','dbox2','dbox3'].forEach(function(id){
+    var box=document.getElementById(id); if(!box) return;
+    box.querySelector('.front').addEventListener('click',function(){ box.classList.toggle('open'); });
+  });
   document.getElementById('ansBtn').addEventListener('click',function(){
     var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
     window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
