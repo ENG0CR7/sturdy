@@ -304,7 +304,6 @@
 
   async function askUpload() {
     if (!UPLOAD.cloud || !UPLOAD.preset) {
-      await bot('بعد التحويل ابعت صورة التحويل، واللينك بيوصلك بعد التأكيد.');
       return;
     }
     await bot('ارفع صورة التحويل 👇');
