@@ -132,7 +132,9 @@
     setStep(4);
 
     await bot('اختار الباقة 👇');
-    answers.package = await askChoice(PACKAGES);
+    do {
+      answers.package = await askChoice(PACKAGES);
+    } while (PACKAGES.indexOf(answers.package) < 0);
     setStep(5);
 
     await bot('أرد عليك فين؟');
@@ -153,7 +155,17 @@
     setStep(6);
 
     await bot('تمام، دي خلاصة طلبك 👇');
-    await showSummary();
+    var action = await showSummary();
+    if (action === 'edit') return runFlow();
+    if (PACKAGES.indexOf(answers.package) < 0) {
+      await bot('لحظة، ناقص أعرف الباقة 👇');
+      do {
+        answers.package = await askChoice(PACKAGES);
+      } while (PACKAGES.indexOf(answers.package) < 0);
+      await bot('تمام، دي خلاصة طلبك 👇');
+      var again2 = await showSummary();
+      if (again2 === 'edit') return runFlow();
+    }
   }
 
   function showSummary() {
@@ -209,6 +221,12 @@
   }
 
   async function submit() {
+    if (PACKAGES.indexOf(answers.package) < 0) {
+      await bot('لحظة، ناقص أعرف الباقة 👇');
+      do {
+        answers.package = await askChoice(PACKAGES);
+      } while (PACKAGES.indexOf(answers.package) < 0);
+    }
     var fd = new URLSearchParams();
     fd.set('_subject', 'طلب جديد — ' + answers.design + ' — ' + answers.name);
     fd.set('التصميم: ', answers.design);
@@ -252,7 +270,7 @@
       await bot('معلش، مافيش اتصال بالنت دلوقتي. طلبك جاهز — ابعته بالإيميل من اللينك ده:');
       var p = el('div', 'oc-msg oc-bot');
       var a = el('a', 'oc-link', 'ابعت الطلب بالإيميل');
-      a.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('طلب صفحة — ' + answers.design) + '&body=' + encodeURIComponent(orderText());
+      a.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('طلب جديد — ' + answers.design + ' — ' + answers.name) + '&body=' + encodeURIComponent(orderText());
       p.appendChild(a);
       logBox.appendChild(p); scrollDown();
       var copy = el('button', 'oc-chip', 'انسخ الطلب');
