@@ -305,6 +305,8 @@ textarea:focus{border-color:rgba(168,64,47,.5)}
     var m = Math.floor(diff%3600000/60000);
     var dEl = document.getElementById('days');
     var sEl = document.getElementById('since');
+    var stEl = document.getElementById('startDate');
+    if (stEl) stEl.textContent = START;
     if (dEl) dEl.textContent = days;
     if (sEl) sEl.textContent = '، ' + h + ' ساعة و ' + m + ' دقيقة';
   }
