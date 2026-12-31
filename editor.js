@@ -390,7 +390,7 @@
     $('mhDone').classList.remove('on');
   }
   async function sendOrder(){
-    var btn = this; btn.disabled = true;
+    var btn = $('mhConfirm'); btn.disabled = true;
     var status = $('mhStatus');
     var f = $('mhShot').files && $('mhShot').files[0];
     if (f) {
