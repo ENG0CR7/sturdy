@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>فانوس — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#06222b;--night2:#0a3642;--amber:#f2b544;--amber-lite:#ffd98a;--cream:#fdf6e6;--ink:#10262b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:#03161d;background-image:radial-gradient(circle at 50% -10%, #0d3d4a 0%, transparent 60%);
+    color:var(--cream);font-family:'Cairo',sans-serif;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:20px 16px 40px}
+  .night{width:100%;max-width:430px}
+  .brand{font-family:'Reem Kufi',sans-serif;font-size:.58rem;letter-spacing:6px;color:var(--amber);text-align:center;margin-bottom:12px}
+  .gate{position:relative;background:linear-gradient(180deg,#0b3540,#07242c);border:1px solid rgba(242,181,68,.45);
+    border-radius:20px 20px 14px 14px;padding:22px 16px;text-align:center;overflow:hidden;
+    box-shadow:0 22px 50px rgba(0,0,0,.6)}
+  .gate:before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(circle,rgba(242,181,68,.22),transparent 65%)}
+  .gate.gone{display:none}
+  .gate.shake{animation:shk .42s}
+  @keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+  .gate h1{position:relative;font-size:1.1rem;margin:0 0 6px;color:var(--amber-lite)}
+  .gate p{position:relative;font-size:.82rem;color:rgba(253,246,230,.75);margin:0 0 14px}
+  .dots{display:flex;gap:10px;justify-content:center;direction:ltr;margin-bottom:14px;position:relative}
+  .dots i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(242,181,68,.7)}
+  .dots i.on{background:var(--amber);box-shadow:0 0 12px rgba(242,181,68,.8)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;position:relative}
+  .key{border:1px solid rgba(242,181,68,.4);border-radius:10px;padding:13px 0;font-family:'Cairo';font-size:1rem;
+    background:rgba(0,0,0,.28);color:var(--amber-lite);cursor:pointer}
+  .key:active{background:rgba(242,181,68,.22)}
+  .key.ghost{background:transparent;border-color:transparent;color:rgba(253,246,230,.55)}
+  .err{min-height:18px;font-size:.76rem;color:#ffb3a0;margin-top:10px;position:relative}
+  .lantern{opacity:0;pointer-events:none;transition:opacity .5s ease}
+  .lantern.live{opacity:1;pointer-events:auto}
+  .glow{position:relative;border-radius:20px;padding:2px;
+    background:radial-gradient(circle at 50% 0%, rgba(242,181,68,.9), rgba(242,181,68,.15) 45%, transparent 70%);
+    transition:background 1.2s ease}
+  .glow.lit{background:radial-gradient(circle at 50% 0%, rgba(255,217,138,.95), rgba(242,181,68,.4) 45%, transparent 72%)}
+  .sheet{background:var(--cream);color:var(--ink);border-radius:16px;padding:20px 16px;text-align:center;
+    box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .sheet .to{font-size:1.45rem;margin:0 0 10px}
+  .sheet .to em{font-style:normal;color:#b8771b}
+  .sheet .msg{font-size:.98rem;line-height:2.05;margin:0 0 16px;white-space:pre-wrap}
+  .line{height:1px;background:linear-gradient(90deg,transparent,rgba(184,119,27,.5),transparent);margin:14px 0}
+  .count b{font-size:2.2rem;color:#b8771b;line-height:1;display:block;text-shadow:0 0 18px rgba(242,181,68,.45)}
+  .count span{font-size:.76rem;color:#6b5a44}.count i{font-style:normal;font-size:.64rem;color:#6b5a44}
+  .song{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:right;margin-top:4px}
+  .song .ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #b8771b;color:#b8771b;flex:0 0 auto}
+  .song .meta{display:flex;flex-direction:column;flex:1 1 auto}
+  .song .meta b{font-size:.8rem}.song .meta small{font-size:.64rem;color:#6b5a44}
+  .song audio{width:100%;margin-top:6px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid rgba(184,119,27,.4)}
+  .ask{margin-top:14px;border:1px solid rgba(184,119,27,.4);border-radius:12px;padding:11px;text-align:right;background:#fffdf5}
+  .ask b{display:block;font-size:.88rem;color:#b8771b;margin-bottom:7px}
+  .ask textarea{width:100%;min-height:60px;border-radius:9px;border:1px solid rgba(184,119,27,.35);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
+  .ask button{margin-top:7px;width:100%;border:0;border-radius:9px;padding:10px;font-family:inherit;font-weight:700;background:#b8771b;color:#fff9ec;cursor:pointer}
+  .ask small{display:block;margin-top:6px;font-size:.6rem;color:#6b5a44}
+  .cap{height:26px;margin:0 auto 2px;width:56%;background:linear-gradient(180deg,#f2b544,#8a5a12);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+  .glass{position:relative;border-radius:14px 14px 8px 8px;border:2px solid rgba(242,181,68,.55);overflow:hidden;
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,217,138,.32), rgba(6,34,43,.9) 68%);padding:14px 12px 12px}
+  .glass:after{content:'';position:absolute;top:0;bottom:0;right:14%;width:10px;background:linear-gradient(90deg,rgba(255,255,255,.22),transparent);border-radius:6px}
+  .flame{position:relative;text-align:center;padding:6px 0 10px}
+  .flame b{display:block;font-size:2.1rem;color:#ffe6ad;line-height:1;text-shadow:0 0 26px rgba(242,181,68,.95),0 0 60px rgba(242,181,68,.6)}
+  .flame small{display:block;font-size:.6rem;color:rgba(253,246,230,.8);letter-spacing:2px;margin-top:4px}
+  .flame i{display:block;font-style:normal;font-size:.6rem;color:rgba(253,246,230,.7);margin-top:2px}
+  .glassimg{border-radius:10px;overflow:hidden;border:1px solid rgba(242,181,68,.4)}
+  .glassimg img{width:100%;aspect-ratio:16/11;object-fit:cover;display:block}
+  .base{height:14px;margin:0 auto;width:74%;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#f2b544,#7a4d10)}
+  .tag{position:relative;margin:16px 6px 0;background:var(--cream);color:var(--ink);border-radius:4px;padding:16px 14px 18px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .tag:before{content:'';position:absolute;top:-16px;left:50%;width:1px;height:16px;background:rgba(242,181,68,.8)}
+  .tag .to{font-size:1.4rem;margin:0 0 9px}
+  .tag .to em{font-style:normal;color:#b8771b}
+  .tag .msg{font-size:.97rem;line-height:2;margin:0;white-space:pre-wrap}
+  .knob{display:flex;align-items:center;gap:9px;justify-content:center;margin:12px 0 0}
+  .knob button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(242,181,68,.7);background:rgba(0,0,0,.3);color:var(--amber-lite);cursor:pointer;font-size:.8rem}
+  .knob span{font-size:.66rem;color:rgba(253,246,230,.7)}
+  .fold{margin:14px 6px 0;background:#fffdf5;color:var(--ink);border-radius:10px;padding:12px 14px;text-align:right;border-top:2px dashed rgba(184,119,27,.6)}
+  .fold b{display:block;font-size:.88rem;color:#b8771b;margin-bottom:7px}
+  .fold textarea{width:100%;min-height:56px;border-radius:9px;border:1px solid rgba(184,119,27,.35);padding:8px;font-family:inherit;font-size:.86rem;resize:vertical}
+  .fold button{margin-top:7px;width:100%;border:0;border-radius:9px;padding:9px;font-family:inherit;font-weight:700;background:#b8771b;color:#fff9ec;cursor:pointer}
+  .fold small{display:block;margin-top:6px;font-size:.58rem;color:#6b5a44}
+  .foot{margin-top:12px;font-size:.56rem;letter-spacing:3px;color:rgba(253,246,230,.5);text-align:center}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="night">
+  <div class="brand">ENG. MOHAREB</div>
+  <div class="gate" id="gate">
+    <h1>الفانوس مطفي</h1>
+    <p>اكتب الكود اللي وصلك عشان الفانوس ينوّر</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="lantern" id="lantern">
+    <div class="cap"></div>
+    <div class="glass" id="glow">
+      <div class="flame"><b id="days">0</b><small>يوم مع بعض</small><i id="live"></i></div>
+      <div class="glassimg"><img src="assets/photo-1.png" alt=""></div>
+    </div>
+    <div class="base"></div>
+    <div class="tag">
+      <p class="to">إلى <em>منة</em></p>
+      <p class="msg">سنة حلوة يا منة، وعقبال مية سنة.</p>
+    </div>
+    <div class="knob">
+      <button id="playbtn" type="button" aria-label="شغّل الأغنية">▶</button>
+      <span>الموسيقى · song.mp3</span>
+    </div>
+    <audio id="au" preload="metadata" src="assets/song.mp3" style="display:none"></audio>
+    <div class="fold">
+      <b>إيه أكتر حاجة ضحكتك السنة دي؟</b>
+      <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
+      <button id="ansBtn" type="button">ابعت الرد</button>
+      <small>الرد بيوصل للي بعتلك الصفحة</small>
+    </div>
+  </div>
+  <div class="foot">ENG. MOHAREB</div>
+</div>
+<script>
+(function(){
+  var CODE = '7391', START='2024-02-11', entered='';
+  var gate=document.getElementById('gate'), dots=document.getElementById('dots').children, err=document.getElementById('err');
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
+    var b=document.createElement('button'); b.type='button'; b.className='key'+(k===''?' ghost':''); b.textContent=k;
+    if(k==='') b.disabled=true;
+    b.addEventListener('click',function(){
+      if(k==='⌫'){entered=entered.slice(0,-1);paint();return;}
+      if(entered.length>=4) return; entered+=k; paint(); if(entered.length===4) setTimeout(check,180);
+    });
+    document.getElementById('pad').appendChild(b);
+  });
+  function paint(){for(var i=0;i<dots.length;i++)dots[i].className=i<entered.length?'on':'';}
+  function check(){
+    if(entered===CODE){
+      gate.classList.add('gone');
+      document.getElementById('lantern').classList.add('live');
+      setTimeout(function(){document.getElementById('glow').classList.add('lit');},80);
+      tick(); return;
+    }
+    err.textContent='الكود مش صح، جرّب تاني'; gate.classList.add('shake');
+    setTimeout(function(){gate.classList.remove('shake');},460); entered=''; paint();
+  }
+  function tick(){
+    var ms=Date.now()-new Date(START+'T00:00:00').getTime(); if(!(ms>0))ms=0;
+    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
+    document.getElementById('days').textContent=d;
+    document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
+  }
+  setInterval(tick,30000);
+  var pb=document.getElementById('playbtn'), au=document.getElementById('au');
+  if(pb&&au){ pb.addEventListener('click',function(){
+    if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; }
+  }); au.addEventListener('ended',function(){ pb.textContent='▶'; }); }
+  document.getElementById('ansBtn').addEventListener('click',function(){
+    var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
+    window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
