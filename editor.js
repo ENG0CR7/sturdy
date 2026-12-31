@@ -36,9 +36,9 @@
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
   var PACKAGES = [
-    { name:'أساسي — ١٥٠ جنيه', short:'أساسي ١٥٠', reply:false, styles:false },
-    { name:'مميز — ٢٠٠ جنيه', short:'مميز ٢٠٠', reply:true, styles:true },
-    { name:'بريميوم — ٣٠٠ جنيه', short:'بريميوم ٣٠٠', reply:true, styles:true }
+    { name:'أساسي — ١٠٠ جنيه', short:'أساسي ١٠٠', reply:false, styles:false },
+    { name:'مميز — ١٥٠ جنيه', short:'مميز ١٥٠', reply:true, styles:true },
+    { name:'بريميوم — ٢٠٠ جنيه', short:'بريميوم ٢٠٠', reply:true, styles:true }
   ];
   var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'' };
   var root = null;
