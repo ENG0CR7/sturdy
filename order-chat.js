@@ -1,0 +1,391 @@
+/* ENG. MOHAREB — order chat. Shared by the gallery and the sixteen design pages.
+   Orders are emailed to the studio address; the page URL and design name ride along. */
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://flowform.to/' + ['abokamalmostafa', '555', '@gmail', '.com'].join('');
+  var MAILTO   = ['abokamalmostafa', '555', '@gmail', '.com'].join('');
+
+  var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
+  var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
+
+  var PAGE_URL = location.origin + location.pathname;
+
+  var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
+  var answers = { design: '', name: '', message: '', occasion: '', channel: '', contact: '' };
+  var pending = null;      // {resolve, kind, opts}
+  var busy = false, finished = false, built = false;
+
+  /* ---------- small helpers ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function scrollDown() { if (logBox) logBox.scrollTop = logBox.scrollHeight; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function bot(text) {
+    var t = el('div', 'oc-msg oc-bot oc-typing');
+    t.appendChild(el('i')); t.appendChild(el('i')); t.appendChild(el('i'));
+    logBox.appendChild(t); scrollDown();
+    return wait(420).then(function () {
+      t.parentNode && t.parentNode.removeChild(t);
+      var m = el('div', 'oc-msg oc-bot', text);
+      logBox.appendChild(m); scrollDown();
+      return wait(60);
+    });
+  }
+  function me(text) { logBox.appendChild(el('div', 'oc-msg oc-me', text)); scrollDown(); }
+
+  function setStep(n) {
+    if (!dots) return;
+    for (var i = 0; i < dots.children.length; i++) dots.children[i].className = i < n ? 'on' : '';
+  }
+
+  /* ---------- waiting for an answer ---------- */
+  function askText(opts) {
+    return new Promise(function (resolve) {
+      pending = { kind: 'text', opts: opts || {}, resolve: resolve };
+      field.value = '';
+      field.placeholder = (opts && opts.placeholder) || 'اكتب هنا…';
+      field.rows = 1;
+      field.style.height = '';
+      field.disabled = false;
+      sendBtn.disabled = false;
+      setTimeout(function () { try { field.focus(); } catch (e) {} }, 60);
+    });
+  }
+
+  function askChoice(items, opts) {
+    return new Promise(function (resolve) {
+      pending = { kind: 'choice', opts: opts || {}, resolve: resolve };
+      chipsBox.innerHTML = '';
+      items.forEach(function (item) {
+        var c = el('button', 'oc-chip', item);
+        c.type = 'button';
+        c.addEventListener('click', function () { answer(item); });
+        chipsBox.appendChild(c);
+      });
+      field.disabled = true; sendBtn.disabled = true;
+      field.placeholder = 'اختار من فوق ☝️';
+      scrollDown();
+    });
+  }
+
+  function clearChips() { chipsBox.innerHTML = ''; }
+
+  function answer(value) {
+    if (!pending) return;
+    var p = pending; pending = null;
+    clearChips();
+    field.disabled = false; sendBtn.disabled = false;
+    me(value);
+    p.resolve(value);
+  }
+
+  function reject(text) {
+    return bot(text).then(function () {
+      if (pending) { field.focus(); }
+    });
+  }
+
+  /* ---------- validation ---------- */
+  function validPhone(v) { var d = (v || '').replace(/[^\d+]/g, ''); return d.replace(/\D/g, '').length >= 10; }
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || '').trim()); }
+
+  /* ---------- the conversation ---------- */
+  async function runFlow() {
+    finished = false;
+
+    if (answers.design) {
+      await bot('أهلاً 👋 التصميم اللي اخترته: ' + answers.design + ' ✨');
+    } else {
+      await bot('أهلاً 👋 أنا من فريق ENG. MOHAREB. هسألك كام سؤال صغير وأبعت طلبك على طول.');
+      await bot('اختار التصميم اللي عجبك 👇');
+      answers.design = await askChoice(DESIGNS);
+    }
+    setStep(1);
+
+    await bot('الصفحة لمين؟ اكتب اسم اللي بتحبه 💛');
+    do {
+      answers.name = (await askText({ placeholder: 'مثلاً: سارة' })).trim();
+      if (answers.name.length < 2) await reject('اكتب الاسم من فضلك');
+    } while (answers.name.length < 2);
+    setStep(2);
+
+    await bot('اكتب الرسالة اللي عايزها على الصفحة. خد وقتك، دي أهم خطوة.');
+    do {
+      answers.message = (await askText({ placeholder: 'اكتب رسالتك هنا…', multiline: true })).trim();
+      if (answers.message.length < 10) await reject('اكتب الرسالة كاملة (١٠ حروف على الأقل)');
+    } while (answers.message.length < 10);
+    setStep(3);
+
+    await bot('المناسبة إيه؟');
+    answers.occasion = await askChoice(OCCASIONS.concat(['حاجة تانية']));
+    if (answers.occasion === 'حاجة تانية') {
+      await bot('اكتب المناسبة');
+      answers.occasion = (await askText({ placeholder: 'مثلاً: عيد جوازنا' })).trim() || 'مناسبة خاصة';
+    }
+    setStep(4);
+
+    await bot('أرد عليك فين؟');
+    answers.channel = await askChoice(['واتساب', 'إيميل']);
+    if (answers.channel === 'إيميل') {
+      await bot('اكتب إيميلك');
+      do {
+        answers.contact = (await askText({ placeholder: 'name@example.com' })).trim();
+        if (!validEmail(answers.contact)) await reject('اكتب إيميل صحيح من فضلك');
+      } while (!validEmail(answers.contact));
+    } else {
+      await bot('اكتب رقم الواتساب بتاعك');
+      do {
+        answers.contact = (await askText({ placeholder: '01xxxxxxxxx' })).trim();
+        if (!validPhone(answers.contact)) await reject('اكتب رقم صحيح من فضلك');
+      } while (!validPhone(answers.contact));
+    }
+    setStep(5);
+
+    await bot('تمام، دي خلاصة طلبك 👇');
+    await showSummary();
+  }
+
+  function showSummary() {
+    return new Promise(function (resolve) {
+      var card = el('div', 'oc-summary');
+      [['التصميم', answers.design], ['اسم صاحب الصفحة', answers.name], ['الرسالة', answers.message],
+       ['المناسبة', answers.occasion], ['الرد على', answers.channel + ' — ' + answers.contact]]
+        .forEach(function (row) {
+          var r = el('div', 'oc-row');
+          r.appendChild(el('span', '', row[0]));
+          r.appendChild(el('b', '', row[1]));
+          card.appendChild(r);
+        });
+
+      var actions = el('div', 'oc-actions');
+      var go = el('button', 'oc-go', 'ابعت الطلب');
+      go.type = 'button';
+      var again = el('button', 'oc-again', 'تعديل');
+      again.type = 'button';
+      actions.appendChild(go); actions.appendChild(again);
+      card.appendChild(actions);
+      logBox.appendChild(card); scrollDown();
+
+      field.disabled = true; sendBtn.disabled = true; field.placeholder = 'اضغط «ابعت الطلب»';
+
+      go.addEventListener('click', function () {
+        go.disabled = true; again.disabled = true;
+        card.removeChild(actions);
+        me('ابعت الطلب');
+        resolve('send');
+      });
+      again.addEventListener('click', function () {
+        card.removeChild(actions);
+        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.channel = ''; answers.contact = '';
+        logBox.removeChild(card);
+        resolve('edit');
+      });
+    });
+  }
+
+  function orderText() {
+    return [
+      'طلب صفحة جديدة — ENG. MOHAREB',
+      'التصميم: ' + answers.design,
+      'اسم صاحب الصفحة: ' + answers.name,
+      'الرسالة: ' + answers.message,
+      'المناسبة: ' + answers.occasion,
+      'الرد على: ' + answers.channel + ' — ' + answers.contact,
+      'صفحة الطلب: ' + PAGE_URL
+    ].join('\n');
+  }
+
+  async function submit() {
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'طلب جديد — ' + answers.design + ' — ' + answers.name);
+    fd.set('التصميم: ', answers.design);
+    fd.set('اسم صاحب الصفحة: ', answers.name);
+    fd.set('الرسالة: ', answers.message);
+    fd.set('المناسبة: ', answers.occasion);
+    fd.set('الرد على: ', answers.channel + ' — ' + answers.contact);
+    fd.set('صفحة الطلب: ', PAGE_URL);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    if (answers.channel === 'إيميل' && validEmail(answers.contact)) fd.set('email', answers.contact);
+
+    var typing = el('div', 'oc-msg oc-bot oc-typing');
+    typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
+    logBox.appendChild(typing); scrollDown();
+
+    var ok = false;
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: fd.toString(),
+        redirect: 'manual'
+      });
+      ok = (res.type === 'opaqueredirect') || res.ok || (res.status >= 300 && res.status < 400);
+    } catch (e) { ok = false; }
+
+    typing.parentNode && typing.parentNode.removeChild(typing);
+    finished = true;
+
+    if (ok) {
+      await bot('تم استلام طلبك ✓');
+      await bot('فريق ENG. MOHAREB هيرد عليك على ' + answers.contact + ' في أقرب وقت. لو حابب تضيف حاجة، ابعتها في نفس المحادثة.');
+      var note = el('div', 'oc-note', 'شكراً لثقتك 💛');
+      logBox.appendChild(note); scrollDown();
+      field.disabled = true; sendBtn.disabled = true; field.placeholder = 'تم إرسال طلبك';
+      setStep(5);
+    } else {
+      await bot('معلش، مافيش اتصال بالنت دلوقتي. طلبك جاهز — ابعته بالإيميل من اللينك ده:');
+      var p = el('div', 'oc-msg oc-bot');
+      var a = el('a', 'oc-link', 'ابعت الطلب بالإيميل');
+      a.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('طلب صفحة — ' + answers.design) + '&body=' + encodeURIComponent(orderText());
+      p.appendChild(a);
+      logBox.appendChild(p); scrollDown();
+      var copy = el('button', 'oc-chip', 'انسخ الطلب');
+      copy.type = 'button';
+      copy.addEventListener('click', function () {
+        var t = orderText();
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { copy.textContent = 'اتنسخ ✓'; });
+        else { copy.textContent = 'مش متاح'; }
+      });
+      chipsBox.innerHTML = ''; chipsBox.appendChild(copy);
+      field.disabled = true; sendBtn.disabled = true;
+    }
+  }
+
+  async function start() {
+    if (busy) return;
+    busy = true;
+    try {
+      await runFlow();
+      if (!finished) await submit();
+    } finally {
+      busy = false;
+    }
+  }
+
+  /* ---------- shell ---------- */
+  function build(designName) {
+    overlay = el('div', 'oc-overlay');
+    overlay.hidden = true;
+
+    sheet = el('div', 'oc-sheet');
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', 'اطلب من هنا');
+
+    var head = el('div', 'oc-head');
+    head.appendChild(el('span', 'oc-avatar', 'M'));
+    var who = el('div', 'oc-who');
+    who.appendChild(el('b', '', 'ENG. MOHAREB'));
+    who.appendChild(el('small', '', 'بيرد عليك في أقرب وقت'));
+    head.appendChild(who);
+    closeBtn = el('button', 'oc-close', '×');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'إغلاق');
+    head.appendChild(closeBtn);
+
+    dots = el('div', 'oc-progress');
+    for (var i = 0; i < 5; i++) dots.appendChild(el('i'));
+
+    logBox = el('div', 'oc-log');
+    logBox.setAttribute('role', 'log');
+    logBox.setAttribute('aria-live', 'polite');
+
+    chipsBox = el('div', 'oc-chips');
+
+    form = el('form', 'oc-input');
+    field = el('textarea', 'oc-field');
+    field.rows = 1;
+    field.setAttribute('autocomplete', 'off');
+    field.setAttribute('enterkeyhint', 'send');
+    sendBtn = el('button', 'oc-send', 'إرسال');
+    sendBtn.type = 'submit';
+    form.appendChild(field);
+    form.appendChild(sendBtn);
+
+    sheet.appendChild(head);
+    sheet.appendChild(dots);
+    sheet.appendChild(logBox);
+    sheet.appendChild(chipsBox);
+    sheet.appendChild(form);
+    overlay.appendChild(sheet);
+    document.body.appendChild(overlay);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = field.value;
+      if (!pending) return;
+      if (pending.kind === 'choice') return;
+      if (pending.opts.multiline) {
+        if (v.trim().length === 0) return;
+        answer(v.trim());
+      } else {
+        if (v.trim().length === 0) return;
+        answer(v.trim());
+      }
+    });
+
+    field.addEventListener('input', function () {
+      field.style.height = 'auto';
+      field.style.height = Math.min(field.scrollHeight, 120) + 'px';
+    });
+
+    field.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      if (pending && pending.kind === 'text' && pending.opts.multiline) return; // newline in the letter
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
+
+    closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) close();
+    });
+
+    built = true;
+    return designName;
+  }
+
+  function close() {
+    overlay.hidden = true;
+    document.body.classList.remove('oc-locked');
+  }
+
+  function open(trigger) {
+    var design = (trigger.getAttribute('data-design') || '').trim();
+    if (!built) build(design);
+    answers.design = design;
+    overlay.hidden = false;
+    document.body.classList.add('oc-locked');
+    if (!logBox.childNodes.length || finished) {
+      logBox.innerHTML = '';
+      chipsBox.innerHTML = '';
+      answers.name = answers.message = answers.occasion = answers.channel = answers.contact = '';
+      finished = false;
+      setStep(0);
+      start();
+    } else {
+      setTimeout(function () { try { field.focus(); } catch (e) {} }, 80);
+    }
+  }
+
+  function wire() {
+    var triggers = document.querySelectorAll('[data-order-open]');
+    for (var i = 0; i < triggers.length; i++) {
+      triggers[i].addEventListener('click', function (e) {
+        e.preventDefault();
+        open(this);
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();
