@@ -123,6 +123,18 @@
   .tier li:first-child{border-top:0}
   .tier li b{color:var(--gold);flex:0 0 auto;font-weight:700}
   .live{text-align:center;margin:16px 0 0;font-size:.95rem;color:var(--gold)}
+  .cta{text-decoration:none}
+  .pricebar{margin:16px auto 0;display:flex;align-items:baseline;justify-content:center;gap:9px;color:#4b4038}
+  .pricebar b{font-size:2.15rem;font-weight:700;color:#c4662c;line-height:1}
+  .pricebar span{font-size:.88rem;color:#8a7663}
+  .cta-top{margin-top:20px;display:flex;justify-content:center}
+  .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .steps li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:.76rem;line-height:1.5;color:#6f6157}
+  .steps li b{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff8ef;border:1px solid rgba(196,102,44,.45);color:#c4662c;font-size:.85rem;font-weight:700}
+  h2.designs{margin:30px 0 14px;font-size:1rem;color:#a0763a;font-weight:600}
+  .inside{text-align:center;font-size:.95rem;line-height:1.95;color:#4b4038;margin:30px auto 0;max-width:26em}
+  .inside2{text-align:center;font-size:.88rem;line-height:1.9;color:#7b6a5c;margin:10px auto 0;max-width:26em}
+
 
   .cta-wrap{margin-top:26px;text-align:center}
   .cta{
@@ -219,10 +231,19 @@
 <div class="wrap">
   <header>
     <div class="brand">ENG. MOHAREB</div>
-    <h1>ست تصاميم، وصفحة واحدة <em>باسم اللي بتحبه</em></h1>
-    <p class="sub">دوس على التصميم اللي عاجبك، شوفه الأول، وبعدين اكتب الاسم والرسالة جواه — بتتغير قدامك وانت بتكتب.</p>
+    <h1>صفحة <em>باسم اللي بتحبه</em></h1>
+    <p class="sub">رسالة وأغنية وصور في صفحة واحدة، مقفولة بكود سري — وبتوصلها لينك على واتساب.</p>
+    <div class="pricebar"><b>١٥٠</b> جنيه <span>سعر واحد، مفيش غيره</span></div>
+    <div class="cta-top"><a class="cta" href="#designs">اختار تصميمك ↓</a></div>
   </header>
 
+  <ol class="steps">
+    <li><b>١</b><span>اختار التصميم</span></li>
+    <li><b>٢</b><span>اكتب الاسم والرسالة</span></li>
+    <li><b>٣</b><span>ادفع واستلم اللينك</span></li>
+  </ol>
+
+  <h2 class="designs" id="designs">التصاميم</h2>
   <div class="grid">
       <a class="card" href="../d/mazrouf/" data-design="مظروف" aria-label="مظروف — شوف التصميم">
         <div class="pv" style="--pbg:#f6ead6;--pac:#a32a34;--ptx:#2a1d12;--pfont:'Amiri',Georgia,serif;--prad:26px">
@@ -315,28 +336,13 @@
         </div>
       </a>
   </div>
-  </div>
 
-  <section class="packs">
-    <div class="rule"></div>
-    <h2>الباقة</h2>
-    <div class="tiers">
-      <div class="tier mid">
-        <div class="tname">الباقة الكاملة — ١٥٠ جنيه</div>
-        <ul>
-          <li><b>✦</b><span>صفحة باسم اللي بتحبه، بكود سري إنت اللي تحدده.</span></li>
-          <li><b>✦</b><span>رسالتك، وسؤالك اللي بيرد عليه، والرد بيوصلنا وإحنا نبعتهولك على واتساب.</span></li>
-          <li><b>✦</b><span>أغنية الصفحة، وصورك، وعدّاد الأيام من يوم ما بدأتوا.</span></li>
-          <li><b>✦</b><span>لينك باسمه، وتسليم في ساعة.</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="live">سعر واحد، وكل حاجة جواه</p>
-  </section>
+  <p class="inside">كله جوه: رسالتك، وسؤالك، وأغنية، وصور، وعداد أيام.</p>
+  <p class="inside2">الرد على سؤالك بيوصلنا وإحنا نبعتهولك على واتساب.</p>
 
   <div class="cta-wrap">
     <button type="button" class="cta oc-cta" data-edit-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.3 1.2 4.4 3.2 5.8-.2 1.2-.8 2.4-1.7 3.3-.2.2 0 .6.3.6 2.1-.2 3.8-1 4.9-1.8 1 .3 2 .4 3.3.4 5.1 0 9-3.4 9-7.6S17.1 3 12 3z"/></svg>
-      اطلب من هنا
+      اطلب من هنا — ١٥٠ جنيه
     </button>
     <nav class="soc" aria-label="حسابات ENG. MOHAREB">
       <a class="soc-a" href="https://www.tiktok.com/@moharebcr7" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3h-2.6v11.4a2.5 2.5 0 1 1-2.1-2.5V9.2a5.1 5.1 0 1 0 4.7 5.1V9.1a6.2 6.2 0 0 0 3.5 1.1V7.6a3.6 3.6 0 0 1-3.5-3.6V3z"/></svg></a>
