@@ -151,3 +151,4 @@ a.oc-page-link:hover{text-decoration:underline}
 .oc-pack{background:rgba(233,201,120,.06);border:1px solid rgba(233,201,120,.24);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
 .oc-pack-name{font-size:.82rem;color:#e9c978;font-weight:700}
 .oc-pack-line{font-size:.78rem;line-height:1.65;color:rgba(237,241,255,.8)}
+.oc-pay-imp{font-size:.78rem;font-weight:700;color:#f6ecd2;background:rgba(233,201,120,.12);border:1px solid rgba(233,201,120,.3);border-radius:9px;padding:8px 10px;line-height:1.6}
