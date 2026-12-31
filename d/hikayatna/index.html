@@ -152,14 +152,14 @@ function render2(){
   $('flip').replaceChildren.apply($('flip'), L(C.flips).map(function(l){
     var p=l.split('|'), f=T((p[0]||'').trim()), b=T((p[1]||'').trim());
     var c=h('div','fc'), i=h('div','fi');
-    i.append(h('div','ff f1', f), h('div','ff f2', b));
+    i.append(h('div','ff', f), h('div','ff fb', b));
     c.append(i);
-    c.onclick=function(){ i.classList.toggle('on') };
+    c.onclick=function(){ c.classList.toggle('on') };
     return c;
   }));
   $('tl').replaceChildren.apply($('tl'), L(C.tl).map(function(l){
     var p=l.split('|'), e=h('div','te');
-    e.append(h('b','', (p[1]||'').trim()), h('small','', (p[0]||'').trim()), h('p','', T((p[2]||'').trim())));
+    e.append(h('div','td', (p[0]||'').trim()), h('b','', T((p[1]||'').trim())), h('p','', T((p[2]||'').trim())));
     return e;
   }));
   var ow=L(C.ow);
