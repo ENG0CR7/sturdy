@@ -14,13 +14,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 
 DESIGNS = {
-    "مظروف": "mazrouf", "درج": "darg", "كاسيت": "kasit",
-    "ستارة": "setara", "فانوس": "fanoos", "تذكرة": "tazkara",
-    "حكايتنا": "hikayatna", "رسالة من القلب": "risala",
-    "ظرف بريدي": "barid",
+    # the eight in the gallery
+    "ظرف مختوم": "makhtoum", "درج مقفول": "moqfal",
+    "حكايتنا": "hikayatna-asl", "رسالة خاصة": "khasa",
+    "ستارة": "setara", "تذكرة": "tazkara",
+    "فانوس": "fanoos", "كاسيت": "kasit",
+    # out of the gallery, still buildable for pages already sold
+    "مظروف": "mazrouf", "درج": "darg", "ظرف بريدي": "barid",
+    "رسالة من القلب": "risala", "حكايتنا القديم": "hikayatna",
 }
 # (what the customer pays, the list price it is discounted from)
-PRICES = {"hikayatna": (150, 200), "risala": (150, 200)}
+PRICES = {"hikayatna-asl": (150, 200), "khasa": (150, 200),
+          "hikayatna": (150, 200), "risala": (150, 200)}
 DEFAULT_PRICES = (100, 150)
 # these two carry their content in a var ORDER={...} line instead of template text
 ORDER_TEMPLATES = {"hikayatna", "risala"}

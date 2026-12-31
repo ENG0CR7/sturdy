@@ -131,7 +131,7 @@ body{
 @keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .ttl{font:600 8.5px 'Cairo';letter-spacing:3px;color:var(--orange-d);margin:0 0 9px}
 .to{font-family:'Reem Kufi',sans-serif;font-size:25px;line-height:1.5;margin:0 0 7px;text-align:center}
-.to em{font-style:normal;color:var(--orange-d)}
+.to em{font-style:normal;color:var(--orange-d);font-size:17px}
 .msg{font:400 14.5px/2 'Cairo';margin:0 0 13px;white-space:pre-wrap;text-align:center;color:#242424}
 .film{display:flex;gap:0;background:#191919;border-radius:5px;padding:9px 8px;position:relative;overflow:hidden}
 .film::before,.film::after{content:"";position:absolute;left:0;right:0;height:4px;
@@ -203,7 +203,7 @@ body{
 
     <div class="transport locked" id="transport">
       <button class="play" id="pb" type="button" aria-label="شغّل الأغنية">▶</button>
-      <div class="meta"><b>أغنية الشريط</b><small>song.mp3</small></div>
+      <div class="meta"><b>أغنية الشريط</b><small>أغنية.mp3</small></div>
       <button class="flipb" id="flip" type="button"><i aria-hidden="true">⇄</i>اقلب الشريط</button>
     </div>
     <audio id="au" preload="metadata" src="assets/song.mp3" loop></audio>
@@ -303,6 +303,18 @@ body{
     document.getElementById('inlay').setAttribute('data-s', side);
     document.getElementById('sideLbl').textContent = side.toUpperCase();
   });
+
+  /* ---- the date reads DD-MM-YYYY; orders arrive as YYYY-MM-DD ---- */
+  (function(){
+    var sd = document.getElementById('startDate');
+    if (sd) {
+      var v = sd.textContent.trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        var q = v.split('-');
+        sd.textContent = q[2] + '-' + q[1] + '-' + q[0];
+      }
+    }
+  })();
 
   /* ---- counter + tape clock ---- */
   function pad(n){ return (n < 10 ? '0' : '') + n; }

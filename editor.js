@@ -16,15 +16,14 @@
     maxMB: 40
   };
   var PALETTE = {
-    'مظروف':['#f6ead6','#a32a34',"'Amiri', Georgia, serif",false],
-    'درج':['#2b1a12','#c9a227',"'Tajawal', 'Segoe UI', sans-serif",true],
-    'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true],
+    'ظرف مختوم':['#e7d7bd','#a8402f',"'Tajawal', 'Segoe UI', sans-serif",false],
+    'درج مقفول':['#130b08','#d8b45a',"'Tajawal', 'Segoe UI', sans-serif",true],
+    'حكايتنا':['#0b0a0c','#ff3b63',"'Cairo', 'Segoe UI', sans-serif",true],
+    'رسالة خاصة':['#fbeeec','#7b1e2b',"'Tajawal', 'Segoe UI', sans-serif",false],
     'ستارة':['#5c0f1b','#e2b757',"'Amiri', Georgia, serif",true],
-    'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
     'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true],
-    'حكايتنا':['#0a0a0a','#ff5a76',"'Cairo', 'Segoe UI', sans-serif",true],
-    'رسالة من القلب':['#fffcf9','#7a1c36',"'Amiri', Georgia, serif",false],
-    'ظرف بريدي':['#f7eedb','#b03a38',"'Amiri', Georgia, serif",false]
+    'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
+    'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true]
   };
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
