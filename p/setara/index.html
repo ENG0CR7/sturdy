@@ -535,7 +535,8 @@
   var cur=0, moving=false;
 
   function setAct(i){
-    if(IDS[i]==='scenes' && typeof showScene==='function') setTimeout(function(){ showScene(scn); }, 60);
+    if(IDS[i]==='a2' && typeof showScene==='function') setTimeout(function(){ showScene(scn); }, 60);
+    if(i===0) setTimeout(typeLetter, 60);
     for(var k=0;k<IDS.length;k++) document.getElementById(IDS[k]).classList.toggle('on', k===i);
     for(var s=0;s<stops.length;s++) stops[s].className = s===i?'on':'';
     actno.textContent = ORD[i];
@@ -567,6 +568,7 @@
     setTimeout(function(){ wrap.classList.add('open'); },120);
     setTimeout(function(){ gate.classList.add('gone'); },1150);
     tick(); setInterval(tick,20000);
+    typeLetter();
     /* the song starts by itself once the code opens the curtain */
     try { au.play().catch(function(){}); } catch(e){}
     document.addEventListener('click', function once(){
@@ -633,6 +635,38 @@
       var b=document.createElement('b'); b.textContent=ymd(r.d);
       li.appendChild(sp); li.appendChild(b); ul.appendChild(li);
     });
+  }
+
+  /* ---------- the letter writes itself, letter by letter ---------- */
+  var msgEl=document.querySelector('.msg');
+  var msgParas=null, typeTimer=null, typedDone=false;
+  function esc(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function readParas(){
+    if (msgParas) return msgParas;
+    var raw=msgEl.innerHTML.split(/<br\s*\/?>\s*<br\s*\/?>/i);
+    msgParas=raw.map(function(h){ var d=document.createElement('div'); d.innerHTML=h; return d.textContent; });
+    return msgParas;
+  }
+  function typeLetter(){
+    if(!msgEl) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paras=readParas();
+    if (typeTimer) { clearTimeout(typeTimer); typeTimer=null; }
+    if (reduce) { return; }
+    typedDone=false;
+    msgEl.innerHTML='';
+    var pi=0, ci=0;
+    function frame(){
+      if (pi>=paras.length) { typedDone=true; typeTimer=null; return; }
+      ci++;
+      var html='';
+      for (var i=0;i<pi;i++) html += esc(paras[i]) + '<br><br>';
+      html += esc(paras[pi].slice(0,ci));
+      msgEl.innerHTML = html;
+      if (ci >= paras[pi].length) { pi++; ci=0; typeTimer=setTimeout(frame, 650); }
+      else typeTimer=setTimeout(frame, 26);
+    }
+    frame();
   }
 
   /* ---------- scenes ---------- */
