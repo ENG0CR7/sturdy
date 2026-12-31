@@ -412,7 +412,12 @@
     if (box) box.style.display = free ? 'none' : '';
     if (note) note.style.display = free ? 'none' : '';
     if (shot) shot.style.display = free ? 'none' : '';
-    if (head) head.textContent = 'الدفع — اتصالات كاش';
+    if (head) head.textContent = free ? 'العرض — أول ٣ طلبات مجاني' : 'الدفع — اتصالات كاش';
+    var ol = $('mhOffer');
+    if (ol) {
+      if (free) { ol.style.display='block'; ol.textContent = OFFER.label + ' · فاضل ' + ((OFFER.total||0)-(OFFER.used||0)) + ' طلبات'; }
+      else { ol.style.display='none'; }
+    }
     $('mhConfirm').textContent = free ? 'ابعت الطلب — مجاني' : 'أكدت التحويل — ابعت الطلب';
     $('mhSheet').classList.add('on');
     $('mhPayStep').style.display = 'block';
