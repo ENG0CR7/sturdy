@@ -161,7 +161,13 @@
     $('mhCopyCode').addEventListener('click', function(){ copy(st.code, this); });
     $('mhCopyLink').addEventListener('click', function(){ copy(pageLink(), this); });
     $('mhClose').addEventListener('click', function(){ $('mhSheet').classList.remove('on'); });
-    $('mhConfirm').addEventListener('click', sendOrder);
+    $('mhConfirm').addEventListener('click', function(){
+      sendOrder().catch(function(err){
+        if (window.console) console.error('sendOrder', err);
+        var el = $('mhStatus');
+        if (el) el.textContent = 'حصلت مشكلة في الإرسال. طلبك محفوظ على الشاشة — ابعته على واتساب واكتب الكود ' + (st.code || '') + '.';
+      });
+    });
     $('mhBack').addEventListener('click', close);
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape' && root && root.classList.contains('on')) {
@@ -403,10 +409,10 @@
     fd.set('اسم صاحب الصفحة: ', st.name);
     fd.set('الرسالة: ', st.message);
     fd.set('المناسبة: ', st.occasion);
+    var pk = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (pk.styles) fd.set('السؤال: ', st.ask || '');
     fd.set('كود الصفحة: ', st.pageCode || '');
     fd.set('تاريخ البداية: ', st.start + ' (' + parts(st.start).days + ' يوم)');
-    var pk = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (pk.styles) fd.set('شكل العداد: ', st.style);
     fd.set('الأغنية: ', st.song ? (st.song.kind === 'upload' ? (st.song.name + ' — ' + st.song.url + (st.song.permanent ? '' : ' (لينك مؤقت ٧٢ ساعة)')) : st.song.url) : 'من غير أغنية');
     st.photos.forEach(function(p, i){ fd.set('صورة ' + (i+1) + ': ', p.url + (p.permanent === false ? ' (مؤقت ٧٢ ساعة)' : '')); });
