@@ -16,29 +16,19 @@
     maxMB: 40
   };
   var PALETTE = {
-    'وردي دافي':['#fff1f4','#b85d78',"'Amiri', Georgia, serif",false],
-    'نص الليل':['#0b1224','#e9c978',"'Amiri', Georgia, serif",true],
-    'تحت القمر':['#080f24','#d8c8ff',"'Amiri', Georgia, serif",true],
-    'قبل ما تنامي':['#0a0f1e','#b8c6ff',"'Tajawal', 'Segoe UI', sans-serif",true],
-    'أمنية ونجمة':['#0a0a1f','#cbb8ff',"'Cairo', 'Segoe UI', sans-serif",true],
-    'ليلة مطر':['#071a1c','#d9b06a',"'Amiri', Georgia, serif",true],
-    'صباح الخير':['#fff8ef','#d98c4a',"'Tajawal', 'Segoe UI', sans-serif",false],
-    'أول مرة':['#fff5f0','#a8324a',"'Cairo', 'Segoe UI', sans-serif",false],
-    'مودرن هادي':['#f4f3ef','#9b765e',"'Tajawal', 'Segoe UI', sans-serif",false],
-    'ورق مجلة':['#fffaf2','#ef654f',"'Amiri', Georgia, serif",false],
-    'غلاف مجلة':['#ffffff','#111111',"'Tajawal', 'Segoe UI', sans-serif",false],
-    'خطة مرتبة':['#f2efe6','#6b7d4f',"'Amiri', Georgia, serif",false],
-    'تذكرتين':['#f3efe2','#b06a3b',"'Amiri', Georgia, serif",false],
-    'دفتر صغير':['#f8edf2','#9879b5',"'Cairo', 'Segoe UI', sans-serif",false],
-    '١٦٠ حرف':['#101820','#7bf1a8',"'Cairo', 'Segoe UI', sans-serif",true],
-    'أيام الكاسيت':['#17152b','#65f5dc',"'Tajawal', 'Segoe UI', sans-serif",true]
+    'مظروف':['#f6ead6','#a32a34',"'Amiri', Georgia, serif",false],
+    'درج':['#2b1a12','#c9a227',"'Tajawal', 'Segoe UI', sans-serif",true],
+    'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true],
+    'ستارة':['#5c0f1b','#e2b757',"'Amiri', Georgia, serif",true],
+    'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
+    'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true]
   };
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
   var PACKAGES = [
     { name:'بريميوم — ١٥٠ جنيه', short:'الباقة الكاملة ١٥٠', reply:true, styles:true }
   ];
-  var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'' };
+  var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'', pageCode:'' };
   var root = null;
 
   var TEMPLATE = ''
@@ -47,7 +37,8 @@
   + '<div class="metastrip">'
   +   '<details class="more"><summary>بيانات الطلب (اسمك، والرد لو محتاج)</summary>'
   +     '<label class="fld">اسمك — بيتكتب في الطلب مش في الصفحة<input type="text" id="mhFrom" placeholder="محمد"></label>'
-  +     '<label class="fld" id="mhReplyWrap" style="display:none">عشان الرد يوصلك: رقمك أو إيميلك<input type="text" id="mhReplyTo" placeholder="01xxxxxxxxx أو name@example.com"></label>'
+  +     '<label class="fld">كود الصفحة — ٤ أرقام، إنت اللي تحدده<input type="text" id="mhCode" inputmode="numeric" maxlength="4" placeholder="٤ أرقام"></label>'
+  +   '<label class="fld" id="mhReplyWrap" style="display:none">عشان الرد يوصلك: رقمك أو إيميلك<input type="text" id="mhReplyTo" placeholder="01xxxxxxxxx أو name@example.com"></label>'
   +   '</details>'
   + '</div>'
   + '<main class="stage">'
@@ -149,6 +140,7 @@
     $('mhAsk').addEventListener('input', function(){ st.ask = this.textContent.trim(); });
     $('mhName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('mhMsg').focus(); } });
     $('mhFrom').addEventListener('input', function(){ st.from = this.value.trim(); });
+    $('mhCode').addEventListener('input', function(){ st.pageCode = this.value.replace(/\D/g,'').slice(0,4); this.value = st.pageCode; });
     $('mhReplyTo').addEventListener('input', function(){ st.replyTo = this.value.trim(); updateAskTo(); });
 
     $('mhCounter').addEventListener('click', openDate);
@@ -371,6 +363,7 @@
     if (st.message.length < 10) errs.push('اكتب الرسالة (١٠ حروف على الأقل)');
     if (!st.start) errs.push('اضغط على العداد واختار تاريخ البداية');
     if (st.from.length < 2) errs.push('اكتب اسمك في «بيانات الطلب»');
+    if ((st.pageCode || '').length !== 4) errs.push('حدد كود الصفحة — ٤ أرقام');
     var p = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (p.reply) {
       var r = (st.replyTo || '').trim();
@@ -411,6 +404,7 @@
     fd.set('الرسالة: ', st.message);
     fd.set('المناسبة: ', st.occasion);
     if (pk.styles) fd.set('السؤال: ', st.ask || '');
+    fd.set('كود الصفحة: ', st.pageCode || '');
     fd.set('تاريخ البداية: ', st.start + ' (' + parts(st.start).days + ' يوم)');
     var pk = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (pk.styles) fd.set('شكل العداد: ', st.style);
