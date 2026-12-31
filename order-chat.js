@@ -231,7 +231,7 @@
       answers.song = await askSong();
     }
 
-    if (UPLOAD.endpoint) {
+    if (hasUploads()) {
       await bot('صور مع بعض؟ تقدر تضيف لحد ٦ صور للصفحة (اختياري).');
       answers.photos = await askPhotos();
     } else {
@@ -422,6 +422,8 @@
     logBox.appendChild(box); scrollDown();
   }
 
+  function hasUploads() { return !!(UPLOAD.asset && UPLOAD.asset.length) || !!(UPLOAD.shot && UPLOAD.shot.length); }
+
   function postTo(target, file) {
     var body = new FormData();
     Object.keys(target.extra || {}).forEach(function (k) { body.append(k, target.extra[k]); });
@@ -451,7 +453,7 @@
   }
 
   async function askUpload() {
-    if (!UPLOAD.endpoint) return;
+    if (!hasUploads()) return;
     await bot('ارفع صورة التحويل 👇');
     answers.receipt = await new Promise(function (resolve) {
       var wrap = el('div', 'oc-upload');
@@ -532,7 +534,7 @@
         wrap.parentNode && wrap.parentNode.removeChild(wrap);
         resolve(v);
       }
-      if (UPLOAD.endpoint) {
+      if (hasUploads()) {
         var input = document.createElement('input');
         input.type = 'file';
         input.accept = 'audio/mpeg,audio/mp4,.mp3,.m4a,audio/*';
