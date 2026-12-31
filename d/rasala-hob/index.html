@@ -604,7 +604,7 @@ body[data-theme="moon"] .word-reveal{display:inline-block;animation:wordRise .45
 <div class="toast" id="toast"></div>
 
 <script>
-const INBOX_URL = 'https://omyflndmlulzufxzmrea.supabase.co/functions/v1/sara-inbox';
+const INBOX_URL = '';
 const INBOX_API_KEY = 'sb_publishable_q-8BcdiXkMssuF2lJ6CiPA_xxpO9SlQ';
 
 const ONESIGNAL_APP_ID = '7ac5fc0e-f323-4143-90c7-470630c9a52a';
@@ -912,27 +912,22 @@ async function sendViaEmailJS(subject, messageText) {
 }
 async function sendMessage(subject, messageText) {
   if (IS_PREVIEW) return true;
-  if (await sendViaWeb3(subject, messageText)) return true;
-  if (await sendViaFormspree(subject, messageText)) return true;
-  if (await sendViaEmailJS(subject, messageText)) return true;
-  return false;
-}
-async function saveMessageToInbox(subject, messageText) {
-  if (IS_PREVIEW) return true;
   try {
-    const response = await fetch(INBOX_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': INBOX_API_KEY },
-      body: JSON.stringify({ action: 'send', subject: String(subject || 'رسالة جديدة').slice(0, 150), body: String(messageText || '').slice(0, 5000), website: '' }),
-      keepalive: true
+    const fd = new URLSearchParams();
+    fd.set('_subject', String(subject || 'رسالة جديدة').slice(0,150));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('الرسالة: ', String(messageText || '').slice(0,5000));
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha','');
+    const res = await fetch('https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join(''), {
+      method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect: 'manual', keepalive: true
     });
-    const data = await response.json().catch(() => ({}));
-    return response.ok && data.success === true;
-  } catch (error) {
-    console.warn('تعذر حفظ الرسالة في لوحة التحكم:', error);
-    return false;
-  }
+    return res.type === 'opaqueredirect' || res.ok || (res.status >= 300 && res.status < 400);
+  } catch(e) { return false; }
 }
+async function saveMessageToInbox(subject, messageText) { return true; }
 let saraInboxSaveState = '⏳ جاري حفظ نسخة في لوحة التحكم...';
 function updateSaraInboxSaveStatus() {
   const el = $('inboxStatus');
