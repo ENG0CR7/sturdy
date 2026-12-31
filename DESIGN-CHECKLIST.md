@@ -63,21 +63,39 @@ contains the placeholder name, or that has no name or message in the order.
 
 ---
 
-## 4. Registering a new design
+## 4. Registering a new design — who edits what
 
-A design exists to the pipeline only when all four of these know it:
+Two agents are building designs at the same time as this file was written, so the shared files are
+owned by one person (the pipeline owner). **A design agent touches only its own folder:**
 
-1. `tools/publish_page.py` — `DESIGNS` maps the Arabic name from the order email to the slug, and
-   `PRICES` holds `(what the customer pays, the list price)` if it is not the default 100/150.
-2. `gallery/index.html` — one `a.card` with `data-design="<Arabic name>"` and `href="../d/<slug>/"`,
-   plus its `.pr` price row (struck list price, paying price, discount badge).
-3. `editor.js` — `PALETTE` (so the editor can open it) and `PRICE` (so the order email's `المبلغ:`
-   is right for the design the customer picked).
-4. `d/<slug>/index.html` + `d/<slug>/assets/` (at least `p1.png`, `p2.png`, `song.mp3`).
+```
+d/<slug>/index.html
+d/<slug>/assets/            (p1.png, p2.png, song.mp3 for the demo)
+```
+
+Do not edit `gallery/index.html`, `editor.js`, `tools/publish_page.py`, `PUBLISH.md` or this file —
+two agents editing them at once is how a card disappears or a price goes wrong. Send the pipeline
+owner, with the finished folder:
+
+| | |
+|---|---|
+| Arabic design name (exactly as it appears in the order email) | e.g. `حكايتنا` |
+| slug (the folder name) | e.g. `hikayatna` |
+| list price (struck through) | e.g. `200` |
+| the price the customer pays | e.g. `150` |
+
+and the owner registers it in the four places in one commit:
+
+1. `tools/publish_page.py` — `DESIGNS` (Arabic name → slug), and `PRICES` / `ORDER_TEMPLATES` if it
+   is not a default flat design.
+2. `gallery/index.html` — one `a.card` with `data-design="<Arabic name>"`, `href="../d/<slug>/"`, and
+   its `.pr` row (struck list price, paying price, discount badge). Premium designs go above the
+   rule, the flat ones below it.
+3. `editor.js` — `PALETTE` (so the editor opens it) and `PRICE` (so the order email's `المبلغ:` is
+   right for the design the customer picked).
+4. `d/<slug>/` — the folder itself.
 
 Change a price in all of those in the same commit.
-
----
 
 ## 5. Verify before you call it done
 
