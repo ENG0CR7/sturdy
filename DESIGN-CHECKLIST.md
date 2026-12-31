@@ -24,7 +24,9 @@ Every one of these must appear exactly once, or the build dies loudly instead of
 | reply meta | one line `var META={...};` | design, «إلى» name, buyer name, buyer number, price |
 | reply button | `document.getElementById('ansBtn')` handler posting to `https://flowform.to/` + the owner's address | left as is |
 
-If you change any of those strings, change the regex in `build()` in the same commit.
+The name substitution accepts `<em>اسمها</em>` **or** the legacy `<em>سارة</em>` while designs are
+being converted, but ship `اسمها`. If you change any of those strings, change the regex in
+`build()` in the same commit.
 
 ## 2. The rich kind (حكايتنا، رسالة من القلب)
 

@@ -24,6 +24,7 @@ DEFAULT_PRICES = (100, 150)
 # these two carry their content in a var ORDER={...} line instead of template text
 ORDER_TEMPLATES = {"hikayatna", "risala"}
 PLACEHOLDER_NAME = "اسمها"
+LEGACY_NAME = "سارة"        # the old placeholder; accepted while designs are converted
 DEFAULT_NAME = "اسمها"
 DEFAULT_MSG = "كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك."
 DEFAULT_ASK = "إيه أحلى حاجة حصلت ليك السنة دي؟"
@@ -200,7 +201,7 @@ def build(order):
 
     # ---- text substitutions (the six flat templates)
     esc = lambda s: html.escape(s, quote=False)
-    doc, n1 = re.subn(r'(<em[^>]*>)' + re.escape(DEFAULT_NAME) + r'(</em>)',
+    doc, n1 = re.subn(r'(<em[^>]*>)(?:' + re.escape(DEFAULT_NAME) + '|' + re.escape(LEGACY_NAME) + r')(</em>)',
                       lambda m: m.group(1) + esc(name) + m.group(2), doc)
     doc, n2 = re.subn(r'(<p class="msg">)' + re.escape(DEFAULT_MSG) + r'(</p>)',
                       lambda m: m.group(1) + esc(message) + m.group(2), doc)
