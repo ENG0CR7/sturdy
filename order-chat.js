@@ -5,6 +5,7 @@
 
   var ENDPOINT = 'https://flowform.to/' + ['abokamalmostafa', '555', '@gmail', '.com'].join('');
   var MAILTO   = ['abokamalmostafa', '555', '@gmail', '.com'].join('');
+  var PAY_NUMBER = '01159691190';
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -220,6 +221,45 @@
     ].join('\n');
   }
 
+  function payAmount() {
+    var parts = (answers.package || '').split('—');
+    return (parts[1] || '').trim();
+  }
+
+  function copyText(txt, btn) {
+    function done() { btn.textContent = 'اتنسخ ✓'; }
+    function legacy() {
+      var t = document.createElement('textarea');
+      t.value = txt; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.top = '0'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { legacy(); done(); });
+    } else { legacy(); done(); }
+  }
+
+  function showPayment() {
+    var box = el('div', 'oc-pay');
+    var head = el('div', 'oc-pay-head');
+    head.appendChild(el('b', '', 'الدفع — اتصالات كاش'));
+    head.appendChild(el('span', 'oc-pay-amt', 'المبلغ: ' + payAmount()));
+    box.appendChild(head);
+
+    var num = el('div', 'oc-pay-num');
+    num.appendChild(el('span', '', PAY_NUMBER));
+    var cp = el('button', 'oc-copy', 'انسخ الرقم');
+    cp.type = 'button';
+    cp.addEventListener('click', function () { copyText(PAY_NUMBER, cp); });
+    num.appendChild(cp);
+    box.appendChild(num);
+
+    box.appendChild(el('div', 'oc-pay-note', 'بعد التحويل ابعتلنا صورة التحويل هنا، واللينك بيوصلك بعد التأكيد.'));
+    logBox.appendChild(box); scrollDown();
+  }
+
   async function submit() {
     if (PACKAGES.indexOf(answers.package) < 0) {
       await bot('لحظة، ناقص أعرف الباقة 👇');
@@ -261,6 +301,7 @@
     if (ok) {
       await bot('تم استلام طلبك ✓');
       await bot('فريق ENG. MOHAREB هيرد عليك على ' + answers.contact + ' في أقرب وقت. لو حابب تضيف حاجة، ابعتها في نفس المحادثة.');
+      showPayment();
       var note = el('div', 'oc-note', 'شكراً لثقتك 💛');
       logBox.appendChild(note); scrollDown();
       field.value = ''; field.style.height = '';

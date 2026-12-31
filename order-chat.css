@@ -119,3 +119,23 @@
 .soc-a:hover{background:rgba(233,201,120,.16);border-color:rgba(233,201,120,.7)}
 .soc-a:active{transform:scale(.96)}
 .soc-a[hidden]{display:none}
+
+/* payment block (shown after the order is received) */
+.oc-pay{
+  margin:8px 14px 4px;padding:12px 14px;border-radius:14px;display:flex;flex-direction:column;gap:9px;
+  background:rgba(233,201,120,.07);border:1px solid rgba(233,201,120,.3);
+}
+.oc-pay-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.oc-pay-head b{font-size:.82rem;color:#e9c978;font-weight:700}
+.oc-pay-amt{font-size:.82rem;color:#f6ecd2;font-weight:700}
+.oc-pay-num{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(4,8,20,.55);border:1px solid rgba(233,201,120,.22);border-radius:11px;padding:8px 10px;
+}
+.oc-pay-num span{direction:ltr;unicode-bidi:embed;font-size:1.02rem;font-weight:700;letter-spacing:1.4px;color:#fff}
+.oc-copy{
+  border:1px solid rgba(233,201,120,.5);background:rgba(233,201,120,.14);color:#e9c978;
+  font-family:inherit;font-size:.76rem;padding:6px 12px;border-radius:9px;cursor:pointer;flex:0 0 auto;
+}
+.oc-copy:active{transform:scale(.98)}
+.oc-pay-note{font-size:.76rem;line-height:1.65;color:rgba(237,241,255,.72)}
