@@ -54,16 +54,20 @@ Repo: `ENG0CR7/sturdy`, branch `main`, GitHub Pages. Local checkout lives at `/w
 4. **Publish:**
 
    ```bash
-   cd /workspace
-   python3 publish_page.py orders/<code>.json     # writes site/p/<code>/index.html + assets/
-   python3 push_site.py                           # commits and pushes to main
+   cd /workspace/site
+   python3 tools/publish_page.py /workspace/orders/<code>.json   # writes p/<code>/index.html + assets/
+   MSG="Publish <code> (<design>, gate <code>)" python3 tools/push_site.py
    ```
+
+   Both scripts live in the repo at `site/tools/`. They used to sit in `/workspace`, outside the
+   repo, and a sandbox rebuild deleted them — keep them in the repo. `/workspace/publish_page.py`
+   and `/workspace/push_site.py` are symlinks to them, so the old `cd /workspace` commands still
+   work.
 
    `push_site.py` takes the commit message from `$MSG`:
    `MSG="Publish <code>" python3 push_site.py`. It globs `site/p/*/index.html` and
-   `site/p/*/assets/*` automatically, so a new order folder needs no edit — but any **new
-   top-level file** (this document included) must be added to the `files` list at the top of
-   `push_site.py` or it will not be pushed.
+   `site/p/*/assets/*` automatically, so a new order folder needs no edit. It stages with
+   `git add -A`, so a new top-level file (this document included) is pushed too.
 
    The push needs a GitHub token. It is in the vault as `GitHub token - sturdy and Sara`
    (key `password`); materialise it with `tools vault write-file --name "GitHub token - sturdy
@@ -215,6 +219,11 @@ Nothing in this pipeline pushes `index.html` at the repo root. Do not "fix" it.
   belongs to the sender, never to him.
 - **Prices.** One offer only: ١٥٠ جنيه. No tiers, no أساسي/مميز wording anywhere.
 - **Pages build lag.** 45–90 s; a 60 s sleep has been too short, see §1 step 5.
+- **The publish scripts were not in the repo.** `publish_page.py` and `push_site.py` lived in
+  `/workspace` and were gone on the next sandbox rebuild. They now live in `site/tools/`.
+  `publish_page.py` refuses to write a page when a template placeholder stops matching (name,
+  message, question, `var CODE`, `START`) or when the built HTML still points at
+  `litter.catbox.moe`, so a silent fallback to the default gate code 4729 cannot ship.
 
 ---
 
@@ -222,9 +231,9 @@ Nothing in this pipeline pushes `index.html` at the repo root. Do not "fix" it.
 
 ```bash
 # order in, page out
-cd /workspace
-python3 publish_page.py orders/<code>.json
-MSG="Publish <code>" python3 push_site.py
+cd /workspace/site
+python3 tools/publish_page.py /workspace/orders/<code>.json
+MSG="Publish <code>" python3 tools/push_site.py
 sleep 50
 curl -s https://eng0cr7.github.io/sturdy/p/<code>/ | grep -o "var CODE[^;]*;"
 ```
