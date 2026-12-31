@@ -54,7 +54,7 @@
   +   '</details>'
   + '</div>'
   + '<main class="stage">'
-  +   '<div class="pv" id="mhPv">'
+  +   '<div class="mhpv" id="mhPv">'
   +     '<div class="seal">M</div>'
   +     '<div class="brand">ENG. MOHAREB</div>'
   +     '<h2>إلى <em class="ed" id="mhName" contenteditable="true" spellcheck="false" data-ph="اسمها"></em></h2>'
