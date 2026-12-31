@@ -14,9 +14,18 @@
      from this page (CORS) and expires files on its own. Empty endpoint = uploads off: the chat
      then asks for a song link and the customer writes the order code in the transfer note. */
   var UPLOAD = {
-    endpoint: 'https://litterbox.catbox.moe/resources/internals/api.php',
-    field: 'fileToUpload',
-    times: { shot: '24h', asset: '72h' },
+    /* song + photos: catbox (permanent) first, litterbox (72h) only if catbox is unreachable */
+    asset: [
+      { endpoint: 'https://catbox.moe/user/api.php', field: 'fileToUpload',
+        extra: { reqtype: 'fileupload', userhash: '' }, permanent: true },
+      { endpoint: 'https://litterbox.catbox.moe/resources/internals/api.php', field: 'fileToUpload',
+        extra: { reqtype: 'fileupload', time: '72h' }, permanent: false }
+    ],
+    /* transfer screenshot: temporary on purpose */
+    shot: [
+      { endpoint: 'https://litterbox.catbox.moe/resources/internals/api.php', field: 'fileToUpload',
+        extra: { reqtype: 'fileupload', time: '24h' }, permanent: false }
+    ],
     maxMB: 40
   };
 
@@ -308,7 +317,7 @@
       'المناسبة: ' + answers.occasion,
       'تاريخ البداية: ' + answers.startDate + ' (' + counterParts(answers.startDate).days + ' يوم)',
       'الأغنية: ' + songLine(),
-      (answers.photos && answers.photos.length ? 'الصور (' + answers.photos.length + '): ' + answers.photos.join(' | ') : null),
+      (answers.photos && answers.photos.length ? 'الصور (' + answers.photos.length + '): ' + answers.photos.map(photoLine).join(' | ') : null),
       'الباقة: ' + answers.package,
       (answers.replyTo ? 'للرد: ' + answers.replyTo : null),
       (answers.receipt ? 'صورة التحويل: ' + answers.receipt : null),
@@ -413,12 +422,11 @@
     logBox.appendChild(box); scrollDown();
   }
 
-  function uploadFile(file, kind) {
+  function postTo(target, file) {
     var body = new FormData();
-    body.append('reqtype', 'fileupload');
-    body.append('time', (UPLOAD.times && UPLOAD.times[kind || 'asset']) || '24h');
-    body.append(UPLOAD.field, file, file.name || 'file');
-    return fetch(UPLOAD.endpoint, { method: 'POST', body: body })
+    Object.keys(target.extra || {}).forEach(function (k) { body.append(k, target.extra[k]); });
+    body.append(target.field, file, file.name || 'file');
+    return fetch(target.endpoint, { method: 'POST', body: body })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) {
         t = (t || '').trim();
@@ -431,6 +439,15 @@
         return '';
       })
       .catch(function () { return ''; });
+  }
+
+  async function uploadFile(file, kind) {
+    var targets = UPLOAD[kind || 'asset'] || UPLOAD.asset;
+    for (var i = 0; i < targets.length; i++) {
+      var url = await postTo(targets[i], file);
+      if (url) return { url: url, permanent: !!targets[i].permanent };
+    }
+    return null;
   }
 
   async function askUpload() {
@@ -452,11 +469,11 @@
         if (!input.files || !input.files[0]) { status.textContent = 'اختار الصورة الأول'; return; }
         go.disabled = true; skip.disabled = true;
         status.textContent = 'بنرفع الصورة…';
-        uploadFile(input.files[0], 'shot').then(function (url) {
-          if (url) {
+        uploadFile(input.files[0], 'shot').then(function (res) {
+          if (res && res.url) {
             status.textContent = 'وصلت الصورة ✓';
             wrap.parentNode && wrap.parentNode.removeChild(wrap);
-            resolve(url);
+            resolve(res.url);
           } else {
             status.textContent = 'الصورة مش رضيت تترفع. جرّب تاني، أو كمّل واكتب الكود في الملاحظات.';
             go.disabled = false; skip.disabled = false;
@@ -492,8 +509,16 @@
 
   function songLine() {
     if (!answers.song) return 'من غير أغنية';
-    if (answers.song.kind === 'upload') return (answers.song.name || 'ملف مرفوع') + ' — ' + answers.song.url;
+    if (answers.song.kind === 'upload') {
+      return (answers.song.name || 'ملف مرفوع') + ' — ' + answers.song.url + (answers.song.permanent ? '' : ' (لينك مؤقت ٧٢ ساعة)');
+    }
     return answers.song.url;
+  }
+  function photoUrl(p) { return (p && p.url) || p || ''; }
+  function photoLine(p) { var u = photoUrl(p); return u + (p && p.url && p.permanent === false ? ' (مؤقت ٧٢ ساعة)' : ''); }
+  function anyTemporary() {
+    if (answers.song && answers.song.kind === 'upload' && !answers.song.permanent) return true;
+    return (answers.photos || []).some(function (p) { return p && p.url && p.permanent === false; });
   }
 
   function askSong() {
@@ -522,8 +547,8 @@
           if (f.size > UPLOAD.maxMB * 1024 * 1024) { status.textContent = 'الملف أكبر من ' + UPLOAD.maxMB + ' ميجا. جرّب ملف أصغر أو لينك.'; return; }
           go.disabled = true;
           status.textContent = 'بنرفع الأغنية… استنى شوية';
-          uploadFile(f, 'asset').then(function (url) {
-            if (url) { status.textContent = 'وصلت الأغنية ✓'; finish({ kind: 'upload', url: url, name: f.name }); }
+          uploadFile(f, 'asset').then(function (res) {
+            if (res && res.url) { status.textContent = 'وصلت الأغنية ✓'; finish({ kind: 'upload', url: res.url, name: f.name, permanent: res.permanent }); }
             else { status.textContent = 'الأغنية مش رضيت تترفع. جرّب ملف أصغر، أو الصق لينك يوتيوب/سبوتيفاي في الرسالة.'; go.disabled = false; }
           });
         });
@@ -557,7 +582,7 @@
         thumbs.innerHTML = '';
         urls.forEach(function (u, i) {
           var t = el('div', 'oc-thumb');
-          var im = document.createElement('img'); im.src = u; im.alt = '';
+          var im = document.createElement('img'); im.src = u.url; im.alt = '';
           var x = el('button', 'oc-thumb-x', '×'); x.type = 'button';
           x.addEventListener('click', function () { urls.splice(i, 1); render(); });
           t.appendChild(im); t.appendChild(x); thumbs.appendChild(t);
@@ -575,8 +600,8 @@
         go.disabled = true;
         for (var i = 0; i < files.length; i++) {
           status.textContent = 'بنرفع صورة ' + (i + 1) + ' من ' + files.length + '…';
-          var u = await uploadFile(files[i], 'asset');
-          if (u) { urls.push(u); render(); }
+          var res = await uploadFile(files[i], 'asset');
+          if (res && res.url) { urls.push({ url: res.url, permanent: res.permanent }); render(); }
           else { status.textContent = 'صورة مش رضيت تترفع. جرّب صورة تانية.'; }
         }
         input.value = '';
@@ -657,7 +682,7 @@
         if (answers.song.kind === 'upload') {
           meta.appendChild(el('small', '', answers.song.name || 'ملف مرفوع'));
           var au = document.createElement('audio');
-          au.controls = true; au.preload = 'none'; au.src = answers.song.url;
+          au.controls = true; au.preload = 'metadata'; au.src = answers.song.url;
           song.appendChild(meta); song.appendChild(au);
         } else {
           meta.appendChild(el('small', '', 'لينك'));
@@ -672,7 +697,7 @@
       if (answers.photos && answers.photos.length) {
         var grid = el('div', 'oc-pv-photos');
         answers.photos.forEach(function (u) {
-          var im = document.createElement('img'); im.src = u; im.alt = '';
+          var im = document.createElement('img'); im.src = (u && u.url) || u; im.alt = '';
           grid.appendChild(im);
         });
         card.appendChild(grid);
@@ -721,9 +746,9 @@
     fd.set('المناسبة: ', answers.occasion);
     fd.set('تاريخ البداية: ', answers.startDate + ' (' + counterParts(answers.startDate).days + ' يوم)');
     fd.set('الأغنية: ', songLine());
-    (answers.photos || []).forEach(function (u, i) { fd.set('صورة ' + (i + 1) + ': ', u); });
+    (answers.photos || []).forEach(function (u, i) { fd.set('صورة ' + (i + 1) + ': ', photoLine(u)); });
     if (answers.photos && answers.photos.length) fd.set('عدد الصور: ', String(answers.photos.length));
-    if (answers.song || (answers.photos && answers.photos.length)) fd.set('ملاحظة: ', 'لينك الأغنية والصور مؤقت (٧٢ ساعة) — نزّلهم وارفعهم على حسابك.');
+    if (anyTemporary()) fd.set('ملاحظة: ', 'في لينك مؤقت (٧٢ ساعة) — نزّله وارفعه على حسابك.');
     fd.set('الباقة: ', answers.package);
     if (answers.replyTo) fd.set('للرد: ', answers.replyTo);
     if (answers.receipt) fd.set('صورة التحويل: ', answers.receipt);
