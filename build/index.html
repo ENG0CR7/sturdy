@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>صمم صفحتك — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a1024;--panel:rgba(255,255,255,.04);--line:rgba(233,201,120,.22);--gold:#e9c978;--text:#edf1ff;--muted:rgba(237,241,255,.55)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);background-image:radial-gradient(circle at 50% -8%, rgba(233,201,120,.16) 0%, transparent 55%);
+    color:var(--text);font-family:'Cairo','Segoe UI',sans-serif;padding:0 0 96px}
+  header.top{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;max-width:1100px;margin:0 auto}
+  .avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--gold);color:var(--gold);font-family:Georgia,serif;font-size:17px;background:rgba(233,201,120,.1)}
+  .who b{display:block;font-size:.86rem;letter-spacing:2px;color:var(--gold)}
+  .who small{font-size:.72rem;color:var(--muted)}
+  .wrap{max-width:1100px;margin:0 auto;padding:6px 16px 20px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:900px){ .wrap{grid-template-columns:minmax(0,1fr) 420px;align-items:start} .preview-col{position:sticky;top:16px} }
+  h1{font-size:1.15rem;margin:6px 0 14px;font-weight:700}
+  h1 em{font-style:normal;color:var(--gold)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 14px;display:flex;flex-direction:column;gap:14px}
+  label.f{display:flex;flex-direction:column;gap:7px;font-size:.82rem;color:var(--muted)}
+  label.f b{color:#f6ecd2;font-size:.85rem;font-weight:600}
+  input[type=text],input[type=date],textarea,select{width:100%;background:rgba(4,8,20,.55);border:1px solid rgba(233,201,120,.3);border-radius:12px;
+    color:var(--text);font-family:inherit;font-size:.95rem;padding:12px 13px;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:rgba(233,201,120,.7)}
+  textarea{min-height:110px;resize:vertical;line-height:1.8}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid rgba(233,201,120,.35);background:rgba(233,201,120,.06);color:#f2e3bb;border-radius:999px;
+    padding:9px 14px;font-family:inherit;font-size:.85rem;cursor:pointer;line-height:1}
+  .chip.on{background:rgba(233,201,120,.22);border-color:var(--gold);color:#fff8e6}
+  .packs{display:flex;flex-direction:column;gap:8px}
+  .pack{border:1px solid rgba(233,201,120,.28);border-radius:14px;padding:11px 13px;cursor:pointer;background:rgba(233,201,120,.04)}
+  .pack.on{border-color:var(--gold);background:rgba(233,201,120,.14)}
+  .pack b{display:block;font-size:.88rem;color:#f6ecd2;margin-bottom:4px}
+  .pack span{display:block;font-size:.76rem;color:var(--muted);line-height:1.7}
+  .file{font-family:inherit;font-size:.78rem;color:var(--text);background:rgba(4,8,20,.55);border:1px dashed rgba(233,201,120,.45);border-radius:11px;padding:10px;width:100%}
+  .file::file-selector-button{font-family:inherit;font-size:.76rem;border:1px solid rgba(233,201,120,.5);background:rgba(233,201,120,.14);color:var(--gold);border-radius:8px;padding:6px 10px;margin-inline-end:8px;cursor:pointer}
+  .hint{font-size:.74rem;color:var(--muted);line-height:1.7}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .thumb{position:relative;border-radius:9px;overflow:hidden;border:1px solid rgba(233,201,120,.35);aspect-ratio:1}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb button{position:absolute;top:2px;left:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(4,8,20,.75);color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
+  .btn{border:0;border-radius:13px;font-family:inherit;font-weight:700;font-size:.95rem;padding:13px 18px;cursor:pointer;background:linear-gradient(180deg,#f3dc9c,#e9c978);color:#241a05}
+  .btn.ghost{background:rgba(233,201,120,.1);color:#f6ecd2;border:1px solid rgba(233,201,120,.45)}
+  .btn:disabled{opacity:.55}
+  .bar{position:fixed;inset-inline:0;bottom:0;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(10,16,36,.96);border-top:1px solid var(--line);z-index:20}
+  .bar .btn{flex:1 1 0}
+  .pv-shell{background:#05080f;border:1px solid var(--line);border-radius:18px;padding:10px;overflow:hidden}
+  .pv-shell .cap{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--gold);padding:2px 6px 8px}
+  .pv{background:var(--pv-bg,#0b1224);color:var(--pv-text,#eef2ff);font-family:var(--pv-font,'Amiri',Georgia,serif);border-radius:18px;padding:24px 18px 20px;text-align:center;
+    border:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 34%, transparent);background-image:radial-gradient(circle at 50% -10%, color-mix(in srgb, var(--pv-accent,#e9c978) 24%, transparent) 0%, transparent 58%)}
+  .seal{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--pv-accent,#e9c978);color:var(--pv-accent,#e9c978);font-family:Georgia,serif;font-size:23px;background:color-mix(in srgb, var(--pv-accent,#e9c978) 10%, transparent)}
+  .brand{font-family:'Reem Kufi',var(--pv-font);font-size:.6rem;letter-spacing:5px;color:var(--pv-accent,#e9c978);margin-bottom:14px}
+  .pv h2{font-size:1.3rem;line-height:1.5;margin:0 0 10px;font-weight:700}
+  .pv h2 em{font-style:normal;color:var(--pv-accent,#e9c978)}
+  .pv .msg{font-size:.95rem;line-height:1.95;margin:0 0 16px;white-space:pre-wrap;word-break:break-word;opacity:.93}
+  .count{border:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 40%, transparent);border-radius:14px;padding:12px 8px;margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:color-mix(in srgb, var(--pv-accent,#e9c978) 10%, transparent)}
+  .count b{font-size:1.8rem;line-height:1;color:var(--pv-accent,#e9c978)}
+  .count span{font-size:.76rem;opacity:.8}
+  .count small{font-size:.68rem;opacity:.6}
+  .count i{font-style:normal;font-size:.64rem;opacity:.55;margin-top:3px}
+  .song{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:right;border-top:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 22%, transparent);padding-top:12px}
+  .song .ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--pv-accent,#e9c978);color:var(--pv-accent,#e9c978);flex:0 0 auto;font-size:.9rem}
+  .song .meta{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+  .song .meta b{font-size:.8rem}
+  .song .meta small{font-size:.68rem;opacity:.6;word-break:break-all}
+  .song a{color:var(--pv-accent,#e9c978);font-size:.74rem;text-decoration:none;border-bottom:1px dotted currentColor}
+  .song audio{width:100%;margin-top:6px}
+  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0 4px}
+  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block;border:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 30%, transparent)}
+  .occ{display:inline-block;margin:12px auto 0;font-size:.68rem;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 45%, transparent);color:var(--pv-accent,#e9c978)}
+  .pv .foot{margin-top:14px;font-size:.6rem;letter-spacing:2px;opacity:.45}
+  .sheet{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:rgba(4,8,20,.7)}
+  .sheet.on{display:flex}
+  .sheet .box{width:100%;max-width:520px;background:#0a1024;border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
+  @media(min-width:600px){ .sheet{align-items:center;padding:20px} .sheet .box{border-radius:20px} }
+  .sheet h3{margin:0 0 10px;font-size:1rem;color:var(--gold)}
+  .pay{border:1px solid rgba(233,201,120,.32);border-radius:14px;background:rgba(233,201,120,.07);padding:12px;display:flex;flex-direction:column;gap:9px}
+  .pay .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .pay .head b{font-size:.84rem;color:var(--gold)}
+  .pay .amt{font-size:.84rem;color:#f6ecd2;font-weight:700}
+  .pay .num{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(4,8,20,.55);border:1px solid rgba(233,201,120,.24);border-radius:11px;padding:9px 11px}
+  .pay .num span{direction:ltr;unicode-bidi:embed;font-size:1rem;font-weight:700;letter-spacing:1.3px;color:#fff}
+  .pay .imp{font-size:.78rem;font-weight:700;color:#f6ecd2;background:rgba(233,201,120,.12);border:1px solid rgba(233,201,120,.3);border-radius:9px;padding:8px 10px;line-height:1.6}
+  .copy{border:1px solid rgba(233,201,120,.5);background:rgba(233,201,120,.14);color:var(--gold);border-radius:9px;padding:7px 11px;font-family:inherit;font-size:.76rem;cursor:pointer}
+  .note{font-size:.76rem;line-height:1.7;color:var(--muted)}
+  .done{display:none;flex-direction:column;gap:10px}
+  .done.on{display:flex}
+  a.link{color:var(--gold);word-break:break-all}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="avatar">M</span>
+  <div class="who"><b>ENG. MOHAREB</b><small>صمم صفحتك بنفسك</small></div>
+</header>
+
+<div class="wrap">
+  <form class="card" id="f" autocomplete="off">
+    <h1>صفحة باسم <em>اللي بتحبه</em></h1>
+    <label class="f"><b>التصميم</b><div class="chips" id="designs"></div><span class="hint" id="designHint">اختار التصميم</span></label>
+    <div class="row2">
+      <label class="f"><b>اسمك</b><input type="text" id="from" placeholder="محمد"></label>
+      <label class="f"><b>اسم صاحب الصفحة</b><input type="text" id="name" placeholder="سارة"></label>
+    </div>
+    <label class="f"><b>الرسالة</b><textarea id="message" placeholder="اكتب رسالتك هنا…"></textarea></label>
+    <div class="row2">
+      <label class="f"><b>المناسبة</b><select id="occasion"></select></label>
+      <label class="f"><b>تاريخ البداية</b><input type="date" id="startDate"></label>
+    </div>
+    <label class="f"><b>أغنية الصفحة</b>
+      <input type="file" class="file" id="songFile" accept="audio/mpeg,audio/mp4,.mp3,.m4a,audio/*">
+      <span class="hint" id="songHint">ارفع ملف mp3 أو m4a، أو الصق لينك يوتيوب/سبوتيفاي تحت.</span>
+      <input type="text" id="songLink" placeholder="https://youtu.be/… أو https://open.spotify.com/…">
+    </label>
+    <label class="f"><b>صور (لحد ٦)</b>
+      <input type="file" class="file" id="photoFile" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
+      <span class="hint" id="photoHint">تقدر تسيبها فاضية.</span>
+    </label>
+    <label class="f"><b>الباقة</b><div class="packs" id="packs"></div></label>
+    <label class="f" id="replyWrap" style="display:none"><b>عشان الرد يوصلك</b><input type="text" id="replyTo" placeholder="01xxxxxxxxx أو name@example.com"></label>
+  </form>
+
+  <div class="preview-col">
+    <div class="pv-shell">
+      <div class="cap"><span>معاينة مباشرة</span><span id="pvNote">بتتغير وانت بتكتب</span></div>
+      <div class="pv" id="pv">
+        <div class="seal">M</div>
+        <div class="brand">ENG. MOHAREB</div>
+        <h2>إلى <em id="pvName">…</em></h2>
+        <p class="msg" id="pvMsg">رسالتك هتظهر هنا.</p>
+        <div class="count"><b id="pvDays">0</b><span>يوم</span><small id="pvFrom">من …</small><i id="pvLive"></i></div>
+        <div class="song" id="pvSong" style="display:none"><span class="ico">♪</span></div>
+        <div class="photos" id="pvPhotos"></div>
+        <div class="occ" id="pvOcc" style="display:none"></div>
+        <div class="foot">صفحة باسمك من ENG. MOHAREB</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bar">
+  <button class="btn ghost" id="previewBtn" type="button">شوف المعاينة</button>
+  <button class="btn" id="sendBtn" type="button">إنشاء رابط</button>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="box">
+    <div id="payStep">
+      <h3>الدفع — اتصالات كاش</h3>
+      <div class="pay">
+        <div class="head"><b>الدفع — اتصالات كاش</b><span class="amt" id="payAmt"></span></div>
+        <div class="num"><span>01159691190</span><button class="copy" type="button" id="copyNum">انسخ الرقم</button></div>
+        <div class="num"><span id="payCode"></span><button class="copy" type="button" id="copyCode">انسخ الكود</button></div>
+        <div class="imp">مهم: اكتب كود الطلب في خانة الملاحظات في التحويل</div>
+      </div>
+      <p class="note" style="margin:12px 0 8px">ارفع صورة التحويل (اختياري) — بتتشال لوحدها بعد ٢٤ ساعة.</p>
+      <input type="file" class="file" id="shotFile" accept="image/*">
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="confirmBtn" type="button" style="flex:1">أكدت التحويل — ابعت الطلب</button></div>
+      <div class="note" id="payStatus" style="margin-top:8px"></div>
+    </div>
+    <div class="done" id="doneStep">
+      <h3>تم استلام طلبك ✓</h3>
+      <p class="note">دي صفحتك — بتفتح بعد ما نتأكد من التحويل:</p>
+      <a class="link" id="pageLink" href="#" target="_blank" rel="noopener"></a>
+      <button class="copy" type="button" id="copyLink">انسخ اللينك</button>
+      <p class="note">رقم طلبك: <b id="doneCode"></b> — احتفظ بيه.</p>
+      <button class="btn ghost" type="button" id="closeSheet">تمام</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var ENDPOINT = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+  var PAY_NUMBER = '01159691190';
+  var UPLOAD = {
+    asset: [
+      { endpoint:'https://catbox.moe/user/api.php', field:'fileToUpload', extra:{reqtype:'fileupload', userhash:''}, permanent:true },
+      { endpoint:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{reqtype:'fileupload', time:'72h'}, permanent:false }
+    ],
+    shot: [
+      { endpoint:'https://litterbox.catbox.moe/resources/internals/api.php', field:'fileToUpload', extra:{reqtype:'fileupload', time:'24h'}, permanent:false }
+    ],
+    maxMB: 40
+  };
+  var PALETTE = {
+    'وردي دافي':['#fff1f4','#b85d78',"'Amiri', Georgia, serif",false],
+    'نص الليل':['#0b1224','#e9c978',"'Amiri', Georgia, serif",true],
+    'تحت القمر':['#080f24','#d8c8ff',"'Amiri', Georgia, serif",true],
+    'قبل ما تنامي':['#0a0f1e','#b8c6ff',"'Tajawal', 'Segoe UI', sans-serif",true],
+    'أمنية ونجمة':['#0a0a1f','#cbb8ff',"'Cairo', 'Segoe UI', sans-serif",true],
+    'ليلة مطر':['#071a1c','#d9b06a',"'Amiri', Georgia, serif",true],
+    'صباح الخير':['#fff8ef','#d98c4a',"'Tajawal', 'Segoe UI', sans-serif",false],
+    'أول مرة':['#fff5f0','#a8324a',"'Cairo', 'Segoe UI', sans-serif",false],
+    'مودرن هادي':['#f4f3ef','#9b765e',"'Tajawal', 'Segoe UI', sans-serif",false],
+    'ورق مجلة':['#fffaf2','#ef654f',"'Amiri', Georgia, serif",false],
+    'غلاف مجلة':['#ffffff','#111111',"'Tajawal', 'Segoe UI', sans-serif",false],
+    'خطة مرتبة':['#f2efe6','#6b7d4f',"'Amiri', Georgia, serif",false],
+    'تذكرتين':['#f3efe2','#b06a3b',"'Amiri", Georgia, serif',false],
+    'دفتر صغير':['#f8edf2','#9879b5',"'Cairo', 'Segoe UI', sans-serif",false],
+    '١٦٠ حرف':['#101820','#7bf1a8',"'Cairo', 'Segoe UI', sans-serif",true],
+    'أيام الكاسيت':['#17152b','#65f5dc',"'Tajawal', 'Segoe UI', sans-serif",true]
+  };
+  var DESIGNS = Object.keys(PALETTE);
+  var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة','حاجة تانية'];
+  var PACKAGES = [
+    { name:'أساسي — ١٥٠ جنيه', reply:false, desc:['صفحة باسم اللي بتحبه، فيها الرسالة والأغنية.','من غير أي تعديل، ومن غير خاصية الرد.'] },
+    { name:'مميز — ٢٠٠ جنيه', reply:true, desc:['كل حاجة في الأساسي، وكمان تعديل مجاني لمدة ٣ أيام، وخاصية الرد: اللي بيستلم الصفحة يرد عليك، والرد يوصلنا واحنا نبعتهولك.'] },
+    { name:'بريميوم — ٣٠٠ جنيه', reply:true, desc:['كل حاجة في المميز، وكمان تسليم في ساعة، ولينك باسمه.'] }
+  ];
+  var st = { design:'', package:'', song:null, photos:[], receipt:'', code:'' };
+  function $(id){ return document.getElementById(id); }
+
+  var dBox = $('designs');
+  DESIGNS.forEach(function(d){
+    var b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=d;
+    b.onclick = function(){ setDesign(d); };
+    dBox.appendChild(b);
+  });
+  function setDesign(d){
+    if (PALETTE[d] === undefined) return;
+    st.design = d;
+    [].forEach.call(dBox.children, function(c){ c.className = 'chip' + (c.textContent===d ? ' on' : ''); });
+    var p = PALETTE[d], pv = $('pv');
+    pv.style.setProperty('--pv-bg', p[0]);
+    pv.style.setProperty('--pv-accent', p[1]);
+    pv.style.setProperty('--pv-font', p[2]);
+    pv.style.setProperty('--pv-text', p[3] ? '#eef2ff' : '#1d2230');
+    $('designHint').textContent = 'التصميم: ' + d;
+    update();
+  }
+
+  var oc = $('occasion');
+  OCCASIONS.forEach(function(o){ var op=document.createElement('option'); op.value=o; op.textContent=o; oc.appendChild(op); });
+
+  var pBox = $('packs');
+  PACKAGES.forEach(function(p){
+    var d = document.createElement('div');
+    d.className = 'pack';
+    var b = document.createElement('b'); b.textContent = p.name; d.appendChild(b);
+    p.desc.forEach(function(l){ var s=document.createElement('span'); s.textContent=l; d.appendChild(s); });
+    d.onclick = function(){ setPackage(p.name); };
+    pBox.appendChild(d);
+  });
+  function setPackage(name){
+    st.package = name;
+    [].forEach.call(pBox.children, function(c){ c.className = 'pack' + (c.querySelector('b').textContent===name ? ' on' : ''); });
+    var p = PACKAGES.filter(function(x){ return x.name===name; })[0];
+    $('replyWrap').style.display = (p && p.reply) ? 'flex' : 'none';
+    update();
+  }
+
+  function postTo(t, file){
+    var body = new FormData();
+    Object.keys(t.extra||{}).forEach(function(k){ body.append(k, t.extra[k]); });
+    body.append(t.field, file, file.name || 'file');
+    return fetch(t.endpoint, {method:'POST', body:body})
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(txt){
+        txt = (txt||'').trim();
+        if (/^https?:\/\/\S+$/.test(txt)) return txt;
+        try { var j=JSON.parse(txt); if (j && j.files && j.files[0] && j.files[0].url) return j.files[0].url; if (j && j.url) return j.url; } catch(e){}
+        return '';
+      })
+      .catch(function(){ return ''; });
+  }
+  async function upload(file, kind){
+    var list = UPLOAD[kind] || UPLOAD.asset;
+    for (var i=0;i<list.length;i++){
+      var url = await postTo(list[i], file);
+      if (url) return { url:url, permanent: !!list[i].permanent };
+    }
+    return null;
+  }
+
+  $('songFile').addEventListener('change', async function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.size > UPLOAD.maxMB*1024*1024) { $('songHint').textContent = 'الملف أكبر من ' + UPLOAD.maxMB + ' ميجا.'; return; }
+    $('songHint').textContent = 'بنرفع الأغنية…';
+    var r = await upload(f, 'asset');
+    if (r) { st.song = { kind:'upload', url:r.url, name:f.name, permanent:r.permanent }; $('songHint').textContent = 'وصلت الأغنية ✓ ' + f.name; $('songLink').value=''; }
+    else { $('songHint').textContent = 'الأغنية مش رضيت تترفع — جرّب لينك.'; }
+    update();
+  });
+  $('songLink').addEventListener('input', function(){
+    var v = this.value.trim();
+    if (v) st.song = { kind:'link', url:v };
+    else if (st.song && st.song.kind === 'link') st.song = null;
+    update();
+  });
+  $('photoFile').addEventListener('change', async function(){
+    var files = this.files ? [].slice.call(this.files) : [];
+    if (!files.length) return;
+    files = files.slice(0, 6 - st.photos.length);
+    for (var i=0;i<files.length;i++){
+      $('photoHint').textContent = 'بنرفع صورة ' + (i+1) + ' من ' + files.length + '…';
+      var r = await upload(files[i], 'asset');
+      if (r) { st.photos.push({ url:r.url, permanent:r.permanent }); renderThumbs(); }
+    }
+    this.value = '';
+    $('photoHint').textContent = st.photos.length ? st.photos.length + ' صور ✓' : 'الصور مش رضيت تترفع.';
+    update();
+  });
+  function renderThumbs(){
+    var box = $('thumbs'); box.innerHTML='';
+    st.photos.forEach(function(p, i){
+      var d = document.createElement('div'); d.className='thumb';
+      var im = document.createElement('img'); im.src = p.url; im.alt=''; d.appendChild(im);
+      var x = document.createElement('button'); x.type='button'; x.textContent='×';
+      x.onclick = function(){ st.photos.splice(i,1); renderThumbs(); update(); };
+      d.appendChild(x); box.appendChild(d);
+    });
+  }
+
+  function arDate(iso){
+    if (!iso) return '…';
+    try { return new Date(iso+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'}); } catch(e){ return iso; }
+  }
+  function parts(iso){
+    if (!iso) return {days:0,hours:0,mins:0};
+    var ms = Date.now() - new Date(iso+'T00:00:00').getTime(); if (!(ms>0)) ms=0;
+    return { days:Math.floor(ms/86400000), hours:Math.floor(ms%86400000/3600000), mins:Math.floor(ms%3600000/60000) };
+  }
+  function update(){
+    $('pvName').textContent = $('name').value.trim() || '…';
+    $('pvMsg').textContent = $('message').value.trim() || 'رسالتك هتظهر هنا.';
+    var start = $('startDate').value, c = parts(start);
+    $('pvDays').textContent = c.days;
+    $('pvFrom').textContent = start ? ('من ' + arDate(start)) : 'من …';
+    $('pvLive').textContent = start ? ('و' + c.hours + ' ساعة و' + c.mins + ' دقيقة') : '';
+    var occv = $('occasion').value;
+    $('pvOcc').style.display = occv ? 'inline-block' : 'none';
+    $('pvOcc').textContent = occv;
+    var songBox = $('pvSong');
+    songBox.innerHTML = '<span class="ico">♪</span>';
+    if (st.song) {
+      songBox.style.display = 'flex';
+      var meta = document.createElement('div'); meta.className='meta';
+      var b = document.createElement('b'); b.textContent='أغنية الصفحة'; meta.appendChild(b);
+      var small = document.createElement('small');
+      if (st.song.kind === 'upload') {
+        small.textContent = st.song.name || 'ملف مرفوع';
+        meta.appendChild(small); songBox.appendChild(meta);
+        var au = document.createElement('audio'); au.controls=true; au.preload='metadata'; au.src = st.song.url; songBox.appendChild(au);
+      } else {
+        small.textContent = 'لينك';
+        var a = document.createElement('a'); a.href = st.song.url; a.target='_blank'; a.rel='noopener'; a.textContent='افتح الأغنية';
+        meta.appendChild(small); meta.appendChild(a); songBox.appendChild(meta);
+      }
+    } else { songBox.style.display = 'none'; }
+    var ph = $('pvPhotos'); ph.innerHTML='';
+    st.photos.forEach(function(p){ var im=document.createElement('img'); im.src=p.url; im.alt=''; ph.appendChild(im); });
+  }
+  ['from','name','message','startDate'].forEach(function(id){ $(id).addEventListener('input', update); });
+  $('occasion').addEventListener('change', update);
+  setInterval(update, 30000);
+
+  function amount(){ var p=(st.package||'').split('—'); return (p[1]||'').trim(); }
+  function makeCode(){
+    var abc='abcdefghjkmnpqrstuvwxyz23456789', buf=new Uint8Array(6);
+    try { (window.crypto||window.msCrypto).getRandomValues(buf); } catch(e){ for(var k=0;k<6;k++) buf[k]=Math.floor(Math.random()*256); }
+    var out=''; for (var i=0;i<6;i++) out += abc[buf[i]%abc.length]; return out;
+  }
+  function pageLink(){ return 'https://eng0cr7.github.io/sturdy/p/' + (st.code||''); }
+  function copy(txt, btn){
+    function done(){ btn.textContent='اتنسخ ✓'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+    else { var t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(t); done(); }
+  }
+  function validate(){
+    var errs = [];
+    if (!st.design) errs.push('اختار التصميم');
+    if ($('from').value.trim().length < 2) errs.push('اكتب اسمك');
+    if ($('name').value.trim().length < 2) errs.push('اكتب اسم صاحب الصفحة');
+    if ($('message').value.trim().length < 10) errs.push('اكتب الرسالة (١٠ حروف على الأقل)');
+    if (!$('startDate').value) errs.push('اختار تاريخ البداية');
+    if (!st.package) errs.push('اختار الباقة');
+    var p = PACKAGES.filter(function(x){ return x.name===st.package; })[0];
+    if (p && p.reply) {
+      var r = $('replyTo').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r) && r.replace(/\D/g,'').length < 10) errs.push('اكتب رقمك أو إيميلك عشان الرد');
+    }
+    return errs;
+  }
+  $('previewBtn').addEventListener('click', function(){
+    var pv = document.querySelector('.pv-shell');
+    pv.scrollIntoView({behavior:'smooth', block:'center'});
+    if (pv.animate) pv.animate([{boxShadow:'0 0 0 0 rgba(233,201,120,0)'},{boxShadow:'0 0 0 4px rgba(233,201,120,.45)'},{boxShadow:'0 0 0 0 rgba(233,201,120,0)'}], {duration:1200});
+  });
+  $('sendBtn').addEventListener('click', function(){
+    var errs = validate();
+    if (errs.length) { alert(errs.join('\n')); return; }
+    if (!st.code) st.code = makeCode();
+    $('payAmt').textContent = 'المبلغ: ' + amount();
+    $('payCode').textContent = st.code;
+    $('sheet').classList.add('on');
+    $('payStep').style.display = 'block';
+    $('doneStep').classList.remove('on');
+  });
+  $('copyNum').addEventListener('click', function(){ copy(PAY_NUMBER, this); });
+  $('copyCode').addEventListener('click', function(){ copy(st.code, this); });
+  $('copyLink').addEventListener('click', function(){ copy(pageLink(), this); });
+  $('closeSheet').addEventListener('click', function(){ $('sheet').classList.remove('on'); });
+
+  $('confirmBtn').addEventListener('click', async function(){
+    var btn = this; btn.disabled = true;
+    var status = $('payStatus');
+    var f = $('shotFile').files && $('shotFile').files[0];
+    if (f) {
+      status.textContent = 'بنرفع صورة التحويل…';
+      var r = await upload(f, 'shot');
+      if (r) { st.receipt = r.url; status.textContent = 'وصلت صورة التحويل ✓'; }
+      else status.textContent = 'صورة التحويل مش اترفعت — اكتب كود الطلب في الملاحظات.';
+    }
+    status.textContent += ' بنبعت الطلب…';
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'طلب جديد — ' + st.design + ' — ' + $('name').value.trim());
+    fd.set('كود الطلب: ', st.code);
+    fd.set('المبلغ: ', amount());
+    fd.set('التصميم: ', st.design);
+    fd.set('اسمك: ', $('from').value.trim());
+    fd.set('اسم صاحب الصفحة: ', $('name').value.trim());
+    fd.set('الرسالة: ', $('message').value.trim());
+    fd.set('المناسبة: ', $('occasion').value);
+    fd.set('تاريخ البداية: ', $('startDate').value + ' (' + parts($('startDate').value).days + ' يوم)');
+    fd.set('الأغنية: ', st.song ? (st.song.kind==='upload' ? (st.song.name + ' — ' + st.song.url + (st.song.permanent?'':' (لينك مؤقت ٧٢ ساعة)')) : st.song.url) : 'من غير أغنية');
+    st.photos.forEach(function(p,i){ fd.set('صورة ' + (i+1) + ': ', p.url + (p.permanent===false ? ' (مؤقت ٧٢ ساعة)' : '')); });
+    if (st.photos.length) fd.set('عدد الصور: ', String(st.photos.length));
+    if (st.photos.some(function(p){ return p.permanent===false; }) || (st.song && st.song.kind==='upload' && !st.song.permanent)) fd.set('ملاحظة: ', 'في لينك مؤقت (٧٢ ساعة) — نزّله وارفعه على حسابك.');
+    fd.set('الباقة: ', st.package);
+    var reply = $('replyTo').value.trim();
+    if (reply) fd.set('للرد: ', reply);
+    if (st.receipt) fd.set('صورة التحويل: ', st.receipt);
+    fd.set('لينك الصفحة: ', pageLink());
+    fd.set('صفحة الطلب: ', location.href);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    var ok = false;
+    try {
+      var res = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:fd.toString(), redirect:'manual'});
+      ok = (res.type==='opaqueredirect') || res.ok || (res.status>=300 && res.status<400);
+    } catch(e) { ok = false; }
+    btn.disabled = false;
+    if (ok) {
+      $('payStep').style.display = 'none';
+      $('doneStep').classList.add('on');
+      $('pageLink').textContent = pageLink();
+      $('pageLink').href = pageLink();
+      $('doneCode').textContent = st.code;
+    } else {
+      status.textContent = 'مافيش اتصال. طلبك جاهز — ابعته على واتساب واكتب الكود ' + st.code + '.';
+    }
+  });
+
+  var q = new URLSearchParams(location.search);
+  var d0 = q.get('d') || q.get('design');
+  if (d0 && PALETTE[d0]) setDesign(d0);
+  $('startDate').max = new Date().toISOString().slice(0,10);
+  update();
+})();
+</script>
+</body>
+</html>
