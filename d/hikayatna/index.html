@@ -106,6 +106,12 @@ function boot(){
   C.media = (PHOTOS||[]).map(function(s){return {t:'i', s:s, c:''}});
   C.voices = (ORDER.voices||[]).map(function(s){return {s:s}});
   C.audio = 'assets/song.mp3';
+  var box=$('cnt');
+  if(!box.children.length){
+    ['سنة','شهر','يوم','ساعة','دقيقة','ثانية'].forEach(function(l){
+      var u=h('div','u'); u.append(h('div','n','0'), h('div','l',l)); box.append(u);
+    });
+  }
   render(); render2(); tk2();
   setInterval(tick,1000); setInterval(tk2,1000);
 }
