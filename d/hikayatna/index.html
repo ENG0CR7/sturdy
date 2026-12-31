@@ -4,8 +4,7 @@
 <title>حكايتنا</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0}
+<style>*{box-sizing:border-box;margin:0}
 body{background:#000;color:#fff;font:15px/1.6 Cairo,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
 .hid{display:none!important}
 #gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 55%,#3a0f1a,#000 70%)}
@@ -47,223 +46,123 @@ header{text-align:center;padding:36px 0 22px}header h1{font-size:30px;color:#ffd
 .ob{padding:14px 8px;border-radius:20px;border:1px solid #e3b04b66;background:#ffffff06;color:#ffd9a0;font:inherit;font-size:13px;cursor:pointer}
 #owm{position:fixed;inset:0;z-index:25;background:#000d;display:grid;place-items:center;padding:20px}.owb{width:min(380px,100%);padding:28px 22px;border:1px solid #e3b04b99;border-radius:30px;background:#1a0b10;text-align:center}.owb p{line-height:2;margin:12px 0;color:#f0dde1}.owb a{color:#ff5a76;text-decoration:underline;font-size:12px;cursor:pointer}
 #env{text-align:center;cursor:pointer}.ev{font-size:110px;animation:pl 1.4s ease-in-out infinite;filter:drop-shadow(0 0 24px #ff4d6d)}#env.op .ev{animation:op .9s forwards}@keyframes pl{50%{transform:scale(1.12)}}@keyframes op{to{transform:scale(2.4) rotate(12deg);opacity:0}}
-#hearts{z-index:40!important}
-
-  /* pipeline additions */
-  .hint{color:#8b8186;font-size:12px;margin-top:10px;text-align:center}
-  #ans{width:100%;min-height:92px;padding:14px;border-radius:16px;border:1px solid #ffffff18;background:#ffffff10;color:#fff;font:inherit;resize:vertical}
-  #ansBtn{margin-top:12px}
-  #askS .row{flex-direction:column;align-items:stretch;gap:10px;margin-top:14px}
-  #askQ{white-space:pre-wrap}
-  .okmsg{color:#7ee2a8;font-size:13px;margin-top:10px;text-align:center}
-</style></head>
+#hearts{z-index:40!important}</style></head>
 <body>
 <div id="hearts"></div>
-
 <section id="gate"><div class="box"><h1 id="gt"></h1><div class="tag" data-k="tag"></div>
 <input id="pw" type="password" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="الكود"><button class="pk" id="go" data-k="btn"></button><p class="er" id="er"></p></div></section>
-
 <main id="app" class="hid"><div class="w">
 <header><h1 data-k="title"></h1><p class="sb" data-k="sub"></p></header>
 <p class="gold" data-k="since"></p><div class="cnt" id="cnt"></div><div id="ann"></div>
-<div class="pl"><div><b data-k="song"></b><small data-k="songSub"></small></div><button class="rb" id="pb">&#9654;</button></div><audio id="au" loop=""></audio>
-<div id="rows"></div><div class="car" id="car"></div>
-<div class="sx"><h3>&#128173; كلمات مش بتتنسي</h3><p class="mt">دوسي على الكارت يتقلب</p><div id="flip" class="gr"></div></div>
-<div class="sx"><h3>&#128197; حكايتنا بالتاريخ</h3><div id="tl"></div></div>
-<div id="voxS" class="sx hid"><h3>&#127897; اسمعي دي</h3><div id="vox"></div></div>
-<div id="gal"></div>
-<div class="sx"><h3>&#128140; افتحيها لما..</h3><div id="ow" class="gr"></div></div>
-<div id="owm" class="hid"><div class="owb"><h3 id="owt"></h3><p id="owp"></p><a id="owx">إغلاق</a></div></div>
-<div class="sx" id="askS"><h3>&#10067; سؤال ليكي</h3><p class="mt" id="askQ"></p><div class="row"><textarea id="ans" rows="3" placeholder="اكتبي ردك هنا…"></textarea><button class="pk" id="ansBtn" type="button">ابعت الرد</button><p class="hint" id="ansNote">الرد بيوصل لصاحب الصفحة</p></div></div>
-<button class="pill" id="last" data-k="lastBtn"></button></div></main>
-
-<section id="lt" class="hid"><div id="env"><div class="ev">&#128140;</div><p>دوسي على الظرف</p></div><div class="lb hid" id="lb"><div class="bh">&#10084;</div><h2 data-k="lTitle"></h2><p data-k="letter"></p><b class="sg" data-k="sign"></b><a id="back">العودة للبداية</a></div></section>
-
+<div class="pl"><div><b data-k="song"></b><small data-k="songSub"></small></div><button class="rb" id="pb">▶</button></div><audio id="au" loop=""></audio>
+<div id="rows"></div><div class="car" id="car"></div><div class="sx"><h3>💭 كلمات مش بتتنسي</h3><p class="mt">دوسي على الكارت يتقلب</p><div id="flip" class="gr"></div></div><div class="sx"><h3>🗓️ حكايتنا بالتاريخ</h3><div id="tl"></div></div><div id="voxS" class="sx hid"><h3>🎙️ اسمعي دي</h3><div id="vox"></div></div><div id="gal"></div><div class="sx"><h3>💌 افتحيها لما..</h3><div id="ow" class="gr"></div></div><div id="owm" class="hid"><div class="owb"><h3 id="owt"></h3><p id="owp"></p><a id="owx">إغلاق</a></div></div>
+<div class="sx" id="askS"><h3>❓ سؤال ليكي</h3><p class="mt" id="askQ"></p><div class="row" style="flex-direction:column;align-items:stretch;gap:10px"><textarea id="ans" rows="3" placeholder="اكتبي ردك هنا…" style="width:100%;padding:14px;border-radius:16px;border:1px solid #ffffff18;background:#ffffff10;color:#fff;font:inherit;resize:vertical"></textarea><button class="pk" id="ansBtn" type="button">ابعت الرد</button><p class="hint" id="ansNote">الرد بيوصل لصاحب الصفحة</p></div></div><button class="pill" id="last" data-k="lastBtn"></button></div></main>
+<section id="lt" class="hid"><div id="env"><div class="ev">💌</div><p>دوسي على الظرف</p></div><div class="lb hid" id="lb"><div class="bh">❤️</div><h2 data-k="lTitle"></h2><p data-k="letter"></p><b class="sg" data-k="sign"></b><a id="back">العودة للبداية</a></div></section>
 <script>
 /* ---- what the order fills (rewritten by tools/publish_page.py) ---- */
-var ORDER = {"name":"اسمها","from":"","message":"كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.","ask":"إيه أحلى حاجة حصلت ليك السنة دي؟","date":"2023-05-14","code":"4729","phone":"","price":"150 جنيه","timeline":["2023-05-14|بداية الحكاية 🩷|وبدأت الحكاية، وكل لحظة بعدها بقت عمر جديد","2023-08-01|أول مرة قلتلك بحبك|كنت خايف، وقلبي كان بيرفرف","2024-02-14|أول عيد حب مع بعض|هدية صغيرة، وفرحة كبيرة","2024-05-14|سنة كاملة|سنة عدت زي يوم واحد"]};
+var ORDER = {"name":"اسمها","from":"","message":"كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.","ask":"إيه أحلى حاجة حصلت ليك السنة دي؟","date":"2023-05-14","code":"4729","phone":"","price":"150 جنيه","timeline":["2023-05-14|بداية الحكاية 🩷|وبدأت الحكاية، وكل لحظة بعدها بقت عمر جديد","2023-08-01|أول مرة قلتلك بحبك|كنت خايف، وقلبي كان بيرفرف","2024-02-14|أول عيد حب مع بعض|هدية صغيرة، وفرحة كبيرة","2024-05-14|سنة كاملة|سنة عدت زي يوم واحد"],"voices":[]};
 var PHOTOS = ["assets/p1.png","assets/p2.png"];
-/* ---- the design's own voice ---- */
-var BAKED = {"title":"حكايتنا 🩷","sub":"كل لحظة معاكي هي عمر جديد","tag":"ENG. MOHAREB","btn":"دوسي هنا😆","since":"منذ أن بدأت القصة","song":"أغنية الصفحة","songSub":"الأغنية اللي بتوصفك","lTitle":"حاجة بسيطة ليكي.. ❤️","sign":"بحبك يا {n2}.. دايمًا ❤️","lastBtn":"في حاجة أخيرة ليكي.. 🎁","rows":"💗 بحبك حتى النهاية\n🤝 هفضل سند ليكي للأبد\n🌊 بحبك أكتر من أي حاجة في الدنيا\n🌙 وفي كل ليل بدعيلك","cards":"⭐\n✉️\nإنتي أجمل نسمة في حياتي ❤️\n«بحبك اوي اوي اوي» 🤍\n«عجبتني موووت المفاجأة» 🎁","flips":"أحلى كلمة قلتيها 💬|«بحبك اوي اوي اوي»\nلما شفتي المفاجأة 🎁|«تحفههه.. خطيرة»\nلما سألتك تفضلي معايا 😅|«إنت أكيد بتهزر»","ow":"تزعلي 🥺|متزعليش يا قلبي.. أي حاجة مهما كبرت هتعدي.\nتفتقديني 🤍|اقفلي عينك ثانيتين، وأنا هكون جنبك.\nتحتاجيني 🫂|اتكلمي، وأنا هسمعك للآخر."};
-var D = {n1:'', n2:'', date:'', pass:'', tag:'', btn:'دوسي هنا', title:'حكايتنا', sub:'', since:'', song:'', songSub:'', lTitle:'', letter:'', sign:'', lastBtn:'', rows:'', cards:'', flips:'', tl:'', ow:'', ask:''};
-
-var $=function(i){return document.getElementById(i)},
-    h=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
-    L=function(s){return (s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)};
-var C={}, AO=null;
-
-function T(s){return (s||'').split('{n1}').join(C.n1||'').split('{n2}').join(C.n2||'')}
-
-function boot(){
-  C = Object.assign({}, D, BAKED);
-  C.n1 = ORDER.from || '';
-  C.n2 = ORDER.name || '';
-  C.date = (ORDER.date||'') + 'T00:00';
-  C.pass = String(ORDER.code||'');
-  C.letter = ORDER.message || '';
-  C.ask = ORDER.ask || '';
-  C.tl = (ORDER.timeline && ORDER.timeline.length) ? ORDER.timeline.join('\n') : ((ORDER.date||'')+'|بداية الحكاية 🩷|وبدأت الحكاية، وكل لحظة بعدها بقت عمر جديد');
-  C.media = (PHOTOS||[]).map(function(s){return {t:'i', s:s, c:''}});
-  C.voices = (ORDER.voices||[]).map(function(s){return {s:s}});
-  C.audio = 'assets/song.mp3';
-  var box=$('cnt');
-  if(!box.children.length){
-    ['سنة','شهر','يوم','ساعة','دقيقة','ثانية'].forEach(function(l){
-      var u=h('div','u'); u.append(h('div','n','0'), h('div','l',l)); box.append(u);
-    });
-  }
-  render(); render2(); tk2();
-  setInterval(tick,1000); setInterval(tk2,1000);
-}
-
+const BAKED={"n1":"","n2":"","date":"","pass":"","tag":"ENG. MOHAREB","btn":"دوسي هنا😆","title":"حكايتنا 🩷","sub":"كل لحظة معاكي هي عمر جديد","since":"منذ أن بدأت القصة","song":"أغنية الصفحة","songSub":"الأغنية اللي بتوصفكم","audio":"","rows":"💗 بحبك حتى النهاية\n🤝 هفضل سند ليكي للأبد\n🌊 بحبك أكتر من أي حاجة في الدنيا\n🌙 وفي كل ليل بدعيلك","cards":"⭐\n✉️\nإنتي أجمل نسمة في حياتي ❤️\nوجودك بيخلي الدنيا منورة ✨\nملكة قلبي 💍\n👑","media":[],"lastBtn":"في حاجة أخيرة ليكي.. 🎁","lTitle":"حاجة بسيطة ليكي.. ❤️","letter":"","sign":"بحبك يا {n2}.. دايمًا ❤️","annDate":"","bday":"","flips":"أحلى كلمة قلتيها 💬|«بحبك اوي اوي اوي»\nلما شفتي المفاجأة 🎁|«تحفههه.. خطيرة»\nلما سألتك تفضلي معايا 😅|«إنت أكيد بتهزر»","tl":"","ow":"تزعلي 🥺|متزعليش يا قلبي.. أي حاجة مهما كبرت هتعدي.\nتفتقديني 🤍|اقفلي عينك ثانيتين، وأنا هكون جنبك.\nتحتاجيني 🫂|اتكلمي، وأنا هسمعك للآخر.","voices":[]};
+const $=i=>document.getElementById(i),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const D={n1:'MOHAMED',n2:'EMAN',date:'2023-01-01T00:00',pass:'1',adm:'1111',tag:'✨ OUR ETERNAL LOVE STORY',btn:'دوسي هنا😆',title:'حكايتنا 🩷',sub:'كل لحظة معاكي هي عمر جديد',since:'منذ أن بدأت القصة',song:'نور عيني',songSub:'الأغنية اللي بتوصفنا 🎵',audio:'',
+rows:'🤝 هفضل سندك في كل وقت\n🛡️ هكون دايماً أمانك وضحكتك\n♾️ حبنا ملوش نهاية.. وعد',
+cards:'⭐\n✉️\nإنتي أجمل نسمة في حياتي ❤️\nوجودك بيخلي الدنيا منورة ✨\nملكة قلبي 💍\n👑',
+media:[{t:'i',s:'',c:'أحلى صدفة في عمري ❤️'},{t:'i',s:'',c:'ضحكتك هي حياتي ✨'},{t:'i',s:'',c:'عالمي الخاص بيكي'},{t:'i',s:'',c:'بموت فيكي يا {n2} 💍'}],
+lastBtn:'في حاجة أخيرة ليكي.. 🎁',lTitle:'ملكة قلبي.. ❤️',
+letter:'حبيبتي "{n2}".. عايز أقولك إن كل كلمة كتبتها هنا وكل صورة حطيتها هي جزء صغير من اللي حاسس بيه ناحيتك. إنتي مش بس حبيبتي، إنتي بنتي وصحبتي وأماني. هفضل دايماً جنبك، وهيفضل حبنا بيكبر كل يوم عن اللي قبله. ربنا يخليكي ليا يا أغلى من عمري.',
+sign:'بحبك يا {n2}.. للأبد ❤️',annDate:"2027-04-16T00:00",bday:"08-14",flips:"أول حاجة حبيتها فيكي 💬|قلبك الطيب.. حسيت من أول لحظة إنه بيت\nلما بشوفك 🥹|الدنيا بتهدى وكل حاجة بتبقى أحلى\nوعدي ليكي 🤍|أكون سندك وأمانك مهما حصل\nاللي مش هنساه 🎙️|صوتك لما بيقول اسمي\nحبي ليكي 🌊|أكبر من أي كلام، وبيكبر كل يوم",tl:"البداية|أول مرة 🩷|وبدأت الحكاية.. ومن وقتها كل يوم بقى ليه طعم تاني\nأول ضحكة|ضحكتك 😄|عرفت وقتها إن فيه حاجة مختلفة بتحصل في قلبي\nلحظة الاعتراف|بحبك 💗|قلتها بصدق، ومن ساعتها مفيش رجوع\nالنهاردة|لسه بحبك 🎁|وبحبك أكتر من إمبارح، وأقل من بكرة\nالجاي|سنتنا الأولى 💍|وعد.. هنكمل، والحكاية لسه بتبدأ",ow:"تزعلي 🥺|متزعليش يا قلبي.. أي حاجة مهما كبرت هتعدي، وأنا جنبك. افتكري إن فيه واحد بيحبك أوي وبيدعيلك.\nتفتقديني 🤍|إنتي كمان وحشتيني.. بس هنفضل نحافظ على بعض ونوصل لليوم اللي نكون فيه جنب بعض. بحبك يا قلبي.\nتتعبي من المذاكرة 📚|إنتي قدها يا {n2}.. نجاحك هو فرحتي. خدي نفس وكملي، من نجاح لنجاح إن شاء الله.\nتنجحي 🎉|مبروووك يا أحلى ناجحة! كنت عارف إنك هتعمليها، وفخور بيكي أوي.. بحبك.\nتنامي 🌙|تصبحي على خير يا قلبي.. وإنتي من أهلي وفي أحلامي. بحبك.\nتحسي إنك لوحدك 🫂|إنتي عمرك ما كنتي لوحدك.. أنا هنا حتى لو بعيد. خدي نفس عميق، وافتكري إنك أقوى مما إنتي فاكرة، وإن فيه قلب بيطمن لما تطمني.\nعايزة تضحكي 😂|ابتسمي بقى.. أنا عارف إنك بتضحكي على أي حاجة غريبة ♥️ وضحكتك دي أحلى حاجة في يومي.\nتشكي فيا ولو لحظة 🤍|افتكري كل كلمة قلتها وكل وعد وعدتهولك.. أنا اخترتك، وبختارك كل يوم، وإنتي ملكيش بديل عندي.\nيبقى معاكي يوم وحش 🌧️|اليوم الوحش بيعدي، وأنا مستني أسمع الحكاية كلها. احكيلي، وأنا هسمعك للآخر.",voices:[]};
+let C,W;
+const T=s=>(s||'').split('{n1}').join(C.n1).split('{n2}').join(C.n2),L=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+['سنة','شهر','يوم','ساعة','دقيقة','ثانية'].forEach(l=>{const u=h('div','u');u.append(h('div','n','0'),h('div','l',l));$('cnt').append(u)});
+const BC={},bu=u=>u.startsWith('data:')?(BC[u]||(BC[u]=fetch(u).then(r=>r.blob()).then(b=>{const x=URL.createObjectURL(b);return String(x).startsWith('blob:')?x:u}).catch(()=>u))):Promise.resolve(u);let AO;
+function tick(){const s=new Date(C.date),n=new Date();if(isNaN(s)||s>n)return;
+const a=[n.getFullYear()-s.getFullYear(),n.getMonth()-s.getMonth(),n.getDate()-s.getDate(),n.getHours()-s.getHours(),n.getMinutes()-s.getMinutes(),n.getSeconds()-s.getSeconds()],lim=[0,12,new Date(n.getFullYear(),n.getMonth(),0).getDate(),24,60,60];
+for(let i=5;i>0;i--)if(a[i]<0){a[i]+=lim[i];a[i-1]--}
+document.querySelectorAll('.n').forEach((e,i)=>e.textContent=i>2?String(a[i]).padStart(2,'0'):a[i])}
 function render(){
-  $('gt').textContent = C.n1 ? (C.n1 + ' & ' + C.n2) : ('إلى ' + C.n2);
-  document.title = C.title;
-  [].forEach.call(document.querySelectorAll('[data-k]'), function(e){ e.textContent = T(C[e.dataset.k]) });
-  $('rows').replaceChildren.apply($('rows'), L(C.rows).map(function(l){
-    var i=l.indexOf(' '), r=h('div','row');
-    r.append(h('span','ri', i>0?l.slice(0,i):''), document.createTextNode(i>0?l.slice(i+1):l));
-    return r;
-  }));
-  $('car').replaceChildren.apply($('car'), L(C.cards).map(function(t){
-    t=T(t); return h('div','cd '+(t.length>3?'tx':'ic'), t);
-  }));
-  $('gal').replaceChildren.apply($('gal'), C.media.map(function(m){
-    var b=h('div','ph'), e;
-    if(m.s){ e=h(m.t==='v'?'video':'img'); e.src=m.s; b.append(e); }
-    else { b.append(h('div','p0','📷')); }
-    if(m.c) b.append(h('div','cap', T(m.c)));
-    return b;
-  }));
-  if(C.audio){ var a=$('au'); if(AO!==C.audio){ AO=C.audio; a.src=C.audio; a.load(); } }
-  tick();
-}
+$('gt').textContent=C.n1?C.n1+' & '+C.n2:('إلى '+C.n2);document.title=C.title;
+document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(C[e.dataset.k]));
+$('rows').replaceChildren(...L(C.rows).map(l=>{const i=l.indexOf(' '),r=h('div','row');r.append(h('span','ri',i>0?l.slice(0,i):'💗'),h('span','',T(i>0?l.slice(i+1):l)));return r}));
+$('car').replaceChildren(...L(C.cards).map(l=>{const t=T(l);return h('div','cd '+(t.includes(' ')||[...t].length>3?'tx':'ic'),t)}));
+$('gal').replaceChildren(...C.media.map(m=>{const b=h('div','ph');let e;if(m.s){e=h(m.t==='v'?'video':'img');bu(m.s).then(u=>{e.src=u});if(m.t==='v'){e.controls=true;e.playsInline=true;e.preload='metadata'}}else e=h('div','p0','📷');b.append(e,h('div','cap',T(m.c)));return b}));
+const a=$('au');if(C.audio){if(AO!==C.audio){AO=C.audio;bu(C.audio).then(u=>{a.src=u;a.load()})}}else{AO=null;a.removeAttribute('src')}
+tick()}
+$('go').onclick=()=>{if($('pw').value.trim()===String(C.pass)){$('gate').classList.add('hid');$('app').classList.remove('hid');scrollTo(0,0);if(C.audio)$('au').play().then(()=>$('pb').textContent='⏸').catch(()=>{})}else $('er').textContent='الباسورد غلط يا قمر 😅'};
+$('pw').onkeydown=e=>e.key==='Enter'&&$('go').click();
+$('pb').onclick=()=>{const a=$('au');if(!C.audio){alert('لسه مفيش أغنية، ضيفها من ⚙️');return}a.paused?a.play().then(()=>$('pb').textContent='⏸'):(a.pause(),$('pb').textContent='▶')};
+$('last').onclick=()=>$('lt').classList.remove('hid');
+$('back').onclick=()=>{$('lt').classList.add('hid');scrollTo(0,0)};
+setInterval(()=>{const e=h('i','fl',['❤','♥','✦','★','💗'][Math.random()*5|0]);e.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*14)+'px;animation-duration:'+(6+Math.random()*6)+'s';$('hearts').append(e);setTimeout(()=>e.remove(),12000)},700);
 
-function tick(){
-  var s=new Date(C.date), n=new Date();
-  if(isNaN(s)||s>n) return;
-  var a=[n.getFullYear()-s.getFullYear(), n.getMonth()-s.getMonth(), n.getDate()-s.getDate(), n.getHours()-s.getHours(), n.getMinutes()-s.getMinutes(), n.getSeconds()-s.getSeconds()];
-  var lim=[12,31,24,60,60,60];
-  for(var i=5;i>0;i--) if(a[i]<0){ a[i]+=lim[i]; a[i-1]--; }
-  [].forEach.call(document.querySelectorAll('.n'), function(e,i){ e.textContent = i>2 ? String(a[i]).padStart(2,'0') : a[i] });
-}
-
+/* extras */
+let TW,MR,CH=[];
+function burst(n=24){for(let i=0;i<n;i++){const e=h('i','fl',['❤','💗','✦','💖'][i%4]);e.style.cssText='left:'+Math.random()*100+'%;font-size:'+(14+Math.random()*20)+'px;animation-duration:'+(3+Math.random()*3)+'s';$('hearts').append(e);setTimeout(()=>e.remove(),7000)}}
+function type(el,t){clearInterval(TW);let i=0;el.textContent='';TW=setInterval(()=>{i+=1;el.textContent=t.slice(0,i);if(i>=t.length){clearInterval(TW);el.textContent=t}},85)}
+function tk2(){if(!C)return;const n=new Date(),A=new Date(C.annDate),e=$('ann'),td=new Date(n.getFullYear(),n.getMonth(),n.getDate());let a1='',a2='';
+if(!isNaN(A)){if(A>n){const s=Math.floor((A-n)/1e3);a1=`💍 باقي على سنتنا الأولى <b>${Math.floor(s/86400)}</b> يوم و <b>${Math.floor(s%86400/3600)}</b> ساعة و <b>${Math.floor(s%3600/60)}</b> دقيقة و <b>${s%60}</b> ثانية`}else a1='💍 كملنا سنة.. كل سنة وإحنا مع بعض 🎉'}
+const b=(C.bday||'').split('-').map(Number);if(b.length===2&&b[0]&&b[1]){let B=new Date(n.getFullYear(),b[0]-1,b[1]);if(B<td)B=new Date(n.getFullYear()+1,b[0]-1,b[1]);const d=Math.round((B-td)/864e5);a2=d?`🎂 باقي على عيد ميلادها <b>${d}</b> يوم`:'🎂 النهاردة عيد ميلادها! كل سنة وإنتي طيبة يا قلبي 🎉'}
+e.innerHTML=[a1,a2].filter(Boolean).map(x=>'<div class="an">'+x+'</div>').join('')}
 function render2(){
-  $('flip').replaceChildren.apply($('flip'), L(C.flips).map(function(l){
-    var p=l.split('|'), f=T((p[0]||'').trim()), b=T((p[1]||'').trim());
-    var c=h('div','fc'), i=h('div','fi');
-    i.append(h('div','ff', f), h('div','ff fb', b));
-    c.append(i);
-    c.onclick=function(){ c.classList.toggle('on') };
-    return c;
-  }));
-  $('tl').replaceChildren.apply($('tl'), L(C.tl).map(function(l){
-    var p=l.split('|'), e=h('div','te');
-    e.append(h('div','td', (p[0]||'').trim()), h('b','', T((p[1]||'').trim())), h('p','', T((p[2]||'').trim())));
-    return e;
-  }));
-  var ow=L(C.ow);
-  $('ow').replaceChildren.apply($('ow'), ow.map(function(l){
-    var i=l.indexOf('|'), t=T(l.slice(0,i).trim()), m=T(l.slice(i+1).trim());
-    var b=h('button','ob', t);
-    b.type='button';
-    b.onclick=function(){ $('owt').textContent=t; $('owp').textContent=m; $('owm').classList.remove('hid'); };
-    return b;
-  }));
-  if(C.voices.length){
-    $('voxS').classList.remove('hid');
-    $('vox').replaceChildren.apply($('vox'), C.voices.map(function(v){
-      var d=h('div','vb'), a=h('audio',''); a.controls=true; a.src=v.s; d.append(a); return d;
-    }));
-  }
-  var q=$('askQ');
-  if(C.ask){ q.textContent = C.ask; } else { $('askS').classList.add('hid'); }
-}
+$('flip').replaceChildren(...L(C.flips).map(l=>{const[f,b]=l.split('|').map(x=>T(x.trim())),c=h('div','fc'),i=h('div','fi');i.append(h('div','ff',f),h('div','ff fb',b||''));c.append(i);c.onclick=()=>c.classList.toggle('on');return c}));
+$('tl').replaceChildren(...L(C.tl).map(l=>{const[d,t,x]=l.split('|').map(y=>T(y.trim())),e=h('div','te');e.append(h('div','td',d),h('b','',t||''),h('p','',x||''));return e}));
+$('ow').replaceChildren(...L(C.ow).map(l=>{const i=l.indexOf('|'),t=T(l.slice(0,i).trim()),m=T(l.slice(i+1).trim()),b=h('button','ob','افتحيها لما '+t);b.onclick=()=>{$('owt').textContent='لما '+t;$('owp').textContent=m;$('owm').classList.remove('hid');burst(8)};return b}));
+const vx=$('vox');vx.replaceChildren(...(C.voices||[]).filter(v=>v.s).map(v=>{const d=h('div','vb'),a=h('audio');a.controls=true;a.preload='metadata';bu(v.s).then(u=>{a.src=u});a.onplay=()=>{$('au').pause();$('pb').textContent='▶';document.querySelectorAll('#vox audio').forEach(x=>x!==a&&x.pause())};d.append(h('div','',T(v.c||'🎙️')),a);return d}));$('voxS').classList.toggle('hid',!vx.children.length)}
+const R0=render;render=function(){R0();render2();tk2()};
+setInterval(tk2,1000);
+$('owx').onclick=$('owm').onclick=e=>{if(e.target===$('owx')||e.target===$('owm'))$('owm').classList.add('hid')};
+$('last').onclick=()=>{$('lt').classList.remove('hid');$('env').classList.remove('hid','op');$('lb').classList.add('hid')};
+$('env').onclick=()=>{$('env').classList.add('op');burst(30);setTimeout(()=>{$('env').classList.add('hid');$('lb').classList.remove('hid');const p=$('lb').querySelector('p'),t=T(C.letter);type(p,t);p.onclick=()=>{clearInterval(TW);p.textContent=t}},900)};
+$('back').addEventListener('click',()=>clearInterval(TW));
+/* touch */
+document.querySelector('header h1').onclick=()=>burst(20);
+$('go').addEventListener('click',()=>{if(!$('app').classList.contains('hid'))burst(26)});
+$('owx').addEventListener('click',()=>burst(6));
+</script></body></html>
+C={...D,...(BAKED||{})};
+applyOrder();
+render();setInterval(tick,1000);
 
-function tk2(){
-  if(!C) return;
-  var n=new Date(), out=[];
-  var A=new Date(C.annDate||'');
-  var b=(C.bday||'').split('-').map(Number);
-  if(b.length===2&&b[0]&&b[1]){
-    var B=new Date(n.getFullYear(), b[0]-1, b[1]);
-    if(B<n) B=new Date(n.getFullYear()+1, b[0]-1, b[1]);
-    var days=Math.ceil((B-n)/86400000);
-    out.push('🎂 باقي على عيد ميلادك <b>'+days+'</b> يوم');
-  }
-  $('ann').innerHTML = out.map(function(x){return '<div class="an">'+x+'</div>'}).join('');
-}
-
-/* ---- gate ---- */
-$('go').onclick=function(){
-  if($('pw').value.trim()===C.pass){
-    $('gate').classList.add('hid'); $('app').classList.remove('hid'); burst(20);
-    $('askS').classList.remove('hid');
-  } else {
-    $('er').textContent='الكود مش صح، جرّب تاني';
-  }
-};
-$('pw').onkeydown=function(e){ if(e.key==='Enter') $('go').click() };
-
-/* ---- song ---- */
-$('pb').onclick=function(){
-  var a=$('au'); if(!a.src){return}
-  if(a.paused){ a.play(); $('pb').textContent='❚❚' } else { a.pause(); $('pb').textContent='▶' }
-};
-
-/* ---- letter ---- */
-$('last').onclick=function(){ $('lt').classList.remove('hid') };
-$('back').onclick=function(){ $('lt').classList.add('hid'); scrollTo(0,0) };
-$('env').onclick=function(){
-  $('env').classList.add('op'); burst(30);
-  setTimeout(function(){ $('env').classList.add('hid'); $('lb').classList.remove('hid') }, 420);
-};
-$('owx').onclick=$('owm').onclick=function(e){ if(e.target===$('owx')||e.target===$('owm')) $('owm').classList.add('hid') };
-
-/* ---- hearts ---- */
-setInterval(function(){
-  var e=h('i','fl',['❤','♥','✦','★','💗'][Math.random()*5|0]);
-  e.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*16)+'px;animation-duration:'+(7+Math.random()*7)+'s';
-  $('hearts').append(e);
-  setTimeout(function(){ e.remove() }, 15000);
-}, 900);
-function burst(n){
-  for(var i=0;i<(n||24);i++){
-    var e=h('i','fl',['❤','💗','✦','💖'][i%4]);
-    e.style.cssText='left:'+Math.random()*100+'%;font-size:'+(12+Math.random()*18)+'px;animation-duration:'+(2+Math.random()*2)+'s';
-    $('hearts').append(e);
-    setTimeout(function(){ e.remove() }, 5000);
-  }
+function applyOrder(){
+  C.n2=ORDER.name||''; C.n1=ORDER.from||'';
+  C.pass=String(ORDER.code||'');
+  C.date=(ORDER.date||'')+'T00:00';
+  C.letter=ORDER.message||'';
+  C.ask=ORDER.ask||'';
+  C.tl=(ORDER.timeline&&ORDER.timeline.length)?ORDER.timeline.join('\n'):((ORDER.date||'')+'|بداية الحكاية 🩷|وبدأت الحكاية، وكل لحظة بعدها بقت عمر جديد');
+  C.media=(PHOTOS||[]).map(s=>({t:'i',s:s,c:''}));
+  C.voices=(ORDER.voices||[]).map(s=>({s:s}));
+  C.audio='assets/song.mp3';
+  if(ORDER.date){var d0=new Date(ORDER.date+'T00:00'),n0=new Date(),an=new Date(n0.getFullYear(),d0.getMonth(),d0.getDate());if(an<n0)an=new Date(n0.getFullYear()+1,d0.getMonth(),d0.getDate());C.annDate=an.getFullYear()+'-'+String(an.getMonth()+1).padStart(2,'0')+'-'+String(an.getDate()).padStart(2,'0')+'T00:00'}
+  document.getElementById('askQ').textContent=C.ask;
+  if(!C.ask)document.getElementById('askS').classList.add('hid');
 }
 
 /* ---- reply: emails the answer to the owner (same handler as the other designs) ---- */
 var REPLY_TO='https://flowform.to/'+['abokamalmostafa','555','@gmail','.com'].join('');
-$('ansBtn').onclick=function(){
-  var v=($('ans').value||'').trim(); if(!v){ $('ans').focus(); return }
-  var btn=this, old=btn.textContent; btn.disabled=true; btn.textContent='بنبعت…';
+document.getElementById('ansBtn').onclick=function(){
+  var v=(document.getElementById('ans').value||'').trim();
+  if(!v){document.getElementById('ans').focus();return}
+  var btn=this,old=btn.textContent;btn.disabled=true;btn.textContent='بنبعت…';
   var fd=new URLSearchParams();
   fd.set('_subject','رد على صفحة '+C.pass+' — حكايتنا');
   fd.set('نوع الرسالة: ','رد على صفحة');
-  fd.set('كود الصفحة: ', C.pass);
+  fd.set('كود الصفحة: ',C.pass);
   fd.set('التصميم: ','حكايتنا');
-  fd.set('المبلغ: ', ORDER.price||'');
-  fd.set('اسم صاحب الصفحة: ', C.n2);
-  fd.set('اسم الزبون: ', C.n1);
-  fd.set('رقم الزبون: ', ORDER.phone||'');
-  fd.set('الرد: ', v);
-  fd.set('لينك الصفحة: ', location.href.split('#')[0]);
-  fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+  fd.set('المبلغ: ',ORDER.price||'');
+  fd.set('اسم صاحب الصفحة: ',C.n2);
+  fd.set('اسم الزبون: ',C.n1);
+  fd.set('رقم الزبون: ',ORDER.phone||'');
+  fd.set('الرد: ',v);
+  fd.set('لينك الصفحة: ',location.href.split('#')[0]);
+  fd.set('الوقت: ',new Date().toLocaleString('ar-EG'));
   fd.set('_gotcha','');
   fetch(REPLY_TO,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString(),redirect:'manual'})
     .then(function(r){
       if(r.type==='opaqueredirect'||r.ok||(r.status>=300&&r.status<400)){
-        btn.textContent='اتبعت ✓'; $('ans').value=''; $('ans').placeholder='وصل ردك ✓';
-        $('ansNote').textContent='وصل الرد ✓';
+        btn.textContent='اتبعت ✓';document.getElementById('ans').value='';document.getElementById('ans').placeholder='وصل ردك ✓';document.getElementById('ansNote').textContent='وصل الرد ✓';
       } else { throw new Error('bad') }
     })
-    .catch(function(){ btn.disabled=false; btn.textContent=old; $('ansNote').textContent='مش عارفين نبعت دلوقتي — جرّب تاني' });
+    .catch(function(){btn.disabled=false;btn.textContent=old;document.getElementById('ansNote').textContent='مش عارفين نبعت دلوقتي — جرّب تاني'});
 };
-
-boot();
 </script>
 </body></html>
