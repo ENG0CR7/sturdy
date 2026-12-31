@@ -144,10 +144,78 @@
   .soc-a svg{width:20px;height:20px;fill:#e9c978}
   .soc-a:hover{background:rgba(233,201,120,.16);border-color:rgba(233,201,120,.7)}
   .soc-a:active{transform:scale(.96)}
+
+  /* ---------- warm, bright shell ---------- */
+  :root{
+    --bg:#fff6ec; --bg2:#fffdf8;
+    --gold:#b9822f; --gold-dim:rgba(185,130,47,.42);
+    --text:#2c241f; --dim:#6f6157;
+    --line:rgba(185,130,47,.22);
+  }
+  body{
+    background:#fff6ec;
+    background-image:
+      radial-gradient(circle at 50% -8%, #ffe3bf 0%, transparent 58%),
+      radial-gradient(circle at 6% 104%, #ffe1ea 0%, transparent 55%),
+      radial-gradient(circle at 96% 8%, #fff0d2 0%, transparent 45%);
+    color:var(--text);
+  }
+  .wrap{position:relative;z-index:1}
+  .brand{color:#b9822f}
+  h1{color:#2c241f}
+  h1 em{color:#c4662c}
+  .sub{color:#6f6157}
+  .rule{background:linear-gradient(90deg,transparent,rgba(185,130,47,.45),transparent)}
+  h2{color:#2c241f}
+  .card{background:#fffdf9;border:1px solid rgba(185,130,47,.22);box-shadow:0 10px 26px rgba(140,95,35,.09);border-radius:16px}
+  .card:active{transform:scale(.985)}
+  .name{color:#2c241f}
+  .desc{color:#7b6a5c}
+  .go{color:#b9822f}
+  .tier{background:#fffdf9;border:1px solid rgba(185,130,47,.22);box-shadow:0 8px 20px rgba(140,95,35,.06)}
+  .tier.mid{border-color:rgba(196,102,44,.55);background:#fff8ef}
+  .tier .tname{color:#8a5f1f}
+  .tier.mid .tname{color:#c4662c}
+  .tier .price{color:#c4662c}
+  .tier li{color:#4b4038;border-top-color:rgba(185,130,47,.16)}
+  .tier li b{color:#c4662c}
+  .live{color:#a0763a}
+  .note{color:#7b6a5c}
+  .foot{color:#a08a72}
+  .soc-a{border-color:rgba(185,130,47,.4);background:#fffdf9}
+  .soc-a svg{fill:#b9822f}
+  .soc-a:hover{background:#fdf1dd}
+  .cta{background:linear-gradient(180deg,#f7c479,#eaa64b);color:#3a2405;box-shadow:0 14px 30px rgba(210,140,50,.28)}
+  .cta svg{fill:#3a2405}
+
+  /* ---------- soft hearts drifting behind the grid ---------- */
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .hearts i{position:absolute;bottom:-8vh;color:#f0a2b6;opacity:0;line-height:1;
+    animation-name:drift;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform,opacity}
+  .hearts i::before{content:"\2665"}
+  .hearts i:nth-child(1){left:7%;font-size:13px;animation-duration:19s;animation-delay:0s}
+  .hearts i:nth-child(2){left:23%;font-size:19px;animation-duration:24s;animation-delay:3s;color:#eaa8c4}
+  .hearts i:nth-child(3){left:41%;font-size:11px;animation-duration:17s;animation-delay:7s}
+  .hearts i:nth-child(4){left:58%;font-size:16px;animation-duration:22s;animation-delay:1.5s;color:#f2b8a0}
+  .hearts i:nth-child(5){left:74%;font-size:22px;animation-duration:26s;animation-delay:9s}
+  .hearts i:nth-child(6){left:88%;font-size:14px;animation-duration:20s;animation-delay:5s;color:#e9a7c9}
+  .hearts i:nth-child(7){left:33%;font-size:17px;animation-duration:28s;animation-delay:12s;color:#f0b0a6}
+  @keyframes drift{
+    0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}
+    8%{opacity:.55}
+    50%{transform:translateY(-52vh) translateX(14px) rotate(8deg);opacity:.4}
+    92%{opacity:.2}
+    100%{transform:translateY(-108vh) translateX(-10px) rotate(-6deg);opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hearts{display:none}
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
 </style>
 <link rel="stylesheet" href="../editor.css?v=2">
 </head>
 <body>
+<div class="hearts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wrap">
   <header>
     <div class="brand">ENG. MOHAREB</div>

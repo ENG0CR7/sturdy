@@ -152,3 +152,79 @@
 /* demo link inside a gallery card */
 a.demo-link{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;opacity:.85}
 a.demo-link:hover{opacity:1}
+
+/* ---------- warm, bright editor chrome (the page itself keeps its own palette) ---------- */
+#mh-editor{
+  background:#fff6ec;
+  background-image:radial-gradient(circle at 50% -8%, #ffe3bf 0%, transparent 58%),
+                   radial-gradient(circle at 8% 108%, #ffe1ea 0%, transparent 52%);
+  color:#2c241f;
+  --bg:#fff6ec; --line:rgba(185,130,47,.24); --gold:#b9822f; --text:#2c241f; --muted:#6f6157;
+}
+#mh-editor .back{background:#fffdf9;border-color:rgba(185,130,47,.45);color:#4b4038}
+#mh-editor .back b{color:#b9822f}
+#mh-editor .dname{color:#b9822f}
+#mh-editor header.top .who b{color:#b9822f}
+#mh-editor header.top .who small{color:#7b6a5c}
+#mh-editor .avatar{border-color:#c8963e;color:#b9822f;background:#fff4e2}
+#mh-editor .chip{background:#fffdf9;border-color:rgba(185,130,47,.34);color:#4b4038}
+#mh-editor .chip.on{background:#fbe6bd;border-color:#c8963e;color:#4a3308}
+#mh-editor .pack{background:#fffdf9;border-color:rgba(185,130,47,.28)}
+#mh-editor .pack.on{background:#fbe6bd;border-color:#c8963e}
+#mh-editor .pack b{color:#4a3308}
+#mh-editor .pack small{color:#7b6a5c}
+#mh-editor details.more{background:#fffdf9;border-color:rgba(185,130,47,.24)}
+#mh-editor details.more summary{color:#6f6157}
+#mh-editor .fld{color:#6f6157}
+#mh-editor input[type=text]{background:#fff;border-color:rgba(185,130,47,.35);color:#2c241f}
+#mh-editor input[type=text]::placeholder{color:#b3a294}
+#mh-editor .hintline{color:#7b6a5c}
+#mh-editor .stylerow .lbl{color:#6f6157}
+#mh-editor .stylebtn{background:#fffdf9;border-color:rgba(185,130,47,.3);color:#4b4038}
+#mh-editor .stylebtn.on{background:#fbe6bd;border-color:#c8963e;color:#4a3308}
+#mh-editor .bar{background:#fff8ef;border-top-color:rgba(185,130,47,.22)}
+#mh-editor .btn{background:linear-gradient(180deg,#f7c479,#eaa64b);color:#3a2405}
+#mh-editor .btn.ghost{background:#fffdf9;color:#4b4038;border-color:rgba(185,130,47,.45)}
+#mh-editor .sheet{background:rgba(90,60,25,.32)}
+#mh-editor .sheet .box{background:#fffdf9;border-color:rgba(185,130,47,.28);color:#2c241f}
+#mh-editor .sheet h3{color:#b9822f}
+#mh-editor .pay{background:#fdf3e2;border-color:rgba(185,130,47,.3)}
+#mh-editor .pay .head b{color:#b9822f}
+#mh-editor .pay .amt{color:#4a3308}
+#mh-editor .pay .num{background:#fff;border-color:rgba(185,130,47,.28)}
+#mh-editor .pay .num span{color:#2c241f}
+#mh-editor .pay .imp{background:#fbe6bd;border-color:rgba(185,130,47,.35);color:#5a4420}
+#mh-editor .copy{background:#fff;border-color:rgba(185,130,47,.5);color:#8a5f1f}
+#mh-editor .note{color:#6f6157}
+#mh-editor .file{background:#fff;border-color:rgba(185,130,47,.45);color:#4b4038}
+#mh-editor a.link{color:#8a5f1f}
+
+/* gentle heartbeat on the counter number */
+#mh-editor .count b{display:inline-block;animation:mhBeat 2.8s ease-in-out infinite;transform-origin:center}
+@keyframes mhBeat{
+  0%,100%{transform:scale(1)}
+  10%{transform:scale(1.07)}
+  20%{transform:scale(1)}
+  30%{transform:scale(1.04)}
+  42%{transform:scale(1)}
+}
+/* sparkle when a design is picked or «إنشاء رابط» is pressed */
+.mh-spark{position:fixed;z-index:2147483000;pointer-events:none;font-size:13px;color:#d99a2b;
+  animation:mhSpark .72s ease-out forwards}
+@keyframes mhSpark{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15)}
+}
+@media (prefers-reduced-motion: reduce){
+  #mh-editor .count b{animation:none}
+  .mh-spark{display:none}
+}
+
+/* question + reply block inside the page (only for packages with a reply) */
+#mh-editor .ask{display:none;margin:0 0 16px;border:1px solid color-mix(in srgb, var(--pv-accent,#e9c978) 38%, transparent);
+  border-radius:14px;padding:12px 12px 10px;text-align:right;background:color-mix(in srgb, var(--pv-accent,#e9c978) 8%, transparent)}
+#mh-editor .asklbl{font-size:.6rem;letter-spacing:2px;opacity:.62;margin-bottom:6px}
+#mh-editor .ask p{margin:0;font-size:.95rem;line-height:1.9}
+#mh-editor .askreply{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;
+  font-size:.64rem;opacity:.78;flex-wrap:wrap}
+#mh-editor .askbtn{font-size:.66rem;border-radius:999px;padding:5px 11px;border:1px solid currentColor;opacity:.85}

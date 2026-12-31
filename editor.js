@@ -40,7 +40,7 @@
     { name:'مميز — ٢٠٠ جنيه', short:'مميز ٢٠٠', reply:true, styles:true },
     { name:'بريميوم — ٣٠٠ جنيه', short:'بريميوم ٣٠٠', reply:true, styles:true }
   ];
-  var st = { design:'', pkg:'', from:'', name:'', message:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'' };
+  var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'' };
   var root = null;
 
   var TEMPLATE = ''
@@ -59,6 +59,11 @@
   +     '<div class="brand">ENG. MOHAREB</div>'
   +     '<h2>إلى <em class="ed" id="mhName" contenteditable="true" spellcheck="false" data-ph="اسمها"></em></h2>'
   +     '<p class="msg ed" id="mhMsg" contenteditable="true" spellcheck="false" data-ph="اضغط هنا واكتب رسالتك…"></p>'
+  +     '<div class="ask" id="mhAskWrap">'
+  +       '<div class="asklbl">سؤالك — والرد بيوصلك</div>'
+  +       '<p class="ask ed" id="mhAsk" contenteditable="true" spellcheck="false" data-ph="اكتب سؤال تحب تسمع الرد عليه…"></p>'
+  +       '<div class="askreply"><span id="mhAskTo">الرد بيتبعتلك</span><span class="askbtn">ابعت الرد</span></div>'
+  +     '</div>'
   +     '<div id="mhCounter"></div>'
   +     '<div class="song" id="mhSong"></div>'
   +     '<div class="photos" id="mhPhotos"></div>'
@@ -101,6 +106,25 @@
 
   function $(id){ return root.querySelector('#' + id); }
 
+  function sparkle(el){
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var r = el.getBoundingClientRect();
+      for (var i = 0; i < 6; i++) {
+        var s = document.createElement('span');
+        s.className = 'mh-spark';
+        s.textContent = '\u2726';
+        s.style.left = (r.left + r.width / 2) + 'px';
+        s.style.top = (r.top + r.height / 2) + 'px';
+        var a = Math.random() * Math.PI * 2, d = 24 + Math.random() * 26;
+        s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * d - 10).toFixed(1) + 'px');
+        document.body.appendChild(s);
+        (function(node){ setTimeout(function(){ if (node.parentNode) node.parentNode.removeChild(node); }, 780); })(s);
+      }
+    } catch (e) {}
+  }
+
   function build(){
     root = document.createElement('div');
     root.id = 'mh-editor';
@@ -116,7 +140,7 @@
     DESIGNS.forEach(function(d){
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.textContent = d;
-      b.onclick = function(){ setDesign(d); };
+      b.onclick = function(e){ setDesign(d); sparkle(e.currentTarget); };
       dBox.appendChild(b);
     });
 
@@ -136,9 +160,10 @@
 
     $('mhName').addEventListener('input', function(){ st.name = this.textContent.trim(); });
     $('mhMsg').addEventListener('input', function(){ st.message = this.textContent.trim(); });
+    $('mhAsk').addEventListener('input', function(){ st.ask = this.textContent.trim(); });
     $('mhName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); $('mhMsg').focus(); } });
     $('mhFrom').addEventListener('input', function(){ st.from = this.value.trim(); });
-    $('mhReplyTo').addEventListener('input', function(){ st.replyTo = this.value.trim(); });
+    $('mhReplyTo').addEventListener('input', function(){ st.replyTo = this.value.trim(); updateAskTo(); });
 
     $('mhCounter').addEventListener('click', openDate);
     $('mhDate').addEventListener('change', function(){ st.start = this.value || ''; renderCounter(); });
@@ -190,7 +215,18 @@
     });
     $('mhReplyWrap').style.display = p.reply ? 'flex' : 'none';
     $('mhStylerow').className = 'stylerow' + (p.styles ? ' on' : '');
+    $('mhAskWrap').style.display = p.reply ? 'block' : 'none';
+    if (!p.reply) { st.ask = ''; $('mhAsk').textContent = ''; }
+    updateAskTo();
     if (!p.styles) { st.style = 'a'; paintStyles(); renderCounter(); }
+  }
+
+  function updateAskTo(){
+    var el = $('mhAskTo');
+    if (!el) return;
+    var v = (st.replyTo || '').trim();
+    if (!v) { el.textContent = 'الرد بيوصلك — اكتب رقمك أو إيميلك في بيانات الطلب'; return; }
+    el.textContent = (v.indexOf('@') >= 0 ? 'الرد بيوصلك على إيميلك ' : 'الرد بيوصلك على واتساب ') + v;
   }
 
   function setOccasion(o){ st.occasion = o; $('mhOcc').value = o; }
@@ -357,12 +393,14 @@
     if (p.reply) {
       var r = (st.replyTo || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(r) && r.replace(/\D/g,'').length < 10) errs.push('اكتب رقمك أو إيميلك عشان الرد');
+      if ((st.ask || '').trim().length < 5) errs.push('اكتب سؤالك — ده اللي اللي بيستلم الصفحة هيرد عليه');
     }
     return errs;
   }
   function openPayment(){
     var errs = validate();
     if (errs.length) { alert(errs.join('\n')); return; }
+    sparkle(this);
     if (!st.code) st.code = makeCode();
     $('mhAmt').textContent = 'المبلغ: ' + amount();
     $('mhCode').textContent = st.code;
@@ -390,6 +428,7 @@
     fd.set('اسم صاحب الصفحة: ', st.name);
     fd.set('الرسالة: ', st.message);
     fd.set('المناسبة: ', st.occasion);
+    if (pk.styles) fd.set('السؤال: ', st.ask || '');
     fd.set('تاريخ البداية: ', st.start + ' (' + parts(st.start).days + ' يوم)');
     var pk = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (pk.styles) fd.set('شكل العداد: ', st.style);
@@ -429,6 +468,8 @@
     setDesign(design && PALETTE[design] ? design : 'نص الليل');
     if (!st.pkg) setPackage(PACKAGES[1].name);
     if (!st.occasion) setOccasion(OCCASIONS[1]);
+    $('mhAskWrap').style.display = (PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {}).reply ? 'block' : 'none';
+    updateAskTo();
     paintStyles(); renderCounter(); renderSong(); renderPhotos();
     $('mhDate').max = new Date().toISOString().slice(0,10);
     if (history.replaceState) history.replaceState(null, '', location.pathname + '?d=' + encodeURIComponent(st.design));
