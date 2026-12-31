@@ -62,6 +62,24 @@
   .ask textarea{width:100%;min-height:58px;border-radius:6px;border:1px solid rgba(23,32,58,.2);padding:8px;font-family:inherit;font-size:.86rem;resize:vertical}
   .ask button{margin-top:6px;width:100%;border:0;border-radius:6px;padding:9px;font-family:inherit;font-weight:700;background:var(--red);color:#fff;cursor:pointer}
   .ask small{display:block;margin-top:6px;font-size:.58rem;color:#6b6f7d}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(23,32,58,.18);border:1px solid rgba(23,32,58,.18);border-radius:8px;overflow:hidden;margin:12px 0}
+  .fields div{background:var(--cream);padding:9px 10px;text-align:right}
+  .fields small{display:block;font-size:.5rem;letter-spacing:2px;color:#8a8e9b;margin-bottom:3px}
+  .fields b{font-size:.9rem;color:var(--ink);font-weight:700}
+  .fields b.big{font-size:1.5rem;color:var(--red);font-family:'Reem Kufi',sans-serif;line-height:1.1}
+  .shot{margin:12px 0;border:1px solid rgba(23,32,58,.2);border-radius:8px;overflow:hidden;background:#fff}
+  .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .shot .cap{font-size:.54rem;letter-spacing:2px;color:#8a8e9b;padding:5px 8px;text-align:right}
+  .music{display:flex;align-items:center;gap:9px;border-top:1px dashed rgba(23,32,58,.25);border-bottom:1px dashed rgba(23,32,58,.25);padding:9px 0;margin:10px 0;text-align:right}
+  .music .pb{width:34px;height:34px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:.8rem;cursor:pointer;flex:0 0 auto}
+  .music .mm{display:flex;flex-direction:column;flex:1 1 auto}
+  .music .mm b{font-size:.72rem}.music .mm small{font-size:.56rem;color:#6b6f7d}
+  .stubq{margin-top:12px;background:#fffdf6;border:1px solid rgba(23,32,58,.2);border-top:2px dashed rgba(200,64,47,.6);border-radius:0 0 12px 12px;padding:12px 14px;color:var(--ink);text-align:right}
+  .stubq small.h{display:block;font-size:.5rem;letter-spacing:3px;color:#8a8e9b;margin-bottom:6px}
+  .stubq b{display:block;font-size:.88rem;color:var(--red);margin-bottom:7px}
+  .stubq textarea{width:100%;min-height:54px;border-radius:6px;border:1px solid rgba(23,32,58,.2);padding:8px;font-family:inherit;font-size:.85rem;resize:vertical}
+  .stubq button{margin-top:7px;width:100%;border:0;border-radius:6px;padding:9px;font-family:inherit;font-weight:700;background:var(--red);color:#fff;cursor:pointer}
+  .stubq .note{display:block;margin-top:5px;font-size:.55rem;color:#6b6f7d}
   .foot{margin-top:12px;font-size:.56rem;letter-spacing:3px;color:rgba(246,239,221,.45);text-align:center}
   @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -83,17 +101,27 @@
       <div class="body">
         <p class="to">إلى <em>سارة</em></p>
         <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
-        <div class="rows">
-          <div class="count"><b id="days">0</b><span>يوم مع بعض</span><i id="live"></i></div>
+        <div class="fields">
+          <div><small>DATE</small><b id="startDate">2023-05-14</b></div>
+          <div><small>الليلة</small><b class="big" id="days">0</b></div>
+          <div><small>المدة</small><b id="hm">00:00</b></div>
+          <div><small>المكان</small><b>قلب واحد</b></div>
         </div>
-        <div class="song"><span class="ico">♪</span><div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
-          <audio controls preload="metadata" src="assets/song.mp3"></audio></div>
-        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
-        <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
-          <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
-          <button id="ansBtn" type="button">ابعت الرد</button>
-          <small>الرد بيوصل للي بعتلك الصفحة</small></div>
+        <div class="shot"><img src="assets/p1.png" alt=""><div class="cap">MEMORY</div></div>
+        <div class="music">
+          <button class="pb" id="playbtn" type="button" aria-label="شغّل الأغنية">▶</button>
+          <div class="mm"><b>الموسيقى</b><small>song.mp3</small></div>
+        </div>
+        <audio id="au" preload="metadata" src="assets/song.mp3" style="display:none"></audio>
       </div>
+    </div>
+    <div class="stubq">
+      <small class="h">TEAR HERE</small>
+      <b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
+      <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
+      <button id="ansBtn" type="button">ابعت الرد</button>
+      <span class="note">الرد بيوصل للي بعتلك الصفحة</span>
+    </div>
     </div>
   </div>
   <div class="foot">ENG. MOHAREB</div>
@@ -126,9 +154,14 @@
     var ms=Date.now()-new Date(START+'T00:00:00').getTime(); if(!(ms>0))ms=0;
     var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
     document.getElementById('days').textContent=d;
-    document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
+    var hm=document.getElementById('hm');
+    if(hm) hm.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m;
   }
   setInterval(tick,30000);
+  var pb=document.getElementById('playbtn'), au=document.getElementById('au');
+  if(pb&&au){ pb.addEventListener('click',function(){
+    if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; }
+  }); au.addEventListener('ended',function(){ pb.textContent='▶'; }); }
   document.getElementById('ansBtn').addEventListener('click',function(){
     var v=(document.getElementById('ans').value||'').trim(); if(!v){document.getElementById('ans').focus();return;}
     window.open('https://wa.me/201005556677?text='+encodeURIComponent(v),'_blank');
