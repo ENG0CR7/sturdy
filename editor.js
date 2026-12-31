@@ -36,9 +36,7 @@
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
   var PACKAGES = [
-    { name:'أساسي — ١٠٠ جنيه', short:'أساسي ١٠٠', reply:false, styles:false },
-    { name:'مميز — ١٥٠ جنيه', short:'مميز ١٥٠', reply:true, styles:true },
-    { name:'بريميوم — ٢٠٠ جنيه', short:'بريميوم ٢٠٠', reply:true, styles:true }
+    { name:'بريميوم — ١٥٠ جنيه', short:'الباقة الكاملة ١٥٠', reply:true, styles:true }
   ];
   var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'' };
   var root = null;
@@ -47,7 +45,6 @@
   + '<div class="backbar"><button class="back" type="button" id="mhBack"><b>→</b> رجوع للتصميمات</button><span class="dname" id="mhDesign"></span></div>'
   + '<div class="designbar" id="mhDesigns"></div>'
   + '<div class="metastrip">'
-  +   '<div class="packs" id="mhPacks"></div>'
   +   '<details class="more"><summary>بيانات الطلب (اسمك، والرد لو محتاج)</summary>'
   +     '<label class="fld">اسمك — بيتكتب في الطلب مش في الصفحة<input type="text" id="mhFrom" placeholder="محمد"></label>'
   +     '<label class="fld" id="mhReplyWrap" style="display:none">عشان الرد يوصلك: رقمك أو إيميلك<input type="text" id="mhReplyTo" placeholder="01xxxxxxxxx أو name@example.com"></label>'
@@ -144,17 +141,6 @@
       dBox.appendChild(b);
     });
 
-    var pBox = $('mhPacks');
-    PACKAGES.forEach(function(p){
-      var el = document.createElement('div');
-      el.className = 'pack';
-      var b = document.createElement('b'); b.textContent = p.short;
-      var s = document.createElement('small'); s.textContent = p.reply ? 'مع خاصية الرد' : 'من غير رد';
-      el.appendChild(b); el.appendChild(s);
-      el.onclick = function(){ setPackage(p.name); };
-      pBox.appendChild(el);
-    });
-
     OCCASIONS.forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = o; $('mhOcc').appendChild(op); });
     $('mhOcc').addEventListener('change', function(){ st.occasion = this.value; });
 
@@ -210,9 +196,6 @@
   function setPackage(name){
     st.pkg = name;
     var p = PACKAGES.filter(function(x){ return x.name === name; })[0] || {};
-    [].forEach.call($('mhPacks').children, function(c){
-      c.className = 'pack' + (c.querySelector('b').textContent === p.short ? ' on' : '');
-    });
     $('mhReplyWrap').style.display = p.reply ? 'flex' : 'none';
     $('mhStylerow').className = 'stylerow' + (p.styles ? ' on' : '');
     $('mhAskWrap').style.display = p.reply ? 'block' : 'none';
@@ -387,7 +370,6 @@
     if (st.name.length < 2) errs.push('اكتب اسم صاحب الصفحة جوه الصفحة');
     if (st.message.length < 10) errs.push('اكتب الرسالة (١٠ حروف على الأقل)');
     if (!st.start) errs.push('اضغط على العداد واختار تاريخ البداية');
-    if (!st.pkg) errs.push('اختار الباقة');
     if (st.from.length < 2) errs.push('اكتب اسمك في «بيانات الطلب»');
     var p = PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {};
     if (p.reply) {
@@ -436,7 +418,6 @@
     st.photos.forEach(function(p, i){ fd.set('صورة ' + (i+1) + ': ', p.url + (p.permanent === false ? ' (مؤقت ٧٢ ساعة)' : '')); });
     if (st.photos.length) fd.set('عدد الصور: ', String(st.photos.length));
     if (st.photos.some(function(p){ return p.permanent === false; }) || (st.song && st.song.kind === 'upload' && !st.song.permanent)) fd.set('ملاحظة: ', 'في لينك مؤقت (٧٢ ساعة) — نزّله وارفعه على حسابك.');
-    fd.set('الباقة: ', st.pkg);
     if (st.replyTo) fd.set('للرد: ', st.replyTo);
     if (st.receipt) fd.set('صورة التحويل: ', st.receipt);
     fd.set('لينك الصفحة: ', pageLink());
@@ -466,7 +447,7 @@
     document.documentElement.style.overflow = 'hidden';
     root.scrollTop = 0;
     setDesign(design && PALETTE[design] ? design : 'نص الليل');
-    if (!st.pkg) setPackage(PACKAGES[1].name);
+    setPackage(PACKAGES[0].name);
     if (!st.occasion) setOccasion(OCCASIONS[1]);
     $('mhAskWrap').style.display = (PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {}).reply ? 'block' : 'none';
     updateAskTo();
