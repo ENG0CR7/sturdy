@@ -2,229 +2,317 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7d8bd">
 <meta name="robots" content="noindex">
-<title>صفحة مقفولة — ENG. MOHAREB</title>
+<title>مظروف — ENG. MOHAREB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f6ead6; --paper2:#fdf7ec; --ink:#2a1d12; --ink-soft:#6b5440;
-    --gold:#b8842f; --gold-deep:#8c5f1d; --wax:#a32a34; --shadow:rgba(90,60,25,.22);
-    --code:"4729";
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
-  body{
-    background:#efe0c8;
-    background-image:radial-gradient(circle at 50% -10%, #fff8ea 0%, transparent 55%),
-                     radial-gradient(circle at 10% 110%, #f3ddc2 0%, transparent 50%);
-    color:var(--ink);font-family:'Amiri',Georgia,serif;
-    min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:22px 18px 40px;
-  }
-  .stage{width:100%;max-width:430px;position:relative;margin:auto 0}
+:root{
+  --paper:#f7ecd8;--paper2:#fffaf0;--ink:#2b1e12;--soft:#6d5740;--line:rgba(150,110,50,.35);
+  --red:#b23a2e;--blue:#2f5b8f;--pm:#6f4a8c;--shadow:rgba(80,55,25,.2);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:#e7d8bd;
+  background-image:radial-gradient(circle at 50% -8%,#fff6e4 0%,transparent 62%);
+  color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;min-height:100dvh;
+  display:flex;justify-content:center;padding:16px 14px 30px;
+  padding-bottom:calc(30px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:420px}
+.credit{font:600 9px 'Cairo';letter-spacing:4px;color:#8a7357;text-align:center;margin-bottom:10px}
 
-  /* ---------- the gate ---------- */
-  .gate{background:var(--paper2);border:1px solid rgba(184,132,47,.35);border-radius:18px;
-    padding:26px 20px 22px;text-align:center;box-shadow:0 24px 60px var(--shadow);
-    transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease}
-  .gate.gone{transform:translateY(-14px) scale(.98);opacity:0;pointer-events:none;position:absolute;inset:0}
-  .gate.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97)}
-  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-  .wax{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(circle at 35% 30%, #c8404a, var(--wax) 62%, #7d1c25);
-    color:#ffe9c9;font-family:'Reem Kufi',serif;font-size:22px;box-shadow:0 8px 18px rgba(120,25,35,.35)}
-  .brand{font-family:'Reem Kufi',serif;font-size:.6rem;letter-spacing:5px;color:var(--gold-deep);margin-bottom:14px}
-  .gate h1{font-size:1.3rem;margin:0 0 6px;line-height:1.6}
-  .gate p{font-size:.86rem;color:var(--ink-soft);margin:0 0 16px;line-height:1.8}
-  .dots{display:flex;gap:12px;justify-content:center;margin-bottom:16px;direction:ltr}
-  .dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(140,95,29,.5);background:transparent;transition:background .18s,transform .18s}
-  .dots i.on{background:var(--gold-deep);transform:scale(1.08)}
-  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;direction:ltr}
-  .key{border:1px solid rgba(140,95,29,.32);background:linear-gradient(180deg,#fffaf0,#f3e6cf);
-    color:var(--ink);border-radius:12px;padding:14px 0;font-family:'Reem Kufi',serif;font-size:1.1rem;cursor:pointer;
-    box-shadow:0 2px 0 rgba(140,95,29,.22);transition:transform .08s ease, box-shadow .08s ease}
-  .key:active{transform:translateY(2px);box-shadow:none}
-  .key.wide{grid-column:span 1}
-  .key.ghost{background:transparent;box-shadow:none;border-color:transparent;color:var(--ink-soft);font-size:.9rem}
-  .err{min-height:20px;font-size:.78rem;color:#a32a34;margin-top:12px;font-family:'Cairo',sans-serif}
+/* ---------- gate: the envelope front ---------- */
+.gate{position:relative;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,#f9eed9,#eddfc1);
+  border:1px solid var(--line);box-shadow:0 22px 48px var(--shadow);transition:opacity .45s ease,transform .45s ease}
+.gate.gone{opacity:0;transform:translateY(-10px) scale(.98);pointer-events:none}
+.gate.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.air{height:11px;background:repeating-linear-gradient(135deg,var(--red) 0 11px,#f6efe0 11px 22px,var(--blue) 22px 33px,#f6efe0 33px 44px);opacity:.9}
+.air.b{transform:rotate(180deg)}
+.gate{perspective:900px}
+.flap{position:relative;height:126px;background:linear-gradient(180deg,#f5e7cd,#eeddbd);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
+  transition:transform .85s cubic-bezier(.4,.05,.2,1)}
+.flap::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(158deg,transparent 47.6%,rgba(150,110,50,.3) 48.6%,transparent 50%),
+             linear-gradient(202deg,transparent 47.6%,rgba(150,110,50,.3) 48.6%,transparent 50%)}
+.flap.open{transform:rotateX(-172deg)}
+.seal.big{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(-4deg);
+  width:48px;height:48px;font-size:19px;z-index:2;box-shadow:0 6px 14px rgba(110,20,25,.35)}
+.gbody{padding:2px 16px 16px;text-align:center;position:relative;z-index:1}
+.gmark{display:inline-block;font:700 8.5px 'Cairo';letter-spacing:2.5px;color:#9a8163;
+  border:1px solid rgba(120,80,40,.25);border-radius:20px;padding:3px 10px;margin:0 0 12px}
+.addr .lbl{font:700 10px 'Cairo';letter-spacing:4px;color:var(--soft);display:block;margin-bottom:7px}
+.win{background:#fffdf6;border:1px solid rgba(120,80,40,.4);border-radius:5px;padding:9px 10px;
+  box-shadow:inset 0 2px 7px rgba(120,80,40,.13)}
+.win input{width:100%;border:0;background:transparent;outline:none;text-align:center;
+  font:700 25px 'Cairo';letter-spacing:11px;color:var(--ink);padding:2px 0 0}
+.win input::placeholder{color:#cdbca2;letter-spacing:9px}
+.addr button{margin-top:11px;width:100%;border:0;border-radius:6px;padding:13px;cursor:pointer;
+  font:700 14px 'Cairo';color:#fff8ec;background:var(--red);box-shadow:0 8px 18px rgba(178,58,46,.28)}
+.addr button:active{transform:translateY(1px)}
+.err{min-height:17px;font-size:11.5px;color:var(--red);margin:8px 0 0}
+.gsender{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;
+  border-top:1px dashed rgba(150,110,50,.4);padding-top:9px}
+.gsender span{font:600 8.5px 'Cairo';letter-spacing:2px;color:#a08a6c}
+.gsender i{width:30px;height:36px;border:1px dashed rgba(120,80,40,.4);border-radius:2px;display:grid;
+  place-items:center;font-style:normal;font-size:14px;color:#b09a7c;background:#f7efdd}
+.seal{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8404a,#8f2029 65%,#6d1720);
+  display:grid;place-items:center;color:#ffe9c9;font:700 10px 'Cairo';box-shadow:0 2px 5px rgba(110,20,25,.4)}
 
-  /* ---------- the envelope ---------- */
-  .env-wrap{position:relative;opacity:0;pointer-events:none}
-  .env-wrap.live{opacity:1;pointer-events:auto}
-  .env{position:relative;height:210px;perspective:900px}
-  .env-body{position:absolute;inset:auto 0 0 0;height:150px;border-radius:10px;
-    background:linear-gradient(180deg,#f3e3c8,#e8d3b1);border:1px solid rgba(140,95,29,.35);
-    box-shadow:0 18px 40px var(--shadow)}
-  .env-body::after{content:"";position:absolute;inset:0;border-radius:10px;
-    background:linear-gradient(145deg, transparent 46%, rgba(140,95,29,.16) 47%, transparent 48%),
-               linear-gradient(215deg, transparent 46%, rgba(140,95,29,.16) 47%, transparent 48%)}
-  .flap{position:absolute;left:0;right:0;top:60px;height:96px;transform-origin:top center;
-    background:linear-gradient(180deg,#f7e9d2,#eddcc0);border:1px solid rgba(140,95,29,.35);
-    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0;
-    transition:transform .85s cubic-bezier(.4,.05,.2,1);z-index:3}
-  .env.open .flap{transform:rotateX(-168deg)}
-  .letter{position:absolute;left:8px;right:8px;bottom:12px;background:var(--paper2);
-    border:1px solid rgba(140,95,29,.3);border-radius:8px;padding:16px 14px;text-align:center;
-    transform:translateY(0);transition:transform .9s cubic-bezier(.3,.8,.2,1) .35s;z-index:2;
-    box-shadow:0 -6px 18px rgba(90,60,25,.12)}
-  .env.open .letter{transform:translateY(-190px)}
-  .letter .to{font-size:1.25rem;color:var(--ink)}
-  .letter .to em{font-style:normal;color:var(--gold-deep)}
-  .letter .hint{font-size:.74rem;color:var(--ink-soft);margin-top:6px;font-family:'Cairo',sans-serif}
+/* ---------- the letter that unfolds ---------- */
+.letter{margin-top:12px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.letter.out{opacity:1;pointer-events:auto}
+.lip{height:24px;margin:0 10px -1px;background:linear-gradient(180deg,#e8d7b7,#f2e5cb);
+  border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;
+  clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%)}
+.sheet{background:var(--paper2);border:1px solid var(--line);border-radius:7px;box-shadow:0 20px 44px var(--shadow);overflow:hidden}
+.fold+.fold{border-top:1px dashed rgba(150,110,50,.42)}
+.fbody{padding:18px 16px}
+.f1 .fbody{opacity:0;transform:translateY(6px);transition:opacity .5s ease .15s,transform .5s ease .15s}
+.letter.out .f1 .fbody{opacity:1;transform:none}
+.crease{display:flex;align-items:center;gap:9px;width:100%;border:0;background:rgba(247,236,216,.6);
+  padding:13px 15px;cursor:pointer;font:700 11.5px 'Cairo';color:#8a6b3f;text-align:right}
+.crease span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crease b{font:600 9.5px 'Cairo';color:var(--red);border:1px solid rgba(178,58,46,.35);border-radius:20px;
+  padding:4px 11px;flex:0 0 auto;background:#fffdf6}
+.crease .ch{font-style:normal;font-size:9px;color:#b09a7c;transition:transform .35s}
+.fold.open .crease .ch{transform:rotate(180deg)}
+.fold .in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,.9,.2,1)}
+.fold.open .in{grid-template-rows:1fr}
+.fold .in>div{overflow:hidden}
+.fold .in .fbody{opacity:0;transform:translateY(-6px);transition:opacity .4s ease .15s,transform .45s ease .15s}
+.fold.open .in .fbody{opacity:1;transform:none}
+.to{font:700 27px/1.5 'Amiri',Georgia,serif;margin:0 0 6px;color:var(--ink);text-align:center}
+.to em{font-style:normal;color:var(--red);border-bottom:2px solid rgba(178,58,46,.3);padding-bottom:1px}
+.msg{font:400 16px/2.05 'Amiri',Georgia,serif;margin:0;white-space:pre-wrap;color:#33240f;text-align:center}
+.rule{height:1px;background:linear-gradient(90deg,transparent,rgba(150,110,50,.45),transparent);margin:14px 0}
 
-  /* ---------- the page after the seal breaks ---------- */
-  .page{margin-top:16px;opacity:0;transform:translateY(16px);transition:opacity .6s ease .9s, transform .6s cubic-bezier(.2,.7,.2,1) .9s}
-  .page.live{opacity:1;transform:none}
-  .sheet{background:var(--paper2);border:1px solid rgba(140,95,29,.3);border-radius:16px;padding:22px 18px;
-    box-shadow:0 18px 44px var(--shadow);text-align:center}
-  .sheet .to{font-size:1.5rem;margin:0 0 12px}
-  .sheet .to em{font-style:normal;color:var(--gold-deep)}
-  .sheet .msg{font-size:1rem;line-height:2.1;margin:0 0 18px;white-space:pre-wrap}
-  .rule{height:1px;background:linear-gradient(90deg,transparent,rgba(140,95,29,.45),transparent);margin:16px 0}
-  .count{display:flex;flex-direction:column;gap:2px;align-items:center}
-  .count b{font-size:2.2rem;color:var(--gold-deep);line-height:1}
-  .count span{font-size:.78rem;color:var(--ink-soft)}
-  .count i{font-style:normal;font-size:.66rem;color:var(--ink-soft)}
-  .song{display:flex;flex-wrap:wrap;align-items:center;gap:9px;text-align:right;margin-top:6px}
-  .song .ico{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    border:1px solid var(--gold);color:var(--gold-deep);flex:0 0 auto}
-  .song .meta{display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
-  .song .meta b{font-size:.82rem}
-  .song .meta small{font-size:.66rem;color:var(--ink-soft)}
-  .song audio{width:100%;margin-top:6px}
-  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
-  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;border:1px solid rgba(140,95,29,.28)}
-  .ask{margin-top:16px;border:1px solid rgba(140,95,29,.35);border-radius:12px;padding:12px;text-align:right;
-    background:rgba(184,132,47,.06)}
-  .ask b{display:block;font-size:.92rem;color:var(--gold-deep);margin-bottom:8px}
-  .ask textarea{width:100%;min-height:66px;border-radius:9px;padding:9px;font-family:inherit;font-size:.9rem;
-    border:1px solid rgba(140,95,29,.35);background:#fffdf7;color:var(--ink);resize:vertical}
-  .ask button{margin-top:8px;width:100%;border:0;border-radius:9px;padding:10px;font-family:'Cairo',sans-serif;
-    font-weight:700;background:var(--gold-deep);color:#fff8ea;cursor:pointer}
-  .ask small{display:block;margin-top:7px;font-size:.62rem;color:var(--ink-soft);font-family:'Cairo',sans-serif}
-  .foot{margin-top:16px;font-size:.6rem;letter-spacing:3px;color:rgba(107,84,64,.7);text-align:center}
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important}
-  }
+/* the postmark that counts the days */
+.pmrow{display:grid;grid-template-columns:auto 1fr;gap:13px;align-items:center}
+.pm{width:84px;height:84px;border-radius:50%;border:2px dashed var(--pm);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:var(--pm);transform:rotate(-7deg);flex:0 0 auto;
+  background:radial-gradient(circle,rgba(111,74,140,.07),transparent 70%)}
+.pm b{font:700 26px/1 'Cairo';direction:ltr}
+.pm span{font:600 9px 'Cairo';letter-spacing:1px;margin-top:3px}
+.pmside{text-align:right;color:var(--pm);min-width:0}
+.pmside b{display:block;font:700 12px 'Cairo';letter-spacing:.5px}
+.pmside small{display:block;font:600 11px 'Cairo';direction:ltr;margin-top:3px;color:#7b6a8c}
+.pmside i{display:block;font-style:normal;font:600 9.5px 'Cairo';color:#9a8aa8;margin-top:5px;letter-spacing:.3px}
+.wavy{display:flex;flex-direction:column;gap:4px;margin-top:11px}
+.wavy s{display:block;height:1.5px;text-decoration:none;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(111,74,140,.55) 0 7px,transparent 7px 11px)}
+
+/* the recorded message */
+.rec{display:flex;align-items:center;gap:10px;margin-top:15px;padding:10px 11px;border:1px solid rgba(150,110,50,.4);
+  border-radius:6px;background:linear-gradient(180deg,#fffdf6,#f8efdc)}
+.rec button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--red);background:#fffdf6;color:var(--red);
+  font-size:14px;cursor:pointer;flex:0 0 auto;display:grid;place-items:center;padding:0}
+.rec button.on{background:var(--red);color:#fff8ec}
+.recm{flex:1 1 auto;min-width:0;text-align:right}
+.recm b{display:block;font:700 11.5px 'Cairo';color:var(--ink)}
+.recm small{display:block;font:600 10px 'Cairo';color:var(--soft);direction:ltr;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:2px;height:20px;flex:0 0 auto}
+.bars i{width:2.5px;background:rgba(178,58,46,.45);border-radius:2px;height:5px}
+.rec.playing .bars i{animation:eq .9s ease-in-out infinite}
+.rec.playing .bars i:nth-child(2){animation-delay:.15s}
+.rec.playing .bars i:nth-child(3){animation-delay:.3s}
+.rec.playing .bars i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:5px}50%{height:19px}}
+
+/* photos as postage stamps */
+.stamps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.stamps img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fffdf6;padding:6px;
+  border:1px solid rgba(120,80,40,.3);box-shadow:0 5px 12px rgba(80,55,25,.16);transform:rotate(-1.2deg)}
+.stamps img:nth-child(2n){transform:rotate(1.4deg)}
+.cap{font:600 9px 'Cairo';letter-spacing:2px;color:#a08a6c;text-align:center;margin:0 0 12px}
+
+/* reply postcard */
+.post{position:relative;background:#fffdf6;border:1px solid rgba(120,80,40,.32);border-radius:5px;
+  padding:13px 13px 14px;box-shadow:0 6px 16px rgba(80,55,25,.1)}
+.post h4{margin:0 0 3px;font:700 9.5px 'Cairo';letter-spacing:3px;color:#a08a6c}
+.post .q{font:700 13.5px 'Cairo';color:var(--ink);margin:0 0 9px;line-height:1.7;padding-left:44px}
+.post .sq{position:absolute;top:12px;left:12px;width:34px;height:40px;border:1px dashed rgba(120,80,40,.45);
+  border-radius:2px;display:grid;place-items:center;font-size:15px;color:#b09a7c;background:#f7efdd}
+.post textarea{width:100%;min-height:74px;border:1px solid rgba(120,80,40,.35);border-radius:4px;padding:9px;
+  font:400 13px/1.7 'Cairo';color:var(--ink);background:#fffef9;resize:vertical;outline:none}
+.post textarea:focus{border-color:var(--red)}
+.post button{margin-top:9px;width:100%;border:0;border-radius:5px;padding:12px;cursor:pointer;
+  font:700 13px 'Cairo';color:#fff8ec;background:var(--red)}
+.post button:disabled{opacity:.7}
+.post .note{display:block;margin-top:7px;font:600 9px 'Cairo';color:#a08a6c;text-align:center}
+.recv{margin:16px auto 2px;width:102px;height:102px;border-radius:50%;border:3px double rgba(178,58,46,.5);
+  color:rgba(178,58,46,.7);display:grid;place-items:center;text-align:center;font:700 11px/1.55 'Cairo';
+  letter-spacing:1px;transform:rotate(-9deg) scale(1.85);opacity:0;
+  transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .35s ease}
+.recv.land{transform:rotate(-9deg) scale(1);opacity:1}
+.foot{padding:11px 0 13px;text-align:center;font:600 8px 'Cairo';letter-spacing:3px;color:#b09a7c}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="gate" id="gate">
-    <div class="wax">M</div>
-    <div class="brand">ENG. MOHAREB</div>
-    <h1>الصفحة دي مقفولة</h1>
-    <p>اكتب الكود اللي وصلك عشان تفتح المظروف</p>
-    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-    <div class="pad" id="pad"></div>
-    <div class="err" id="err"></div>
-  </div>
+<div class="wrap">
+  <div class="credit">ENG. MOHAREB</div>
 
-  <div class="env-wrap" id="envWrap">
-    <div class="env" id="env">
-      <div class="env-body"></div>
-      <div class="letter">
-        <div class="to">إلى <em id="toName">سارة</em></div>
-        <div class="hint">فيه حاجة جواك… استنى</div>
-      </div>
-      <div class="flap"></div>
+  <section class="gate" id="gate">
+    <div class="air"></div>
+    <div class="flap" id="flap"><span class="seal big">M</span></div>
+    <div class="gbody addr">
+      <div class="gmark">ظرف مختوم بالشمع</div>
+      <span class="lbl">إلى صاحب الصفحة</span>
+      <div class="win"><input id="pw" type="password" inputmode="numeric" maxlength="4" dir="ltr"
+        autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="····"></div>
+      <button id="go" type="button">افتح الظرف</button>
+      <p class="err" id="err"></p>
+      <div class="gsender"><span>من: ENG. MOHAREB</span><i aria-hidden="true">✉</i></div>
     </div>
-    <div class="page" id="page">
-      <div class="sheet">
-        <p class="to">إلى <em>سارة</em></p>
-        <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
-        <div class="rule"></div>
-        <div class="count">
-          <b id="days">0</b><span>يوم مع بعض</span>
-          <i id="live"></i>
-        </div>
-        <div class="rule"></div>
-        <div class="song">
-          <span class="ico">♪</span>
-          <div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
-          <audio controls preload="metadata" src="assets/song.mp3"></audio>
-        </div>
-        <div class="photos">
-          <img src="assets/p1.png" alt="">
-          <img src="assets/p2.png" alt="">
-        </div>
-        <div class="ask">
-          <b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
-          <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
-          <button id="ansBtn" type="button">ابعت الرد</button>
-          <small>الرد بيوصل لصاحب الصفحة</small>
-        </div>
-        <div class="foot">ENG. MOHAREB</div>
-      </div>
+    <div class="air b"></div>
+  </section>
+
+  <main class="letter" id="letter">
+    <div class="lip"></div>
+    <div class="sheet">
+      <section class="fold f1 open">
+        <div class="in"><div class="fbody">
+          <p class="to">إلى <em class="nm">سارة</em></p>
+          <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+        </div></div>
+      </section>
+
+      <section class="fold" id="fold2">
+        <button class="crease" type="button" data-fold="fold2">
+          <span>الطية التانية · العدّ والأغنية</span><b>افتح</b><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="in"><div class="fbody">
+          <div class="pmrow">
+            <div class="pm"><b id="days">0</b><span>يوم</span></div>
+            <div class="pmside">
+              <b>ختم البريد</b>
+              <small>من <b id="startDate">2023-05-14</b></small>
+              <i id="live">و 0 ساعة و 0 دقيقة</i>
+            </div>
+          </div>
+          <div class="wavy" aria-hidden="true"><s></s><s></s><s></s><s></s></div>
+          <div class="rec" id="rec">
+            <button id="pb" type="button" aria-label="شغّل التسجيل">▶</button>
+            <div class="recm"><b>تسجيل صوتي مع الظرف</b><small>song.mp3</small></div>
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <audio id="au" preload="metadata" src="assets/song.mp3" loop></audio>
+        </div></div>
+      </section>
+
+      <section class="fold" id="fold3">
+        <button class="crease" type="button" data-fold="fold3">
+          <span>الطية التالتة · الصور وبطاقة الرد</span><b>افتح</b><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="in"><div class="fbody">
+          <p class="cap">طوابع من اللحظات</p>
+          <div class="stamps">
+            <img src="assets/p1.png" alt="">
+            <img src="assets/p2.png" alt="">
+          </div>
+          <div class="post">
+            <span class="sq" aria-hidden="true">✉</span>
+            <h4>بطاقة الرد</h4>
+            <p class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</p>
+            <textarea id="ans" rows="3" placeholder="اكتب ردك هنا…"></textarea>
+            <button id="ansBtn" type="button">ابعت الرد</button>
+            <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+          </div>
+          <div class="recv" id="recv"><span>الرسالة<br>وصلت</span></div>
+          <div class="foot">ENG. MOHAREB</div>
+        </div></div>
+      </section>
     </div>
-  </div>
+  </main>
 </div>
-
 <script>
 (function(){
   'use strict';
   var CODE = '4729';
   var START = '2023-05-14';
   var META={"design":"مظروف","to":"سارة","from":"","phone":""};
-  var entered = '';
   var gate = document.getElementById('gate');
-  var dots = document.getElementById('dots').children;
+  var pw = document.getElementById('pw');
   var err = document.getElementById('err');
-  var pad = document.getElementById('pad');
 
-  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'key' + (k === '' ? ' ghost' : '');
-    b.textContent = k;
-    if (k === '') b.disabled = true;
-    b.addEventListener('click', function(){
-      if (k === '⌫') { entered = entered.slice(0, -1); paint(); return; }
-      if (entered.length >= 4) return;
-      entered += k;
-      paint();
-      if (entered.length === 4) setTimeout(check, 180);
-    });
-    pad.appendChild(b);
-  });
-
-  function paint(){
-    for (var i = 0; i < dots.length; i++) dots[i].className = i < entered.length ? 'on' : '';
+  function openLetter(){
+    err.textContent = '';
+    var flap = document.getElementById('flap');
+    if (flap) flap.classList.add('open');
+    setTimeout(function(){ gate.classList.add('gone'); }, 620);
+    setTimeout(function(){ gate.style.display = 'none'; }, 1080);
+    setTimeout(function(){ document.getElementById('letter').classList.add('out'); }, 640);
+    tick();
   }
 
   function check(){
-    if (entered === CODE) { open(); return; }
-    err.textContent = 'الكود مش صح، جرّب تاني';
+    var v = (pw.value || '').trim();
+    if (v === CODE) { openLetter(); return; }
+    err.textContent = 'الكود مش صح — جرّب تاني';
     gate.classList.add('shake');
     setTimeout(function(){ gate.classList.remove('shake'); }, 460);
-    entered = ''; paint();
+    pw.value = '';
+    pw.focus();
   }
 
-  function open(){
-    err.textContent = '';
-    gate.classList.add('gone');
-    var wrap = document.getElementById('envWrap');
-    wrap.classList.add('live');
-    setTimeout(function(){ document.getElementById('env').classList.add('open'); }, 60);
-    setTimeout(function(){ document.getElementById('page').classList.add('live'); }, 520);
-    setTimeout(function(){ gate.style.display = 'none'; }, 600);
-    tick();
-  }
+  document.getElementById('go').addEventListener('click', check);
+
+  Array.prototype.forEach.call(document.querySelectorAll('.crease'), function(btn){
+    btn.addEventListener('click', function(){
+      var sec = document.getElementById(btn.getAttribute('data-fold'));
+      var on = sec.classList.toggle('open');
+      btn.querySelector('b').textContent = on ? 'اقفل' : 'افتح';
+      if (on && btn.getAttribute('data-fold') === 'fold3') {
+        document.getElementById('recv').classList.add('land');
+      }
+    });
+  });
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
 
   function tick(){
     var ms = Date.now() - new Date(START + 'T00:00:00').getTime();
     if (!(ms > 0)) ms = 0;
-    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
-    document.getElementById('days').textContent = d;
-    document.getElementById('live').textContent = 'و' + h + ' ساعة و' + m + ' دقيقة';
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    var dn = document.getElementById('days');
+    if (dn) dn.textContent = d;
+    var lv = document.getElementById('live');
+    if (lv) lv.textContent = 'و ' + h + ' ساعة و ' + m + ' دقيقة';
   }
   setInterval(tick, 30000);
 
+  var au = document.getElementById('au'), pb = document.getElementById('pb'), rec = document.getElementById('rec');
+  function paint(on){
+    pb.textContent = on ? '❚❚' : '▶';
+    pb.classList.toggle('on', on);
+    rec.classList.toggle('playing', on);
+  }
+  pb.addEventListener('click', function(){
+    if (au.paused) { au.play().then(function(){ paint(true); }).catch(function(){ paint(false); }); }
+    else { au.pause(); paint(false); }
+  });
+  au.addEventListener('ended', function(){ paint(false); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('land'); io.unobserve(e.target); } });
+    }, {threshold:.6});
+    io.observe(document.getElementById('recv'));
+  } else { document.getElementById('recv').classList.add('land'); }
+
+  /* ---- reply: emails the answer to the page owner ---- */
   var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
-  function sendReply(v, btn){
-    var note = btn.parentNode.querySelector('small, .note'), old = btn.textContent;
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
     var fd = new URLSearchParams();
     fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
     fd.set('نوع الرسالة: ', 'رد على صفحة');
@@ -239,24 +327,20 @@
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
     fd.set('_gotcha', '');
     btn.disabled = true; btn.textContent = 'بنبعت…';
-    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: fd.toString(), redirect:'manual' })
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
       .then(function(r){
         if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
           btn.textContent = 'اتبعت ✓';
           document.getElementById('ans').value = '';
           document.getElementById('ans').placeholder = 'وصل ردك ✓';
-          if (note) note.textContent = 'وصل الرد ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
         } else { throw new Error('status ' + r.status); }
       })
       .catch(function(){
         btn.disabled = false; btn.textContent = old;
-        if (note) note.textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
       });
-  }
-  document.getElementById('ansBtn').addEventListener('click', function(){
-    var v = (document.getElementById('ans').value || '').trim();
-    if (!v) { document.getElementById('ans').focus(); return; }
-    sendReply(v, this);
   });
 })();
 </script>
