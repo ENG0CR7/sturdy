@@ -8,11 +8,12 @@
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
+  var PACKAGES = ['أساسي — ١٥٠ جنيه', 'مميز — ٢٠٠ جنيه', 'بريميوم — ٣٠٠ جنيه'];
 
   var PAGE_URL = location.origin + location.pathname;
 
   var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
-  var answers = { design: '', name: '', message: '', occasion: '', channel: '', contact: '' };
+  var answers = { design: '', name: '', message: '', occasion: '', package: '', channel: '', contact: '' };
   var pending = null;      // {resolve, kind, opts}
   var busy = false, finished = false, built = false;
 
@@ -130,6 +131,10 @@
     }
     setStep(4);
 
+    await bot('اختار الباقة 👇');
+    answers.package = await askChoice(PACKAGES);
+    setStep(5);
+
     await bot('أرد عليك فين؟');
     answers.channel = await askChoice(['واتساب', 'إيميل']);
     if (answers.channel === 'إيميل') {
@@ -145,7 +150,7 @@
         if (!validPhone(answers.contact)) await reject('اكتب رقم صحيح من فضلك');
       } while (!validPhone(answers.contact));
     }
-    setStep(5);
+    setStep(6);
 
     await bot('تمام، دي خلاصة طلبك 👇');
     await showSummary();
@@ -155,7 +160,7 @@
     return new Promise(function (resolve) {
       var card = el('div', 'oc-summary');
       [['التصميم', answers.design], ['اسم صاحب الصفحة', answers.name], ['الرسالة', answers.message],
-       ['المناسبة', answers.occasion], ['الرد على', answers.channel + ' — ' + answers.contact]]
+       ['المناسبة', answers.occasion], ['الباقة', answers.package], ['الرد على', answers.channel + ' — ' + answers.contact]]
         .forEach(function (row) {
           var r = el('div', 'oc-row');
           r.appendChild(el('span', '', row[0]));
@@ -183,7 +188,7 @@
       });
       again.addEventListener('click', function () {
         card.removeChild(actions);
-        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.channel = ''; answers.contact = '';
+        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.channel = ''; answers.contact = '';
         logBox.removeChild(card);
         resolve('edit');
       });
@@ -197,6 +202,7 @@
       'اسم صاحب الصفحة: ' + answers.name,
       'الرسالة: ' + answers.message,
       'المناسبة: ' + answers.occasion,
+      'الباقة: ' + answers.package,
       'الرد على: ' + answers.channel + ' — ' + answers.contact,
       'صفحة الطلب: ' + PAGE_URL
     ].join('\n');
@@ -209,6 +215,7 @@
     fd.set('اسم صاحب الصفحة: ', answers.name);
     fd.set('الرسالة: ', answers.message);
     fd.set('المناسبة: ', answers.occasion);
+    fd.set('الباقة: ', answers.package);
     fd.set('الرد على: ', answers.channel + ' — ' + answers.contact);
     fd.set('صفحة الطلب: ', PAGE_URL);
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
@@ -293,7 +300,7 @@
     head.appendChild(closeBtn);
 
     dots = el('div', 'oc-progress');
-    for (var i = 0; i < 5; i++) dots.appendChild(el('i'));
+    for (var i = 0; i < 6; i++) dots.appendChild(el('i'));
 
     logBox = el('div', 'oc-log');
     logBox.setAttribute('role', 'log');
@@ -369,7 +376,7 @@
     if (!logBox.childNodes.length || finished) {
       logBox.innerHTML = '';
       chipsBox.innerHTML = '';
-      answers.name = answers.message = answers.occasion = answers.channel = answers.contact = '';
+      answers.name = answers.message = answers.occasion = answers.package = answers.channel = answers.contact = '';
       finished = false;
       setStep(0);
       start();
