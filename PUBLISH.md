@@ -334,3 +334,28 @@ travels into the order, the reply email and the built page:
 - `gallery/index.html` carries them on the cards (`.pr` row: struck list price, paying price, discount
   badge). The entry line only says «من ١٠٠ جنيه» — do not turn it back into a price table.
 - Changing a price means changing all three places in the same commit.
+
+---
+
+## 10. The launch offer (first 3 orders free)
+
+`offer.json` at the repo root is the whole mechanism — one file, no server:
+
+```json
+{"label":"أول ٣ طلبات — أي تصميم مجاني","sub":"أي تصميم من التمانية، البريميوم كمان","total":3,"used":0,"active":true}
+```
+
+- `gallery/index.html` fetches it and shows the banner with «فاضل N طلبات». When `used >= total`, or
+  `active` is false, the banner does not render at all.
+- `editor.js` fetches the same file. While the offer is live the payment block is hidden, the amount
+  reads «مجاني — العرض ساري», the button reads «ابعت الطلب — مجاني», and the order email carries
+  `المبلغ: مجاني — ٠ جنيه` plus `العرض: <label> (N من 3)`.
+- **The counter is moved by the pipeline, not by the browser** (a static site cannot count
+  submissions). When a free order email arrives: handle it, then edit `used` in `offer.json` and push.
+  The banner and the editor pick it up on the next load.
+- **Closing the offer:** set `used` to `total` (or `active:false`) and push. Nothing else.
+- **The honest limit:** the count is by arrival order in the inbox, and a push is what publishes it.
+  If a fourth free order arrives before that push, it is not free — say so to the customer, do not
+  quietly honour it.
+- Free orders go through the identical path: same form, same email, same four-digit code, same
+  builder. The only thing skipped is waiting for the transfer confirmation before publishing.

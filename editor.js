@@ -30,12 +30,21 @@
   var PACKAGES = [
     { name:'بريميوم — ١٥٠ جنيه', short:'الباقة الكاملة ١٥٠', reply:true, styles:true }
   ];
+  var OFFER = null;
+  fetch('../offer.json', {cache:'no-store'}).then(function(r){ return r.json() }).then(function(o){
+    var left = (o.total||0) - (o.used||0);
+    if (!o.active || left <= 0) return;
+    OFFER = o;
+    var el = document.getElementById('mhOffer');
+    if (el) { el.style.display='block'; el.textContent = o.label + ' · فاضل ' + left + ' طلبات'; }
+  }).catch(function(){});
   var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'', pageCode:'' };
   var root = null;
 
   var TEMPLATE = ''
   + '<div class="backbar"><button class="back" type="button" id="mhBack"><b>→</b> رجوع للتصميمات</button><span class="dname" id="mhDesign"></span></div>'
   + '<div class="designbar" id="mhDesigns"></div>'
+  + '<div id="mhOffer" style="display:none;margin:8px 0 2px;padding:10px 14px;border-radius:14px;background:#fff2d8;border:1px solid rgba(196,102,44,.5);color:#a9531f;font-weight:700;font-size:.86rem;text-align:center"></div>'
   + '<div class="metastrip">'
   +   '<details class="more"><summary>بيانات الطلب (اسمك، والرد لو محتاج)</summary>'
   +     '<label class="fld">اسمك — بيتكتب في الطلب مش في الصفحة<input type="text" id="mhFrom" placeholder="محمد"></label>'
@@ -75,11 +84,11 @@
   + '<div class="sheet" id="mhSheet"><div class="box">'
   +   '<div id="mhPayStep">'
   +     '<h3>الدفع — اتصالات كاش</h3>'
-  +     '<div class="pay"><div class="head"><b>الدفع — اتصالات كاش</b><span class="amt" id="mhAmt"></span></div>'
+  +     '<div class="pay" id="mhPayBox"><div class="head"><b>الدفع — اتصالات كاش</b><span class="amt" id="mhAmt"></span></div>'
   +       '<div class="num"><span>01159691190</span><button class="copy" type="button" id="mhCopyNum">انسخ الرقم</button></div>'
   +       '<div class="num"><span id="mhPayCode"></span><button class="copy" type="button" id="mhCopyCode">انسخ الكود</button></div>'
   +       '<div class="imp">مهم: اكتب كود الطلب في خانة الملاحظات في التحويل</div></div>'
-  +     '<p class="note" style="margin:12px 0 8px">ارفع صورة التحويل (اختياري) — بتتشال لوحدها بعد ٢٤ ساعة.</p>'
+  +     '<p class="note" id="mhShotNote" style="margin:12px 0 8px">ارفع صورة التحويل (اختياري) — بتتشال لوحدها بعد ٢٤ ساعة.</p>'
   +     '<input type="file" class="file" id="mhShot" accept="image/*">'
   +     '<div style="margin-top:12px"><button class="btn" id="mhConfirm" type="button">أكدت التحويل — ابعت الطلب</button></div>'
   +     '<div class="note" id="mhStatus" style="margin-top:8px"></div>'
@@ -388,8 +397,15 @@
     if (errs.length) { alert(errs.join('\n')); return; }
     sparkle(this);
     if (!st.code) st.code = makeCode();
-    $('mhAmt').textContent = 'المبلغ: ' + amount();
+    var free = !!OFFER;
+    $('mhAmt').textContent = 'المبلغ: ' + (free ? 'مجاني — العرض ساري' : amount());
     $('mhPayCode').textContent = st.code;
+    var box = $('mhPayBox'), note = $('mhShotNote'), shot = $('mhShot'), head = box && box.querySelector('.head b');
+    if (box) box.style.display = free ? 'none' : '';
+    if (note) note.style.display = free ? 'none' : '';
+    if (shot) shot.style.display = free ? 'none' : '';
+    if (head) head.textContent = 'الدفع — اتصالات كاش';
+    $('mhConfirm').textContent = free ? 'ابعت الطلب — مجاني' : 'أكدت التحويل — ابعت الطلب';
     $('mhSheet').classList.add('on');
     $('mhPayStep').style.display = 'block';
     $('mhDone').classList.remove('on');
@@ -408,7 +424,8 @@
     var fd = new URLSearchParams();
     fd.set('_subject', 'طلب جديد — ' + st.design + ' — ' + st.name);
     fd.set('كود الطلب: ', st.code);
-    fd.set('المبلغ: ', amount());
+    fd.set('المبلغ: ', OFFER ? 'مجاني — ٠ جنيه' : amount());
+    if (OFFER) fd.set('العرض: ', OFFER.label + ' (' + ((OFFER.used||0)+1) + ' من ' + OFFER.total + ')');
     fd.set('التصميم: ', st.design);
     fd.set('اسمك: ', st.from);
     fd.set('اسم صاحب الصفحة: ', st.name);
@@ -437,6 +454,8 @@
     btn.disabled = false;
     if (ok) {
       $('mhPayStep').style.display = 'none';
+      var dn = $('mhDone') && $('mhDone').querySelector('p.note');
+      if (dn) dn.textContent = OFFER ? 'دي صفحتك — هتفتح على طول، العرض مجاني:' : 'دي صفحتك — بتفتح بعد ما نتأكد من التحويل:';
       $('mhDone').classList.add('on');
       $('mhLink').textContent = pageLink();
       $('mhLink').href = pageLink();
