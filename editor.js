@@ -207,7 +207,7 @@
     if (!el) return;
     var v = (st.replyTo || '').trim();
     if (!v) { el.textContent = 'الرد بيوصلك — اكتب رقمك أو إيميلك في بيانات الطلب'; return; }
-    el.textContent = (v.indexOf('@') >= 0 ? 'الرد بيوصلك على إيميلك ' : 'الرد بيوصلك على واتساب ') + v;
+    el.textContent = (v.indexOf('@') >= 0 ? 'الرد بيوصلك على إيميلك ' + v : 'الرد بيوصلنا وإحنا نبعتهولك على واتساب.');
   }
 
   function setOccasion(o){ st.occasion = o; $('mhOcc').value = o; }
