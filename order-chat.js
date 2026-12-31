@@ -22,7 +22,7 @@
   var PAGE_URL = location.origin + location.pathname;
 
   var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
-  var answers = { design: '', name: '', message: '', occasion: '', package: '', channel: '', contact: '', receipt: '' };
+  var answers = { design: '', name: '', message: '', occasion: '', package: '', code: '', receipt: '' };
   var pending = null;      // {resolve, kind, opts}
   var busy = false, finished = false, built = false;
 
@@ -146,23 +146,6 @@
     }
     setStep(5);
 
-    await bot('أرد عليك فين؟');
-    answers.channel = await askChoice(['واتساب', 'إيميل']);
-    if (answers.channel === 'إيميل') {
-      await bot('اكتب إيميلك');
-      do {
-        answers.contact = (await askText({ placeholder: 'name@example.com' })).trim();
-        if (!validEmail(answers.contact)) await reject('اكتب إيميل صحيح من فضلك');
-      } while (!validEmail(answers.contact));
-    } else {
-      await bot('اكتب رقم الواتساب بتاعك');
-      do {
-        answers.contact = (await askText({ placeholder: '01xxxxxxxxx' })).trim();
-        if (!validPhone(answers.contact)) await reject('اكتب رقم صحيح من فضلك');
-      } while (!validPhone(answers.contact));
-    }
-    setStep(6);
-
     await bot('تمام، دي خلاصة طلبك 👇');
     var action = await showSummary();
     if (action === 'edit') return runFlow();
@@ -181,7 +164,7 @@
     return new Promise(function (resolve) {
       var card = el('div', 'oc-summary');
       [['التصميم', answers.design], ['اسم صاحب الصفحة', answers.name], ['الرسالة', answers.message],
-       ['المناسبة', answers.occasion], ['الباقة', answers.package], ['الرد على', answers.channel + ' — ' + answers.contact]]
+       ['المناسبة', answers.occasion], ['الباقة', answers.package]]
         .forEach(function (row) {
           var r = el('div', 'oc-row');
           r.appendChild(el('span', '', row[0]));
@@ -209,7 +192,7 @@
       });
       again.addEventListener('click', function () {
         card.removeChild(actions);
-        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.channel = ''; answers.contact = ''; answers.receipt = '';
+        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.code = ''; answers.receipt = '';
         logBox.removeChild(card);
         resolve('edit');
       });
@@ -224,8 +207,9 @@
       'الرسالة: ' + answers.message,
       'المناسبة: ' + answers.occasion,
       'الباقة: ' + answers.package,
-      'الرد على: ' + answers.channel + ' — ' + answers.contact,
       'صورة التحويل: ' + (answers.receipt || 'لسه موصلتش — مطلوب من العميل يبعتها'),
+      'كود الطلب: ' + answers.code,
+      'لينك الصفحة: ' + pageLink(),
       'صفحة الطلب: ' + PAGE_URL
     ].join('\n');
   }
@@ -238,6 +222,35 @@
       'الباقة: ' + answers.package,
       'المبلغ: ' + payAmount()
     ].join('\n');
+  }
+
+  function makeCode() {
+    var abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    var buf = new Uint8Array(6);
+    try { (window.crypto || window.msCrypto).getRandomValues(buf); }
+    catch (e) { for (var k = 0; k < 6; k++) buf[k] = Math.floor(Math.random() * 256); }
+    var out = '';
+    for (var i = 0; i < 6; i++) out += abc[buf[i] % abc.length];
+    return out;
+  }
+
+  function pageLink() {
+    return 'https://eng0cr7.github.io/sturdy/p/' + (answers.code || '');
+  }
+
+  function showPageLink() {
+    var box = el('div', 'oc-pay');
+    var row = el('div', 'oc-pay-num');
+    var a = el('a', 'oc-page-link', pageLink());
+    a.href = pageLink(); a.target = '_blank'; a.rel = 'noopener';
+    row.appendChild(a);
+    var cp = el('button', 'oc-copy', 'انسخ اللينك');
+    cp.type = 'button';
+    cp.addEventListener('click', function () { copyText(pageLink(), cp); });
+    row.appendChild(cp);
+    box.appendChild(row);
+    box.appendChild(el('div', 'oc-pay-note', 'اللينك ده بيشتغل بعد تأكيد التحويل وصورة التحويل.'));
+    logBox.appendChild(box); scrollDown();
   }
 
   function payAmount() {
@@ -291,7 +304,7 @@
 
   async function askUpload() {
     if (!UPLOAD.cloud || !UPLOAD.preset) {
-      await bot('بعد التحويل هنستلم منك صورة التحويل على ' + answers.contact + '، واللينك بيوصلك بعد التأكيد.');
+      await bot('بعد التحويل ابعت صورة التحويل، واللينك بيوصلك بعد التأكيد.');
       return;
     }
     await bot('ارفع صورة التحويل 👇');
@@ -328,10 +341,11 @@
       });
     });
     if (answers.receipt) await bot('وصلت صورة التحويل ✓');
-    else await bot('تمام، هنستلم منك صورة التحويل على ' + answers.contact + '.');
+    else await bot('تمام، هنستلم منك صورة التحويل بعد كده.');
   }
 
   async function submit() {
+    if (!answers.code) answers.code = makeCode();
     if (PACKAGES.indexOf(answers.package) < 0) {
       await bot('لحظة، ناقص أعرف الباقة 👇');
       do {
@@ -348,12 +362,12 @@
     fd.set('الرسالة: ', answers.message);
     fd.set('المناسبة: ', answers.occasion);
     fd.set('الباقة: ', answers.package);
-    fd.set('الرد على: ', answers.channel + ' — ' + answers.contact);
     fd.set('صورة التحويل: ', answers.receipt ? answers.receipt : 'لسه موصلتش — مطلوب من العميل يبعتها');
+    fd.set('كود الطلب: ', answers.code);
+    fd.set('لينك الصفحة: ', pageLink());
     fd.set('صفحة الطلب: ', PAGE_URL);
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
     fd.set('_gotcha', '');
-    if (answers.channel === 'إيميل' && validEmail(answers.contact)) fd.set('email', answers.contact);
 
     var typing = el('div', 'oc-msg oc-bot oc-typing');
     typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
@@ -375,7 +389,9 @@
 
     if (ok) {
       await bot('تم استلام طلبك ✓');
-      await bot('فريق ENG. MOHAREB هيرد عليك على ' + answers.contact + ' في أقرب وقت. لو حابب تضيف حاجة، ابعتها في نفس المحادثة.');
+      await bot('دي صفحتك 👇 افتحها بعد ما نتأكد من التحويل.');
+      showPageLink();
+      await bot('رقم طلبك: ' + answers.code + ' — احتفظ بيه.');
       var note = el('div', 'oc-note', 'شكراً لثقتك 💛');
       logBox.appendChild(note); scrollDown();
       field.value = ''; field.style.height = '';
@@ -505,7 +521,7 @@
     if (!logBox.childNodes.length || finished) {
       logBox.innerHTML = '';
       chipsBox.innerHTML = '';
-      answers.name = answers.message = answers.occasion = answers.package = answers.channel = answers.contact = answers.receipt = '';
+      answers.name = answers.message = answers.occasion = answers.package = answers.code = answers.receipt = '';
       finished = false;
       setStep(0);
       start();

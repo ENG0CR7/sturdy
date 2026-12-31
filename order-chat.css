@@ -145,3 +145,5 @@ a.oc-pay-mail{display:block;text-decoration:none;text-align:center;padding:9px 1
 .oc-upload{display:flex;flex-direction:column;gap:8px;margin:6px 14px 4px}
 .oc-file{font-family:inherit;font-size:.78rem;color:#edf1ff;background:rgba(4,8,20,.55);border:1px dashed rgba(233,201,120,.45);border-radius:11px;padding:10px;width:100%}
 .oc-file::file-selector-button{font-family:inherit;font-size:.76rem;border:1px solid rgba(233,201,120,.5);background:rgba(233,201,120,.14);color:#e9c978;border-radius:8px;padding:6px 10px;margin-inline-end:8px;cursor:pointer}
+a.oc-page-link{direction:ltr;unicode-bidi:embed;font-size:.76rem;color:#e9c978;text-decoration:none;word-break:break-all;flex:1 1 auto}
+a.oc-page-link:hover{text-decoration:underline}
