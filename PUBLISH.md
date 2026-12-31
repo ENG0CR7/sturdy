@@ -174,6 +174,17 @@ with that design preselected; `/build/` redirects to the gallery.
 | ستارة | `setara` | `/d/setara/` | polaroids on a wire, marquee with lights, stage board counter, gramophone, torn ticket question |
 | فانوس | `fanoos` | `/d/fanoos/` | brass cap, glass with the counter as the flame, photo in the glass, tag, knob play button |
 | تذكرة | `tazkara` | `/d/tazkara/` | ADMIT ONE stub, DATE/place fields, photo window, tear-here question card |
+| حكايتنا | `hikayatna` | `/d/hikayatna/` | envelope, counter, flip cards, dated timeline, gallery, open-when notes, letter overlay |
+| رسالة من القلب | `risala` | `/d/risala/` | sealed envelope, letter that types itself out, poem box, love counter, copy, reply box |
+
+**The two rich designs work differently.** They do not use the `<em>سارة</em>` text substitution: every
+field lives in one `var ORDER = {...}` line at the top of their script (plus `var PHOTOS = [...]` in
+`hikayatna`), and `build_order_page()` rewrites those two lines from the order. Their extra sections
+(timeline, poem, closing, voice notes) are optional keys in the order JSON:
+`timeline` (list of `date|title|text`), `poem`, `poemSub`, `closing`, `voices` (list of audio URLs, pulled
+into `assets/voice-N.*`). Without them the page ships with one real timeline entry — the start date — and
+no poem, rather than inventing dates. `رسالة من القلب` has no photo section at all, so it ignores
+`photos`.
 
 **The `/d/<slug>/` pages are the templates.** `publish_page.py` copies `site/d/<slug>/index.html`
 and substitutes into it, so:
@@ -302,3 +313,24 @@ the gate code, type something in the box, tap «ابعت الرد», then read t
 design, both names, the buyer's number and the text. Do this after any change to the handler.
 The line under the box reads «الرد بيوصل لصاحب الصفحة» — neutral, and true: it reaches the page
 owner (through Mustafa), without exposing the forwarding to the recipient.
+
+---
+
+## 9. Prices
+
+Two levels, both shown as a discount on the gallery cards, and the discounted number is the one that
+travels into the order, the reply email and the built page:
+
+| designs | list (struck through) | the customer pays |
+|---|---|---|
+| the six flat ones | ١٥٠ | **١٠٠** |
+| حكايتنا، رسالة من القلب | ٢٠٠ | **١٥٠** |
+
+- `tools/publish_page.py` holds the map in `PRICES` / `DEFAULT_PRICES` and writes the paying price into
+  the page: `META.price` for the six, `ORDER.price` for the two rich ones. The reply email prints it as
+  `المبلغ:`.
+- `editor.js` holds the same numbers in `PRICE` and `amount()` is computed from the chosen design, so the
+  order email's `المبلغ:` is right for that design.
+- `gallery/index.html` carries them on the cards (`.pr` row: struck list price, paying price, discount
+  badge). The entry line only says «من ١٠٠ جنيه» — do not turn it back into a price table.
+- Changing a price means changing all three places in the same commit.

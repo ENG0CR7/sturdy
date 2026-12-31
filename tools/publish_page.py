@@ -16,7 +16,14 @@ SITE = os.path.dirname(HERE)
 DESIGNS = {
     "مظروف": "mazrouf", "درج": "darg", "كاسيت": "kasit",
     "ستارة": "setara", "فانوس": "fanoos", "تذكرة": "tazkara",
+    "حكايتنا": "hikayatna", "رسالة من القلب": "risala",
 }
+# (what the customer pays, the list price it is discounted from)
+PRICES = {"hikayatna": (150, 200), "risala": (150, 200)}
+DEFAULT_PRICES = (100, 150)
+# these two carry their content in a var ORDER={...} line instead of template text
+ORDER_TEMPLATES = {"hikayatna", "risala"}
+PLACEHOLDER_NAME = "اسمها"
 DEFAULT_NAME = "سارة"
 DEFAULT_MSG = "كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك."
 DEFAULT_ASK = "إيه أحلى حاجة حصلت ليك السنة دي؟"
@@ -67,6 +74,44 @@ def wa_number(raw):
     return d
 
 
+
+def replace_line(doc, prefix, newline):
+    out, hit = [], 0
+    for line in doc.split("\n"):
+        if line.strip().startswith(prefix):
+            out.append(newline); hit += 1
+        else:
+            out.append(line)
+    return "\n".join(out), hit
+
+
+def build_order_page(doc, slug, order, name, message, ask, start, page_code, reply,
+                     photo_meta, song_ext, sale):
+    """The two rich designs: all content lives in one ORDER object."""
+    order_js = {
+        "name": name, "from": order.get("from") or "", "message": message, "ask": ask,
+        "date": start, "code": page_code, "phone": reply, "price": "%d جنيه" % sale,
+        "timeline": order.get("timeline") or [], "voices": order.get("voiceAssets") or [],
+        "poem": order.get("poem") or "", "poemSub": order.get("poemSub") or "",
+        "closing": order.get("closing") or "",
+    }
+    doc, n = replace_line(doc, "var ORDER = ",
+                          "var ORDER = " + json.dumps(order_js, ensure_ascii=False) + ";")
+    if n != 1:
+        die("template %s has no single 'var ORDER = ...' line" % slug)
+    if "var PHOTOS = " in doc:
+        photos = ["assets/photo-%d%s" % (i + 1, e) for i, e in enumerate(photo_meta)]
+        doc, n2 = replace_line(doc, "var PHOTOS = ", "var PHOTOS = " + json.dumps(photos) + ";")
+        if n2 != 1:
+            die("template %s has no single 'var PHOTOS = ...' line" % slug)
+    doc = doc.replace("assets/song.mp3", "assets/song" + song_ext)
+    if PLACEHOLDER_NAME in doc:
+        die("built page still shows the placeholder name %r — the order name did not fill" % PLACEHOLDER_NAME)
+    if '"name": "%s"' % name not in doc.replace('"name":"', '"name": "'):
+        die("built page does not carry the customer's name")
+    return doc
+
+
 def build(order):
     code = (order.get("code") or "").strip()
     design = (order.get("design") or "").strip()
@@ -104,6 +149,7 @@ def build(order):
     with open(tpl_path, encoding="utf-8") as f:
         doc = f.read()
 
+    sale, list_price = PRICES.get(slug, DEFAULT_PRICES)
     out_dir = os.path.join(SITE, "p", code)
     assets = os.path.join(out_dir, "assets")
     os.makedirs(assets, exist_ok=True)
@@ -121,7 +167,35 @@ def build(order):
         os.replace(raw, os.path.join(assets, "photo-%d%s" % (i, ext)))
         photo_meta.append(ext)
 
-    # ---- text substitutions
+    # ---- optional voice notes (the rich design can show them; the form collects none yet)
+    voice_assets = []
+    for i, url in enumerate([v for v in (order.get("voices") or []) if v], 1):
+        raw = os.path.join(assets, "voice-%d.bin" % i)
+        n, ctype = fetch(url, raw)
+        ext = ext_for(url, ctype, ".mp3")
+        os.replace(raw, os.path.join(assets, "voice-%d%s" % (i, ext)))
+        voice_assets.append("assets/voice-%d%s" % (i, ext))
+    order["voiceAssets"] = voice_assets
+
+    if slug in ORDER_TEMPLATES:
+        doc = build_order_page(doc, slug, order, name, message, ask, start, page_code,
+                               reply, photo_meta, song_ext, sale)
+        if "litter.catbox.moe" in doc:
+            die("built page still points at litter.catbox.moe — refusing to write it")
+        if page_code != DEFAULT_CODE and DEFAULT_CODE in doc:
+            die("built page still contains the default gate code %s" % DEFAULT_CODE)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(doc)
+        print(json.dumps({
+            "code": code, "design": design, "slug": slug, "name": name,
+            "pageCode": page_code, "startDate": start, "reply": reply, "price": "%d جنيه" % sale,
+            "song": "assets/song" + song_ext,
+            "photos": ["assets/photo-%d%s" % (i + 1, e) for i, e in enumerate(photo_meta)],
+            "voices": voice_assets, "out": out_dir,
+        }, ensure_ascii=False, indent=1))
+        return
+
+    # ---- text substitutions (the six flat templates)
     esc = lambda s: html.escape(s, quote=False)
     doc, n1 = re.subn(r'(<em[^>]*>)' + re.escape(DEFAULT_NAME) + r'(</em>)',
                       lambda m: m.group(1) + esc(name) + m.group(2), doc)
@@ -140,7 +214,8 @@ def build(order):
 
     # reply box metadata: what the reply email must carry so the order is identifiable
     meta = json.dumps({"design": design, "to": name, "from": order.get("from") or "",
-                       "phone": reply}, ensure_ascii=False, separators=(",", ":"))
+                       "phone": reply, "price": "%d جنيه" % sale},
+                      ensure_ascii=False, separators=(",", ":"))
     doc, n7 = re.subn(r"var META=\{[^}]*\};", lambda m: "var META=" + meta + ";", doc)
 
     # ---- photos

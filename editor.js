@@ -21,7 +21,9 @@
     'كاسيت':['#1b1f24','#ff7a2f',"'Reem Kufi', sans-serif",true],
     'ستارة':['#5c0f1b','#e2b757',"'Amiri', Georgia, serif",true],
     'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
-    'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true]
+    'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true],
+    'حكايتنا':['#0a0a0a','#ff5a76',"'Cairo', 'Segoe UI', sans-serif",true],
+    'رسالة من القلب':['#fffcf9','#7a1c36',"'Amiri', Georgia, serif",false]
   };
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -350,7 +352,10 @@
     }
   }
 
-  function amount(){ var p = (st.pkg || '').split('—'); return (p[1] || '').trim(); }
+  /* what the customer pays, per design (the gallery shows the same numbers) */
+  var PRICE = { 'حكايتنا':150, 'رسالة من القلب':150 };
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d] }); }
+  function amount(){ return arNum(PRICE[st.design] || 100) + ' جنيه'; }
   function makeCode(){
     var abc = 'abcdefghjkmnpqrstuvwxyz23456789', buf = new Uint8Array(6);
     try { (window.crypto || window.msCrypto).getRandomValues(buf); } catch(e){ for (var k=0;k<6;k++) buf[k] = Math.floor(Math.random()*256); }
@@ -446,7 +451,7 @@
     root.classList.add('on');
     document.documentElement.style.overflow = 'hidden';
     root.scrollTop = 0;
-    setDesign(design && PALETTE[design] ? design : 'نص الليل');
+    setDesign(design && PALETTE[design] ? design : DESIGNS[0]);
     setPackage(PACKAGES[0].name);
     if (!st.occasion) setOccasion(OCCASIONS[1]);
     $('mhAskWrap').style.display = (PACKAGES.filter(function(x){ return x.name === st.pkg; })[0] || {}).reply ? 'block' : 'none';
