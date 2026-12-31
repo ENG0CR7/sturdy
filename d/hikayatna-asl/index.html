@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>حكايتنا — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff3b63;--pink2:#ff5b76;--gold:#d9b46a;--muted:#8b8186;--card:#0b0a0c;--line:#241e22;--txt:#f2ecee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000}
+body{color:var(--txt);font-family:'Cairo',Tahoma,sans-serif;min-height:100dvh;overflow-x:hidden;
+  display:flex;justify-content:center;padding:16px 14px 34px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:400px;position:relative;z-index:6}
+
+/* floating hearts */
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#hearts i{position:absolute;bottom:-40px;font-style:normal;animation:up linear forwards;opacity:0}
+#deco{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+#deco span{position:absolute;font-style:normal;animation:drift 9s ease-in-out infinite alternate;opacity:.85;filter:blur(.2px)}
+@keyframes drift{to{transform:translate(6px,-9px) rotate(8deg)}}
+@keyframes up{0%{opacity:0}12%{opacity:.9}100%{transform:translateY(-112vh) rotate(24deg);opacity:0}}
+
+/* ---------------- gate ---------------- */
+#gate{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 42%,#2a0a13,#000 68%);
+  display:grid;place-items:center;padding:22px}
+#gate.gone{opacity:0;pointer-events:none;transition:opacity .6s ease}
+.gbox{width:100%;max-width:340px;text-align:center}
+.gbox .heart{display:flex;justify-content:center;filter:drop-shadow(0 0 20px #ff2d55);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.gbox h1{font:900 30px 'Cairo';color:#fff;margin:6px 0 0}
+.gbox p{color:#b9aeb2;font-size:13px;margin:8px 0 20px}
+.gcode{display:flex;gap:9px;justify-content:center;direction:ltr;margin-bottom:16px}
+.gcode input{width:100%;height:58px;border:1px solid #ff4d6d55;border-radius:16px;background:#ffffff08;
+  color:#fff;font:800 22px 'Cairo';text-align:center;outline:none;letter-spacing:14px;padding-right:14px}
+.gcode input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff4d6d22}
+.gbtn{width:100%;border:0;border-radius:18px;padding:15px;cursor:pointer;
+  background:linear-gradient(90deg,#ff5a76,#ff2d55);color:#fff;font:700 15px 'Cairo';
+  box-shadow:0 10px 30px #ff4d6d55}
+.gerr{min-height:16px;color:#ff8fa3;font-size:12px;margin:10px 0 0}
+#gate.shake .gbox{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+/* ---------------- page ---------------- */
+header{text-align:center;padding:16px 0 6px}
+.title{display:flex;align-items:center;justify-content:center;gap:9px}
+.title .h{display:flex;filter:drop-shadow(0 0 16px #ff2d55)}
+.title h1{font:900 31px 'Cairo';color:#fff;margin:0;letter-spacing:-.5px}
+.rule{width:104px;height:2px;border-radius:2px;margin:9px auto 0;
+  background:linear-gradient(90deg,transparent,#ff4d6d,transparent)}
+.toname{color:var(--gold);font:700 13px 'Cairo';margin-top:10px}
+.toname em{font-style:normal;color:#ffe0b0}
+.sb{color:#bdb2b7;margin-top:7px;font-size:14px}
+.gold{text-align:center;color:var(--gold);font-size:13.5px;margin:24px 0 13px}
+
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.u{background:linear-gradient(180deg,#0d0c0e,#080708);border:1px solid var(--line);border-radius:20px;
+  padding:18px 4px 15px;text-align:center;position:relative;overflow:hidden}
+.u::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#ff2d5514,transparent 70%)}
+.n{font:800 27px 'Cairo';color:var(--pink);text-shadow:0 0 16px #ff3b6388;direction:ltr;line-height:1.1}
+.l{font-size:11px;color:var(--muted);margin-top:5px}
+
+.till{margin-top:12px;border:1px solid rgba(217,180,106,.42);border-radius:20px;padding:14px 12px;
+  text-align:center;font:400 13px/1.9 'Cairo';color:#e8dcc6;background:linear-gradient(180deg,#100d0e,#080707)}
+.till .clk{color:var(--gold);margin-left:4px}
+.till b{color:var(--pink);font-weight:800;font-size:15px;padding:0 2px}
+
+.pl,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(180deg,#0d0c0e,#080708);border:1px solid var(--line);border-radius:22px;
+  padding:15px 17px;margin-top:14px}
+.pl .txt{text-align:right}
+.pl b{display:block;font:700 15px 'Cairo';color:#fff}
+.pl small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.pbtn{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%,#ff7d90,#ff3b63 65%);color:#fff;font-size:15px;
+  box-shadow:0 0 26px #ff3b6388,inset 0 1px 0 #ffffff55;display:grid;place-items:center}
+.pbtn.on{animation:beat 1.8s ease-in-out infinite}
+
+.row{justify-content:flex-start;margin-top:10px;padding:16px 17px;font:500 14px 'Cairo';color:#f0e9ec;text-align:right}
+.row span.e{flex:0 0 auto;display:flex;margin-left:2px}
+.row:nth-child(odd){border-color:#2b2226}
+
+/* the question card */
+.qcard{margin-top:22px;border:1px solid var(--line);border-radius:22px;padding:16px 15px 15px;
+  background:linear-gradient(180deg,#0d0c0e,#080708)}
+.qcard .lbl{display:flex;align-items:center;gap:7px;font:700 14px 'Cairo';color:#fff;margin-bottom:8px}
+.qcard .qmark{width:19px;height:19px;border-radius:50%;background:#ff2d5522;border:1px solid #ff4d6d66;color:#ff8fa3;font:700 12px 'Cairo';display:grid;place-items:center}
+.qcard .q{font:500 14px/1.8 'Cairo';color:#e6dde0;text-align:right;margin:0 0 11px}
+textarea{width:100%;min-height:90px;border:1px solid #2c2429;border-radius:16px;background:#ffffff06;
+  color:#fff;padding:12px 13px;font:400 14px/1.7 'Cairo';resize:vertical;outline:none}
+textarea::placeholder{color:#7c7176}
+textarea:focus{border-color:#ff4d6d66}
+.send{width:100%;margin-top:11px;border:0;border-radius:16px;padding:14px;cursor:pointer;
+  background:linear-gradient(90deg,#ff5a76,#ff2d55);color:#fff;font:700 15px 'Cairo';
+  box-shadow:0 10px 26px #ff4d6d44}
+.send:disabled{opacity:.7}
+.note{display:block;text-align:center;color:#7c7176;font-size:11px;margin-top:9px}
+.foot{text-align:center;font:600 9px 'Tajawal';letter-spacing:4px;color:#6b5f64;padding:22px 0 2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11A4.9 4.9 0 0 1 12 6.6 4.9 4.9 0 0 1 20.5 10c0 5.7-8.5 11-8.5 11z"/></symbol>
+</svg>
+<div id="hearts"></div>
+<div id="deco" aria-hidden="true"></div>
+
+<!-- ================= GATE ================= -->
+<div id="gate">
+  <div class="gbox">
+    <div class="heart"><svg width="46" height="46" aria-hidden="true"><use href="#hrt" fill="#ff3b63"/></svg></div>
+    <h1>حكايتنا</h1>
+    <p>اكتبي الكود اللي وصلك عشان تفتحي حكايتنا</p>
+    <div class="gcode">
+      <label class="sr" for="pw">كود الصفحة</label>
+      <input id="pw" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="كود الصفحة">
+    </div>
+    <button class="gbtn" id="openBtn" type="button">افتحي حكايتنا</button>
+    <p class="gerr" id="err"></p>
+  </div>
+</div>
+
+<!-- ================= PAGE ================= -->
+<div class="wrap">
+  <header>
+    <div class="title"><h1>حكايتنا</h1><span class="h"><svg width="30" height="30" aria-hidden="true"><use href="#hrt" fill="#ff3b63"/></svg></span></div>
+    <div class="rule"></div>
+    <div class="toname">إلى <em class="nm">اسمها</em></div>
+    <div class="sb">كل لحظة معاكي هي عمر جديد</div>
+  </header>
+
+  <div class="gold">منذ أن بدأت القصة</div>
+  <div class="cnt">
+    <div class="u"><div class="n" id="vD">0</div><div class="l">يوم</div></div>
+    <div class="u"><div class="n" id="vM">0</div><div class="l">شهر</div></div>
+    <div class="u"><div class="n" id="vY">0</div><div class="l">سنة</div></div>
+    <div class="u"><div class="n" id="vS">0</div><div class="l">ثانية</div></div>
+    <div class="u"><div class="n" id="vMi">0</div><div class="l">دقيقة</div></div>
+    <div class="u"><div class="n" id="vH">0</div><div class="l">ساعة</div></div>
+  </div>
+
+  <div class="till" id="till"><span class="clk">⏱</span> باقي على سنتنا الأولى <b>0</b> يوم و <b>0</b> ساعة و <b>0</b> دقيقة و <b>0</b> ثانية</div>
+
+  <div class="pl">
+    <span class="txt"><b>أغنية الصفحة</b><small>الأغنية اللي بتحبها</small><small class="sname" style="display:none">song.mp3</small></span>
+    <button class="pbtn" id="playBtn" type="button" aria-label="تشغيل الأغنية">❚❚</button>
+    <audio id="song" src="assets/song.mp3" preload="none" loop></audio>
+  </div>
+
+  <div class="row"><span class="e"><svg width="17" height="17" aria-hidden="true"><use href="#hrt" fill="#ff5b76"/></svg></span>بحبك حتى النهاية</div>
+  <div class="row"><span class="e"><svg width="17" height="17" aria-hidden="true"><use href="#hrt" fill="#f2c14e"/></svg></span>هفضل سند ليكي للأبد</div>
+  <div class="row"><span class="e"><svg width="17" height="17" aria-hidden="true"><use href="#hrt" fill="#4d8bf0"/></svg></span>بحبك أكثر من أي حاجة في الدنيا</div>
+
+  <div class="qcard">
+    <div class="lbl"><span class="qmark">؟</span> سؤالك</div>
+    <div class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</div>
+    <label class="sr" for="ans">ردك</label>
+    <textarea id="ans" placeholder="اكتبي ردك هنا..."></textarea>
+    <button class="send" id="ansBtn" type="button">ابعت الرد</button>
+    <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+  </div>
+
+  <div class="foot">ENG. MOHAREB</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CODE = '4729';
+  var START = '2023-05-14';
+  var META={"design":"حكايتنا","to":"اسمها","from":"","phone":""};
+  var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+
+  /* ---- floating hearts ---- */
+  var hz = document.getElementById('hearts');
+  var glyphs = ['♥','♥','♥','✦','★'];
+  function drop(){
+    var i = document.createElement('i');
+    i.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    i.style.left = (Math.random()*96) + '%';
+    i.style.fontSize = (10 + Math.random()*16) + 'px';
+    i.style.color = Math.random() > .55 ? '#ff4d6d' : '#e3b04b';
+    i.style.animationDuration = (7 + Math.random()*7) + 's';
+    hz.appendChild(i);
+    setTimeout(function(){ i.remove(); }, 15000);
+  }
+  for (var k=0;k<9;k++) setTimeout(drop, k*700);
+  (function deco(){
+    var spots = [[6,26,'♥',20,'#9c2f40'],[88,33,'♥',24,'#ad3648'],[70,20,'✦',14,'#c09a54'],
+                 [4,47,'♥',26,'#8e2a3a'],[92,52,'♥',18,'#9c2f40'],[12,63,'✦',13,'#c09a54'],
+                 [80,66,'♥',22,'#ad3648'],[24,78,'♥',18,'#8e2a3a'],[62,84,'✦',14,'#c09a54'],
+                 [90,88,'♥',24,'#9c2f40'],[8,90,'♥',19,'#ad3648'],[46,58,'♥',15,'#8e2a3a']];
+    var d = document.getElementById('deco');
+    spots.forEach(function(s, i){
+      var e = document.createElement('span');
+      e.textContent = s[2]; e.style.top = s[1] + '%'; e.style.left = s[0] + '%';
+      e.style.fontSize = s[3] + 'px'; e.style.color = s[4];
+      e.style.animationDelay = (i * 0.37) + 's';
+      d.appendChild(e);
+    });
+  })();
+  setInterval(drop, 1300);
+
+  /* ---- gate ---- */
+  var gate = document.getElementById('gate');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+  function check(){
+    var v = (pw.value||'').replace(/\D/g,'');
+    if (v.length < 4) { pw.focus(); return; }
+    if (v === CODE) {
+      gate.classList.add('gone');
+      setTimeout(function(){ gate.style.display='none'; }, 640);
+      tick();
+      startSong();
+    } else {
+      gate.classList.add('shake');
+      err.textContent = 'الكود مش مظبوط — جرّبي تاني';
+      setTimeout(function(){ gate.classList.remove('shake'); }, 460);
+      pw.value = ''; pw.focus();
+    }
+  }
+  document.getElementById('openBtn').addEventListener('click', check);
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+  pw.addEventListener('input', function(){
+    pw.value = pw.value.replace(/\D/g,'').slice(0,4);
+    err.textContent = '';
+    if (pw.value.length === 4) setTimeout(check, 140);
+  });
+
+  /* ---- the counters ---- */
+  function set(id, v){ var el = document.getElementById(id); if (el) el.textContent = v; }
+  function tick(){
+    var st = new Date(START + 'T00:00:00');
+    var now = new Date();
+    var diff = Math.max(0, now - st);
+    var totalDays = Math.floor(diff/86400000);
+    var years = Math.floor(totalDays/365.25);
+    var months = Math.floor((totalDays - years*365.25)/30.44);
+    var days = Math.floor(totalDays - years*365.25 - months*30.44);
+    if (days < 0) days = 0;
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    set('vD', days); set('vM', months); set('vY', years);
+    set('vH', h); set('vMi', m); set('vS', s);
+
+    var n = 1;
+    var first = new Date(st.getTime());
+    first.setFullYear(st.getFullYear() + n);
+    while (first.getTime() < now.getTime()) {
+      n++;
+      first = new Date(st.getTime());
+      first.setFullYear(st.getFullYear() + n);
+    }
+    var label = 'باقي على سنتنا الأولى';
+    var rem = Math.max(0, first.getTime() - now.getTime());
+    var d2 = Math.floor(rem/86400000), h2 = Math.floor(rem%86400000/3600000),
+        m2 = Math.floor(rem%3600000/60000), s2 = Math.floor(rem%60000/1000);
+    var till = document.getElementById('till');
+    if (till) till.innerHTML = '<span class="clk">⏱</span> ' + label + ' <b>' + d2 + '</b> يوم و <b>' + h2 + '</b> ساعة و <b>' + m2 + '</b> دقيقة و <b>' + s2 + '</b> ثانية';
+  }
+  setInterval(tick, 1000);
+  tick();
+
+  /* ---- the song ---- */
+  var audio = document.getElementById('song');
+  var playBtn = document.getElementById('playBtn');
+  function startSong(){
+    audio.play().then(function(){ playBtn.textContent='❚❚'; playBtn.classList.add('on'); }).catch(function(){});
+  }
+  playBtn.addEventListener('click', function(){
+    if (audio.paused) startSong();
+    else { audio.pause(); playBtn.textContent='▶'; playBtn.classList.remove('on'); }
+  });
+
+  /* ---- the reply ---- */
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('التصميم: ', META.design || '');
+    fd.set('المبلغ: ', META.price || '');
+    fd.set('اسم صاحب الصفحة: ', META.to || '');
+    fd.set('اسم الزبون: ', META.from || '');
+    fd.set('رقم الزبون: ', META.phone || '');
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
+      .then(function(r){
+        if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
+          btn.textContent = 'اتبعت ✓';
+          document.getElementById('ans').value = '';
+          document.getElementById('ans').placeholder = 'وصل ردك ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
+        } else { throw new Error('status ' + r.status); }
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = old;
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+      });
+  });
+})();
+</script>
+</body>
+</html>

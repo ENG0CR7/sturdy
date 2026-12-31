@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faefec">
+<meta name="robots" content="noindex">
+<title>رسالة خاصة — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fbeeec;--bg2:#f3ddd6;--card:#fdf8f5;--gold:#c8a45e;--gold2:#d9b98a;
+  --wine:#7b1e2b;--wine2:#9b2434;--ink:#4a3a3a;--soft:#9c8a86;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;min-height:100dvh;
+  display:flex;justify-content:center;align-items:center;padding:66px 16px 40px;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.wrap{width:100%;max-width:400px}
+
+/* music toggle */
+.mpill{position:fixed;top:14px;right:14px;z-index:20;display:flex;flex-direction:row-reverse;align-items:center;gap:7px;
+  background:rgba(255,252,250,.9);border:1px solid #e6d3c8;border-radius:999px;padding:8px 14px;
+  font:700 12px 'Tajawal';color:#8a5f5f;box-shadow:0 4px 14px rgba(140,90,90,.12);cursor:pointer;backdrop-filter:blur(6px)}
+.mpill .bars{display:flex;align-items:flex-end;gap:2px;height:12px}
+.mpill .bars i{display:block;width:3px;background:var(--gold);border-radius:2px;height:5px}
+.mpill .bars i:nth-child(2){height:11px}.mpill .bars i:nth-child(3){height:8px}
+.mpill.on .bars i{animation:eq .9s ease-in-out infinite alternate}
+.mpill.on .bars i:nth-child(2){animation-delay:.15s}.mpill.on .bars i:nth-child(3){animation-delay:.3s}
+@keyframes eq{to{height:12px}}
+
+/* the card */
+.card{position:relative;background:var(--card);border:1px solid var(--gold2);border-radius:26px;
+  padding:36px 22px 30px;text-align:center;box-shadow:0 24px 50px rgba(150,110,90,.16);
+  background-image:radial-gradient(rgba(200,164,94,.10) 1px,transparent 1px);
+  background-size:16px 16px;overflow:hidden}
+.card::before,.card::after,.card .br::before,.card .br::after{content:"";position:absolute;width:26px;height:26px;border:1.5px solid var(--gold)}
+.card::before{top:12px;right:12px;border-left:0;border-bottom:0;border-top-left-radius:8px}
+.card::after{top:12px;left:12px;border-right:0;border-bottom:0;border-top-right-radius:8px}
+.card .br::before{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-left-radius:8px}
+.card .br::after{bottom:12px;left:12px;border-right:0;border-top:0;border-bottom-right-radius:8px}
+.br{position:absolute;inset:0;pointer-events:none}
+
+.tag{display:inline-block;background:#f7e6e6;color:#9c6b6b;border-radius:999px;padding:7px 18px;
+  font:500 12px 'Tajawal'}
+.title{font:700 36px 'Aref Ruqaa',serif;color:var(--wine);margin:16px 0 4px;line-height:1.5}
+.title em{font-style:normal;color:var(--wine)}
+.sub{font:400 14px/2 'Amiri',serif;color:#4a3a3a;margin:10px 0 0}
+.sub b{font-weight:700;color:#6b4a4a}
+
+/* the wax seal */
+.sealwrap{margin:26px auto 6px;display:grid;place-items:center}
+.seal{position:relative;width:108px;height:108px;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 36% 28%,#a92a3c,#7d1526 62%,#5d0e1b);
+  box-shadow:0 10px 26px rgba(110,20,35,.35),inset 0 0 0 3px #c8a45e,inset 0 -6px 14px rgba(0,0,0,.35);
+  display:grid;place-items:center;align-content:center;gap:2px;color:#f0e0bd;
+  transition:transform .3s ease,box-shadow .3s ease;animation:pulse 2.6s ease-in-out infinite}
+.seal:active{transform:scale(.97)}
+@keyframes pulse{50%{box-shadow:0 10px 30px rgba(110,20,35,.5),inset 0 0 0 3px #d9b98a,inset 0 -6px 14px rgba(0,0,0,.35)}}
+.seal .h{font-size:22px;color:#efdcb4;line-height:1}
+.seal em{font-style:normal;font:700 15px 'Aref Ruqaa',serif;color:#f4e6c6;line-height:1.2}
+.openlink{display:inline-block;margin-top:20px;font:700 15px 'Tajawal';color:var(--wine);
+  border-bottom:2px solid var(--gold);padding-bottom:4px;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0}
+
+/* the code step */
+#codeStep{display:none}
+#codeStep.on{display:block;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+#codeStep .lbl{font:500 12.5px 'Tajawal';color:#9c6b6b;margin:16px 0 12px}
+.codebox{display:flex;gap:9px;justify-content:center;direction:ltr}
+.codebox input{width:100%;max-width:230px;height:56px;border:1px solid #e3c9bd;border-radius:14px;
+  background:#fffdfb;color:var(--wine);font:800 22px 'Tajawal';text-align:center;letter-spacing:14px;
+  padding-right:14px;outline:none}
+.codebox input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,94,.16)}
+.cbtn{width:100%;max-width:230px;margin:14px auto 0;display:block;border:0;border-radius:14px;padding:14px;
+  background:linear-gradient(180deg,#a92a3c,#7d1526);color:#fdf1e4;font:700 15px 'Tajawal';cursor:pointer;
+  box-shadow:0 10px 22px rgba(125,21,38,.26)}
+.err{min-height:16px;margin:10px 0 0;font:500 12px 'Tajawal';color:#a92a3c}
+.shk{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+/* the opened letter */
+#letter{display:none;text-align:right}
+#letter.on{display:block;animation:fade .55s ease both}
+.lhead{text-align:center;margin-bottom:6px}
+.lhead .title{font-size:32px;margin:6px 0 2px}
+.lmsg{font:400 18px/2.1 'Amiri',serif;color:#3f3030;text-align:center;margin:14px 4px 0}
+.divider{height:1px;margin:20px auto;width:120px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.qcard{border:1px solid #e8d3c6;border-radius:18px;padding:16px 15px 14px;background:rgba(255,253,251,.85)}
+.qcard .lbl{font:500 11.5px 'Tajawal';color:#9c6b6b;text-align:right}
+.qcard .q{font:700 15.5px 'Tajawal';color:#4a3a3a;margin:5px 0 10px;line-height:1.8}
+textarea{width:100%;min-height:92px;border:1px solid #e3c9bd;border-radius:12px;background:#fffdfb;
+  padding:11px 12px;font:400 14px/1.7 'Tajawal';color:#4a3a3a;resize:vertical;outline:none}
+textarea:focus{border-color:var(--gold)}
+.send{width:100%;margin-top:11px;border:0;border-radius:12px;padding:14px;cursor:pointer;
+  background:linear-gradient(180deg,#a92a3c,#7d1526);color:#fdf1e4;font:700 15px 'Tajawal';
+  box-shadow:0 8px 18px rgba(125,21,38,.2)}
+.send:disabled{opacity:.7}
+.note{display:block;text-align:center;font:400 11px 'Tajawal';color:#a9968f;margin-top:9px}
+.foot{text-align:center;font:600 9px 'Tajawal';letter-spacing:4px;color:#b09a90;padding:18px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button class="mpill" id="musicBtn" type="button">
+  <span class="bars"><i></i><i></i><i></i></span>
+  <span id="musicTxt">الموسيقى: متوقفة</span>
+</button>
+<audio id="song" src="assets/song.mp3" preload="none" loop></audio>
+
+<div class="wrap">
+  <div class="card" id="card">
+    <div class="br"></div>
+
+    <!-- ---------- the sealed card ---------- -->
+    <div id="sealStep">
+      <div class="tag">رسالة خاصة جدا</div>
+      <div class="title">إلى <em class="nm">اسمها</em></div>
+      <p class="sub">كلمات طالعة من القلب ليكي لوحدك... اضغطي<br>على الختم لفتح الرسالة</p>
+      <div class="sealwrap">
+        <button class="seal" id="sealBtn" type="button" aria-label="افتح الرسالة">
+          <span class="h">♥</span>
+          <em class="nm">اسمها</em>
+        </button>
+      </div>
+      <button class="openlink" id="openLink" type="button">افتح الرسالة</button>
+    </div>
+
+    <!-- ---------- the code ---------- -->
+    <div id="codeStep">
+      <div class="tag">رسالة خاصة جدا</div>
+      <div class="title">إلى <em class="nm">اسمها</em></div>
+      <p class="lbl">اكتبي الكود اللي وصلك عشان الرسالة تفتح</p>
+      <div class="codebox">
+        <label class="sr" for="pw">كود الرسالة</label>
+        <input id="pw" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="كود الرسالة">
+      </div>
+      <button class="cbtn" id="openBtn" type="button">افتح الرسالة</button>
+      <p class="err" id="err"></p>
+    </div>
+
+    <!-- ---------- the letter ---------- -->
+    <div id="letter">
+      <div class="lhead">
+        <div class="tag">رسالة خاصة جدا</div>
+        <div class="title">إلى <em class="nm">اسمها</em></div>
+      </div>
+      <p class="lmsg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+      <div class="divider"></div>
+      <div class="qcard">
+        <div class="lbl">سؤالك لصاحبة الرسالة</div>
+        <div class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</div>
+        <label class="sr" for="ans">ردك</label>
+        <textarea id="ans" placeholder="اكتبي ردك هنا..."></textarea>
+        <button class="send" id="ansBtn" type="button">ابعت الرد</button>
+        <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+      </div>
+      <div class="foot">ENG. MOHAREB</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CODE = '4729';
+  var START = '2023-05-14';
+  var META={"design":"رسالة خاصة","to":"اسمها","from":"","phone":""};
+  var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+
+  var card = document.getElementById('card');
+  var sealStep = document.getElementById('sealStep');
+  var codeStep = document.getElementById('codeStep');
+  var letter = document.getElementById('letter');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+
+  function showCode(){
+    sealStep.style.display = 'none';
+    codeStep.classList.add('on');
+    setTimeout(function(){ pw.focus(); }, 220);
+  }
+  document.getElementById('sealBtn').addEventListener('click', showCode);
+  document.getElementById('openLink').addEventListener('click', showCode);
+
+  function check(){
+    var v = (pw.value||'').replace(/\D/g,'');
+    if (v.length < 4) { pw.focus(); return; }
+    if (v === CODE) {
+      codeStep.classList.remove('on');
+      codeStep.style.display = 'none';
+      letter.classList.add('on');
+      startSong();
+    } else {
+      card.classList.add('shk');
+      err.textContent = 'الكود مش مظبوط — جرّبي تاني';
+      setTimeout(function(){ card.classList.remove('shk'); }, 460);
+      pw.value = ''; pw.focus();
+    }
+  }
+  document.getElementById('openBtn').addEventListener('click', check);
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+  pw.addEventListener('input', function(){
+    pw.value = pw.value.replace(/\D/g,'').slice(0,4);
+    err.textContent = '';
+    if (pw.value.length === 4) setTimeout(check, 140);
+  });
+
+  /* ---- music ---- */
+  var audio = document.getElementById('song');
+  var mBtn = document.getElementById('musicBtn');
+  var mTxt = document.getElementById('musicTxt');
+  function startSong(){
+    audio.play().then(function(){ mBtn.classList.add('on'); mTxt.textContent = 'الموسيقى: شغالة'; }).catch(function(){});
+  }
+  mBtn.addEventListener('click', function(){
+    if (audio.paused) startSong();
+    else { audio.pause(); mBtn.classList.remove('on'); mTxt.textContent = 'الموسيقى: متوقفة'; }
+  });
+
+  /* ---- the reply ---- */
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('التصميم: ', META.design || '');
+    fd.set('المبلغ: ', META.price || '');
+    fd.set('اسم صاحب الصفحة: ', META.to || '');
+    fd.set('اسم الزبون: ', META.from || '');
+    fd.set('رقم الزبون: ', META.phone || '');
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
+      .then(function(r){
+        if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
+          btn.textContent = 'اتبعت ✓';
+          document.getElementById('ans').value = '';
+          document.getElementById('ans').placeholder = 'وصل ردك ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
+        } else { throw new Error('status ' + r.status); }
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = old;
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+      });
+  });
+})();
+</script>
+</body>
+</html>

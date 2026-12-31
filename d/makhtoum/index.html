@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e7d7bd">
+<meta name="robots" content="noindex">
+<title>ظرف مختوم — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e7d7bd; --paper:#fdf6e6; --paper2:#fffdf5; --ink:#3b2b1a; --soft:#8a7357;
+  --line:rgba(150,110,50,.34); --red:#a8402f; --red2:#b23a2e; --blue:#2f5b8f;
+  --purple:#6f4a8c; --shadow:rgba(90,62,28,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(circle at 50% -10%,#fbf0da 0%,rgba(251,240,218,0) 58%);
+  color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;min-height:100dvh;
+  display:flex;justify-content:center;padding:14px 12px 34px;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:400px}
+.credit{font:700 9px 'Tajawal';letter-spacing:5px;color:#6d5136;text-align:center;margin:4px 0 12px}
+
+/* ---------------- the envelope (gate) ---------------- */
+.gate{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#faf0db,#f2e4c8);
+  border:1px solid var(--line);box-shadow:0 18px 40px var(--shadow);perspective:900px}
+.gate.gone{opacity:0;transform:translateY(-12px) scale(.985);pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.gate.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.air{height:12px;background:repeating-linear-gradient(135deg,var(--red) 0 12px,#f7efdf 12px 24px,var(--blue) 24px 36px,#f7efdf 36px 48px);opacity:.92}
+.air.b{transform:rotate(180deg)}
+.env{position:relative;padding:0 18px 18px}
+.flap{position:relative;height:152px;margin:0 -18px;
+  background:linear-gradient(180deg,#f7ebd3,#efe0c0);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;
+  transition:transform .9s cubic-bezier(.4,.05,.2,1);backface-visibility:hidden}
+.flap::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 48%,rgba(150,110,50,.22) 49.6%,rgba(150,110,50,.22) 50.4%,transparent 52%),
+             linear-gradient(225deg,transparent 48%,rgba(150,110,50,.22) 49.6%,rgba(150,110,50,.22) 50.4%,transparent 52%)}
+.flap.open{transform:rotateX(-168deg)}
+.seal{position:absolute;left:50%;top:118px;width:52px;height:52px;margin-left:-26px;
+  border-radius:50% 50% 46% 46% / 56% 56% 44% 44%;
+  background:radial-gradient(circle at 38% 30%,#b8352a,#8d1a12 72%);
+  box-shadow:0 8px 18px rgba(90,20,10,.42),inset 0 -2px 6px rgba(0,0,0,.35);
+  display:grid;place-items:center;color:#f7e6c8;font:700 20px 'Amiri',serif;z-index:3;
+  transition:opacity .45s ease,transform .45s ease}
+.seal::after{display:none}
+.seal.broken{opacity:0;transform:scale(.6) rotate(-14deg)}
+.tag{display:table;margin:22px auto 0;padding:6px 15px;border:1px solid var(--line);border-radius:999px;
+  background:#faeed4;color:#7a5a3a;font:500 12px 'Tajawal'}
+.toline{text-align:center;font:700 15px 'Tajawal';color:#4a3524;margin:16px 0 12px}
+.codebox{position:relative;margin:0 0 12px}
+.codebox input{width:100%;height:62px;border:1px solid rgba(150,110,50,.4);border-radius:8px;background:#fffdf7;
+  font:700 20px 'Tajawal';color:#a8916f;text-align:center;letter-spacing:22px;padding-right:22px;
+  outline:none;box-shadow:inset 0 1px 3px rgba(150,110,50,.12)}
+.codebox input::placeholder{color:#c3b193;letter-spacing:22px}
+.codebox input:focus{border-color:rgba(168,64,47,.55);box-shadow:0 0 0 3px rgba(168,64,47,.09)}
+.openbtn{width:100%;height:56px;border:0;border-radius:8px;cursor:pointer;
+  background:linear-gradient(180deg,#b1473a,#9c3a2d);color:#fff;font:700 17px 'Tajawal';
+  box-shadow:0 10px 20px rgba(140,45,30,.28);transition:transform .15s ease,box-shadow .2s ease}
+.openbtn:active{transform:translateY(1px);box-shadow:0 6px 14px rgba(140,45,30,.26)}
+.err{min-height:16px;margin:8px 0 0;color:var(--red2);font:500 12px 'Tajawal';text-align:center}
+.envfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:16px;padding-top:14px;border-top:1px dashed rgba(150,110,50,.45)}
+.envfoot .from{font:600 9px 'Tajawal';letter-spacing:3px;color:#6d5136}
+.envfoot .stampbox{width:42px;height:42px;border:1px dashed rgba(150,110,50,.55);border-radius:4px;
+  display:grid;place-items:center;color:#8a7357;font-size:15px;background:rgba(255,253,245,.5)}
+
+/* ---------------- the letter ---------------- */
+#letter{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+#letter.out{opacity:1;transform:none;pointer-events:auto}
+.card{background:var(--paper);border:1px solid rgba(150,110,50,.22);border-radius:10px;
+  box-shadow:0 16px 34px var(--shadow);margin-top:14px;overflow:hidden}
+.letter{padding:26px 22px 22px;background:linear-gradient(180deg,#fefaef,#fdf6e6)}
+.to{text-align:center;font:700 26px 'Amiri',serif;color:#2b1e12;margin:0 0 6px}
+.to em{font-style:normal;color:#9d1f24;border-bottom:2px solid #d9a3a0;padding-bottom:2px}
+.msg{font:400 19px/2 'Amiri',serif;color:#3b2b1a;margin:16px 0 4px;text-align:center}
+
+/* fold rows */
+.fold{border-top:1px dashed rgba(150,110,50,.42)}
+.fh{display:flex;align-items:center;gap:8px;padding:13px 18px;background:#f8eed8;cursor:pointer;user-select:none}
+.fh .t{flex:1;font:700 14px 'Tajawal';color:#4a3524;text-align:right}
+.fh .pill{border:1px solid #dcb3b0;color:var(--red2);border-radius:999px;padding:3px 13px;font:500 11px 'Tajawal';background:#fdf3ee}
+.fh .arw{color:#8a7357;font-size:10px;transition:transform .35s ease}
+.fold.cl .fh .arw{transform:rotate(180deg)}
+.fb{max-height:1400px;overflow:hidden;transition:max-height .45s ease,opacity .35s ease;opacity:1;background:#fffdf5}
+.fold.cl .fb{max-height:0;opacity:0}
+.fin{padding:18px 18px 20px}
+
+/* fold 2: stamp + counter + song */
+.stamprow{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.smeta{text-align:right;flex:1;padding-top:4px}
+.smeta .k{font:700 15px 'Tajawal';color:#4a3524}
+.smeta .sub{font:400 12px 'Tajawal';color:#8a7357;margin-top:3px}
+.smeta .d{font:700 13px 'Tajawal';color:#3b2b1a;margin-top:6px;direction:ltr}
+.smeta .hm{font:400 11px 'Tajawal';color:#8a7357;margin-top:5px}
+.bigstamp{width:104px;height:104px;border:2px dashed var(--purple);border-radius:50%;
+  display:grid;place-items:center;align-content:center;color:var(--purple);background:rgba(255,255,255,.35);flex:0 0 auto}
+.bigstamp b{font:700 26px 'Tajawal';line-height:1;direction:ltr}
+.bigstamp i{font:400 11px 'Tajawal';font-style:normal;margin-top:4px;opacity:.85}
+.gate.opened{max-height:46px;pointer-events:none;transition:max-height .7s ease .1s}
+.ruler{height:32px;margin:16px 0 4px;
+  background-image:repeating-linear-gradient(90deg,rgba(111,74,140,.62) 0 2px,transparent 2px 7px),
+                   repeating-linear-gradient(90deg,rgba(111,74,140,.62) 0 2px,transparent 2px 7px),
+                   repeating-linear-gradient(90deg,rgba(111,74,140,.62) 0 2px,transparent 2px 7px);
+  background-size:100% 1px,100% 1px,100% 1px;background-repeat:no-repeat;
+  background-position:0 6px,0 15px,0 24px}
+.audio{display:flex;align-items:center;gap:12px;border:1px solid rgba(150,110,50,.3);border-radius:8px;
+  background:#fbf4e6;padding:11px 13px;margin-top:14px}
+.play{width:42px;height:42px;border-radius:50%;border:2px solid var(--red2);background:#fffdf7;color:var(--red2);
+  font-size:14px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding-right:3px}
+.play.on{background:var(--red2);color:#fffdf7}
+.atxt{flex:1;text-align:right}
+.atxt b{display:block;font:700 14px 'Tajawal';color:#3b2b1a}
+.atxt span{font:400 11px 'Tajawal';color:#8a7357;direction:ltr;display:inline-block}
+.wave{display:flex;align-items:flex-end;gap:2px;height:16px;flex:0 0 auto}
+.wave i{display:block;width:2px;background:#c9a98a;border-radius:2px;height:6px}
+.wave i:nth-child(2){height:12px}.wave i:nth-child(3){height:9px}.wave i:nth-child(4){height:15px}
+.wave.on i{animation:wv .9s ease-in-out infinite alternate;background:var(--red2)}
+.wave.on i:nth-child(2){animation-delay:.15s}.wave.on i:nth-child(3){animation-delay:.3s}.wave.on i:nth-child(4){animation-delay:.45s}
+@keyframes wv{to{height:16px}}
+
+/* fold 3: photos + reply */
+.plabel{text-align:center;font:400 12px 'Tajawal';color:#8a7357;margin:0 0 12px}
+.photos{display:flex;gap:12px;justify-content:center;align-items:flex-start;padding:4px 2px 6px}
+.frame{background:#fff;padding:7px 7px 7px;box-shadow:0 6px 14px rgba(90,62,28,.2);border:1px solid #efe6d4}
+.frame:nth-child(1){transform:rotate(-2.2deg)}
+.frame:nth-child(2){transform:rotate(1.6deg)}
+.frame img{display:block;width:100%;height:118px;object-fit:cover;background:#e8dcc4}
+.frame{width:calc(50% - 8px)}
+.reply{border:1px dashed rgba(150,110,50,.5);border-radius:8px;background:#fffdf6;padding:15px 14px 14px;margin-top:16px;position:relative}
+.reply .rh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.reply .rh .lbl{font:500 11px 'Tajawal';color:#8a7357}
+.mailicon{width:40px;height:40px;border:1px dashed rgba(150,110,50,.55);border-radius:4px;display:grid;place-items:center;color:#8a7357;font-size:14px;background:rgba(255,253,245,.6)}
+.q{font:700 16px 'Tajawal';color:#3b2b1a;text-align:right;margin:2px 0 10px;line-height:1.7}
+textarea{width:100%;min-height:94px;border:1px solid rgba(150,110,50,.38);border-radius:6px;background:#fffdf8;
+  padding:11px 12px;font:400 14px/1.7 'Tajawal';color:#3b2b1a;resize:vertical;outline:none}
+textarea:focus{border-color:rgba(168,64,47,.5)}
+.send{width:100%;height:50px;margin-top:12px;border:0;border-radius:6px;cursor:pointer;
+  background:linear-gradient(180deg,#b1473a,#9c3a2d);color:#fff;font:700 16px 'Tajawal';
+  box-shadow:0 8px 18px rgba(140,45,30,.24)}
+.send:disabled{opacity:.75}
+.note{display:block;text-align:center;font:400 11px 'Tajawal';color:#a08a6c;margin-top:9px}
+.recv{width:112px;height:112px;margin:26px auto 6px;border:1.5px solid #d98f8a;border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--red2);font:700 15px/1.5 'Amiri',serif;
+  background:rgba(255,255,255,.25);animation:pop .5s ease both}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.foot{text-align:center;font:600 9px 'Tajawal';letter-spacing:4px;color:#8a7357;padding:14px 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="credit">ENG. MOHAREB</div>
+
+  <!-- ================= GATE ================= -->
+  <section class="gate" id="gate">
+    <div class="air"></div>
+    <div class="env">
+      <div class="flap" id="flap"></div>
+      <div class="seal" id="seal">M</div>
+      <div class="tag">ظرف مختوم بالشمع</div>
+      <div class="toline">إلى صاحب الصفحة</div>
+      <div class="codebox">
+        <label class="sr" for="pw">كود الظرف</label>
+        <input id="pw" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="كود الظرف">
+      </div>
+      <button class="openbtn" id="openBtn" type="button">افتح الظرف</button>
+      <p class="err" id="err"></p>
+      <div class="envfoot">
+        <span class="from">من: ENG. MOHAREB</span>
+        <span class="stampbox">✉</span>
+      </div>
+    </div>
+    <div class="air b"></div>
+  </section>
+
+  <!-- ================= LETTER ================= -->
+  <main id="letter">
+    <div class="card">
+      <div class="letter">
+        <h1 class="to">إلى <em class="nm">اسمها</em></h1>
+        <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+      </div>
+
+      <!-- fold 2 -->
+      <div class="fold" id="fold2">
+        <div class="fh" data-fold="fold2">
+          <span class="arw">▲</span>
+          <span class="pill">اقفل</span>
+          <span class="t">الطيية الثانية · العدد والأغنية</span>
+        </div>
+        <div class="fb">
+          <div class="fin">
+            <div class="stamprow">
+              <div class="bigstamp"><b id="days">0</b><i>يوم</i></div>
+              <div class="smeta">
+                <div class="k">ختم البريد</div>
+                <div class="sub">من</div>
+                <div class="d"><b id="startDate">2023-05-14</b></div>
+                <div class="hm" id="since">و 0 ساعة و 0 دقيقة</div>
+              </div>
+            </div>
+            <div class="ruler"></div>
+            <div class="audio">
+              <button class="play" id="playBtn" type="button" aria-label="تشغيل الأغنية">▶</button>
+              <span class="atxt"><b>تسجيل صوتي مع الظرف</b><span class="sname">song.mp3</span></span>
+              <span class="wave" id="wave"><i></i><i></i><i></i><i></i></span>
+              <audio id="song" src="assets/song.mp3" preload="none" loop></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- fold 3 -->
+      <div class="fold cl" id="fold3">
+        <div class="fh" data-fold="fold3">
+          <span class="arw">▲</span>
+          <span class="pill">افتح</span>
+          <span class="t">الطيية الثالثة · الصور وبطاقة الرد</span>
+        </div>
+        <div class="fb">
+          <div class="fin">
+            <p class="plabel">طوابع من اللحظات</p>
+            <div class="photos">
+              <div class="frame"><img src="assets/p1.png" alt=""></div>
+              <div class="frame"><img src="assets/p2.png" alt=""></div>
+            </div>
+            <div class="reply">
+              <div class="rh">
+                <span class="lbl">بطاقة الرد</span>
+                <span class="mailicon">✉</span>
+              </div>
+              <div class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</div>
+              <label class="sr" for="ans">ردك</label>
+              <textarea id="ans" placeholder="اكتب ردك هنا..."></textarea>
+              <button class="send" id="ansBtn" type="button">ابعت الرد</button>
+              <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+            </div>
+            <div class="recv"><span>الرسالة<br>وصلت</span></div>
+            <div class="foot">ENG. MOHAREB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CODE = '4729';
+  var START = '2023-05-14';
+  var META={"design":"ظرف مختوم","to":"اسمها","from":"","phone":""};
+  var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+
+  var gate = document.getElementById('gate');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+
+  function openLetter(){
+    err.textContent = '';
+    document.getElementById('flap').classList.add('open');
+    document.getElementById('seal').classList.add('broken');
+    setTimeout(function(){ gate.classList.add('opened'); }, 700);
+    setTimeout(function(){
+      document.getElementById('letter').classList.add('out');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }, 420);
+    tick();
+  }
+
+  function check(){
+    var v = (pw.value || '').replace(/\D/g,'');
+    if (v.length < 4) { pw.focus(); return; }
+    if (v === CODE) { openLetter(); }
+    else {
+      gate.classList.add('shake');
+      err.textContent = 'الكود مش مظبوط — جرّب تاني';
+      setTimeout(function(){ gate.classList.remove('shake'); }, 460);
+      pw.value = ''; pw.focus();
+    }
+  }
+  document.getElementById('openBtn').addEventListener('click', check);
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+  pw.addEventListener('input', function(){
+    pw.value = pw.value.replace(/\D/g,'').slice(0,4);
+    err.textContent = '';
+    if (pw.value.length === 4) setTimeout(check, 140);
+  });
+
+  /* ---- the counter ---- */
+  function tick(){
+    var st = new Date(START + 'T00:00:00');
+    var diff = Math.max(0, Date.now() - st.getTime());
+    var days = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var dEl = document.getElementById('days');
+    var sEl = document.getElementById('since');
+    if (dEl) dEl.textContent = days;
+    if (sEl) sEl.textContent = '، ' + h + ' ساعة و ' + m + ' دقيقة';
+  }
+  setInterval(tick, 30000);
+  tick();
+
+  /* ---- folds ---- */
+  document.querySelectorAll('.fh').forEach(function(h){
+    h.addEventListener('click', function(){
+      var f = document.getElementById(h.getAttribute('data-fold'));
+      f.classList.toggle('cl');
+      h.querySelector('.pill').textContent = f.classList.contains('cl') ? 'افتح' : 'اقفل';
+    });
+  });
+
+  /* ---- the song ---- */
+  var audio = document.getElementById('song');
+  var playBtn = document.getElementById('playBtn');
+  var wave = document.getElementById('wave');
+  playBtn.addEventListener('click', function(){
+    if (audio.paused) {
+      audio.play().then(function(){
+        playBtn.textContent = '❚❚'; playBtn.classList.add('on'); wave.classList.add('on');
+      }).catch(function(){});
+    } else {
+      audio.pause(); playBtn.textContent = '▶'; playBtn.classList.remove('on'); wave.classList.remove('on');
+    }
+  });
+  audio.addEventListener('ended', function(){ playBtn.textContent='▶'; playBtn.classList.remove('on'); wave.classList.remove('on'); });
+
+  /* ---- the reply ---- */
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('التصميم: ', META.design || '');
+    fd.set('المبلغ: ', META.price || '');
+    fd.set('اسم صاحب الصفحة: ', META.to || '');
+    fd.set('اسم الزبون: ', META.from || '');
+    fd.set('رقم الزبون: ', META.phone || '');
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
+      .then(function(r){
+        if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
+          btn.textContent = 'اتبعت ✓';
+          document.getElementById('ans').value = '';
+          document.getElementById('ans').placeholder = 'وصل ردك ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
+        } else { throw new Error('status ' + r.status); }
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = old;
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#150d0a">
+<meta name="robots" content="noindex">
+<title>درج مقفول — ENG. MOHAREB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#130b08; --wood:#3b1f19; --wood2:#2c1611; --panel:#311a14; --deep:#231209;
+  --gold:#d8b45a; --gold2:#b8912f; --gold3:#f2d891; --cream:#f4e8d2; --ink:#2b1d10;
+  --txt:#efe0c6; --mut:#b39a6e; --line:rgba(200,160,70,.30);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:var(--bg);background-image:radial-gradient(circle at 50% -6%,#3a1e16 0%,rgba(19,11,8,0) 55%);
+  color:var(--txt);font-family:'Tajawal',Tahoma,sans-serif;min-height:100dvh;
+  display:flex;justify-content:center;padding:14px 12px 34px;
+  padding-bottom:calc(34px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:400px}
+.credit{font:700 9px 'Tajawal';letter-spacing:5px;color:var(--gold);text-align:center;margin:4px 0 12px}
+
+/* ---------- the wooden chest ---------- */
+.chest{position:relative;border-radius:22px;padding:14px 14px 18px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,rgba(255,255,255,0) 2px 8px),
+    linear-gradient(180deg,#43231c,#331913 70%,#2b140f);
+  border:1px solid #8a5f2a;box-shadow:0 20px 44px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.45)}
+.rivet{position:absolute;width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9a24a 60%,#7d5a1c);
+  box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rivet.tl{top:9px;right:9px}.rivet.tr{top:9px;left:9px}
+.rivet.bl{bottom:9px;right:9px}.rivet.br{bottom:9px;left:9px}
+
+.tabs{display:flex;justify-content:center;gap:8px;margin:2px 0 16px}
+.tab{border:1px solid rgba(200,160,70,.35);border-radius:999px;padding:5px 14px;
+  font:500 11px 'Tajawal';color:#c8b08a;background:rgba(0,0,0,.18)}
+.tab.on{color:#ffe9a8;border-color:rgba(240,212,137,.75);background:rgba(200,160,70,.14);font-weight:700}
+
+/* ---------- the lock (gate) ---------- */
+.lock{transition:opacity .45s ease,max-height .7s ease,transform .5s ease;max-height:560px;overflow:hidden}
+.lock.gone{opacity:0;max-height:0;transform:translateY(-8px);pointer-events:none}
+.lockhead{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;margin:0 2px 14px}
+.keybox{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#f2d891,#b8912f);color:#3a2408;font-size:17px;
+  box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);flex:0 0 auto}
+.lockhead .txt{flex:1;text-align:right;font:700 13px 'Tajawal';color:#f0e2c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rolls{display:flex;gap:9px;justify-content:center}
+.roll{flex:1;border:1px solid rgba(200,160,70,.35);border-radius:10px;overflow:hidden;
+  background:linear-gradient(180deg,#2b170c,#1d0f07);display:flex;flex-direction:column;align-items:center;
+  padding:5px 0;box-shadow:inset 0 2px 6px rgba(0,0,0,.65)}
+.roll button{border:0;background:none;color:var(--gold);font-size:10px;line-height:1;padding:5px 0 3px;cursor:pointer;width:100%}
+.roll button:active{color:#ffe9a8}
+.roll .dg{width:100%;text-align:center;font:700 27px 'Tajawal';color:var(--gold3);padding:3px 0;
+  background:rgba(0,0,0,.35);border-top:1px solid rgba(200,160,70,.18);border-bottom:1px solid rgba(200,160,70,.18);
+  text-shadow:0 0 10px rgba(242,216,145,.35);direction:ltr}
+.unlock{width:100%;height:50px;margin-top:14px;border:0;border-radius:10px;cursor:pointer;
+  background:linear-gradient(180deg,#f4dc98,#c9a24a 55%,#a8802a);color:#2b1a05;
+  font:800 16px 'Tajawal';box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.unlock:active{transform:translateY(1px)}
+.err{min-height:15px;margin:7px 0 0;text-align:center;font:500 12px 'Tajawal';color:#e0a05a}
+.chest.shake{animation:shk .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+
+/* ---------- drawers ---------- */
+.drawers{margin-top:2px}
+.dr{margin-top:11px;border:1px solid rgba(200,160,70,.26);border-radius:11px;overflow:hidden;
+  background:linear-gradient(180deg,#4a2a21,#3a201a);box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.dh{display:flex;align-items:center;gap:10px;padding:13px 12px;cursor:pointer;user-select:none;flex-direction:row-reverse}
+.dh .bar{flex:0 0 auto;width:86px;height:8px;border-radius:99px;
+  background:linear-gradient(90deg,#f2d891,#c9a24a 60%,#a8802a);
+  box-shadow:0 1px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45)}
+.dh .num{flex:0 0 auto;width:26px;height:26px;border:1px solid rgba(200,160,70,.5);border-radius:6px;
+  display:grid;place-items:center;font:700 12px 'Tajawal';color:#e8cf94}
+.dh .lbl{flex:1;text-align:right;font:700 15px 'Tajawal';color:#f2e5ca}
+.dh .arw{flex:0 0 auto;color:#c9a24a;font-size:9px;transition:transform .35s ease;transform:rotate(180deg)}
+.dr.cl .dh .arw{transform:none}
+.db{max-height:1600px;overflow:hidden;transition:max-height .45s ease,opacity .3s ease;opacity:1;
+  background:linear-gradient(180deg,#2a1610,#241209)}
+.dr.cl .db{max-height:0;opacity:0}
+.din{padding:16px 14px 18px}
+.dr.locked{pointer-events:none}
+
+/* letter sheet */
+.sheet{background:linear-gradient(180deg,#fdf7e9,#f6ecd7);border-radius:8px;padding:22px 18px 18px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(200,160,70,.45)}
+.sheet .to{text-align:center;font:700 25px 'Amiri',serif;color:#2b1d10;margin:0 0 4px}
+.sheet .to em{font-style:normal;color:#a8802a;border-bottom:2px solid #c9a24a;padding-bottom:2px}
+.sheet .msg{font:400 19px/2 'Amiri',serif;color:#3a2a18;margin:14px 0 10px;text-align:center}
+.sheet .sig{text-align:center;font:600 8.5px 'Tajawal';letter-spacing:4px;color:#9a8256;margin-top:6px}
+
+/* photos */
+.plabel{text-align:center;font:400 12px 'Tajawal';color:var(--mut);margin:0 0 12px}
+.pframe{background:#20302a;border:1px solid rgba(200,160,70,.35);border-radius:8px;padding:9px;
+  display:flex;gap:8px;justify-content:center;box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
+.pframe .ph{flex:1;background:#f7f0df;padding:6px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.pframe img{display:block;width:100%;height:116px;object-fit:cover;background:#e6dcc6}
+
+/* counter + song */
+.counter{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;direction:ltr}
+.counter b{width:38px;height:44px;display:grid;place-items:center;border:1px solid rgba(200,160,70,.45);
+  border-radius:6px;background:linear-gradient(180deg,#2b170c,#1d0f07);color:var(--gold3);
+  font:700 20px 'Tajawal';box-shadow:inset 0 2px 6px rgba(0,0,0,.6);text-shadow:0 0 10px rgba(242,216,145,.35)}
+.cap{text-align:center;font:400 12px 'Tajawal';color:var(--mut);margin-bottom:14px}
+.cap b{color:#e8cf94;font-weight:700}
+.audio{display:flex;align-items:center;gap:12px;border:1px solid rgba(200,160,70,.32);border-radius:9px;
+  background:linear-gradient(180deg,#33190f,#28120a);padding:11px 13px}
+.play{width:44px;height:44px;border-radius:50%;border:1.5px solid #c9a24a;background:radial-gradient(circle at 35% 30%,#4a2a14,#24120a);
+  color:#f2d891;font-size:14px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding-right:3px;
+  box-shadow:0 0 14px rgba(200,160,70,.25)}
+.play.on{background:linear-gradient(180deg,#f2d891,#b8912f);color:#2b1a05}
+.atxt{flex:1;text-align:right}
+.atxt b{display:block;font:700 14px 'Tajawal';color:#f2e5ca}
+.atxt span{font:400 11px 'Tajawal';color:var(--mut);direction:ltr;display:inline-block}
+
+/* the question sheet */
+.qsheet{background:linear-gradient(180deg,#fdf7e9,#f6ecd7);border-radius:8px;padding:16px 14px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);border:1px solid rgba(200,160,70,.45)}
+.qsheet .lbl{text-align:right;font:400 11px 'Tajawal';color:#9a8256}
+.qsheet .q{text-align:right;font:700 16px 'Tajawal';color:#2b1d10;margin:4px 0 10px;line-height:1.7}
+textarea{width:100%;min-height:92px;border:1px solid rgba(150,110,50,.4);border-radius:6px;background:#fffdf8;
+  padding:11px 12px;font:400 14px/1.7 'Tajawal';color:#2b1d10;resize:vertical;outline:none}
+textarea:focus{border-color:#b8912f}
+.send{width:100%;height:48px;margin-top:11px;border:0;border-radius:8px;cursor:pointer;
+  background:linear-gradient(180deg,#f4dc98,#c9a24a 55%,#a8802a);color:#2b1a05;font:800 15px 'Tajawal';
+  box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.send:disabled{opacity:.7}
+.note{display:block;text-align:center;font:400 11px 'Tajawal';color:#9a8256;margin-top:8px}
+.foot{text-align:center;font:600 9px 'Tajawal';letter-spacing:4px;color:var(--gold);padding:16px 0 2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="credit">ENG. MOHAREB</div>
+
+  <section class="chest" id="chest">
+    <span class="rivet tl"></span><span class="rivet tr"></span>
+    <span class="rivet bl"></span><span class="rivet br"></span>
+
+    <div class="tabs">
+      <span class="tab">خزنة</span>
+      <span class="tab on">درج</span>
+      <span class="tab">٤ أدراج</span>
+    </div>
+
+    <!-- ---------- the lock ---------- -->
+    <div class="lock" id="lock">
+      <div class="lockhead">
+        <span class="keybox"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="4.2" fill="#3a2408"/><path d="M10.4 12.6h3.2L14.6 20h-5.2z" fill="#3a2408"/></svg></span>
+        <span class="txt">قفل بأربع بكرات — ركّب الكود</span>
+      </div>
+      <div class="rolls" id="rolls">
+        <div class="roll"><button type="button" data-d="1">▲</button><span class="dg">0</span><button type="button" data-d="-1">▼</button></div>
+        <div class="roll"><button type="button" data-d="1">▲</button><span class="dg">0</span><button type="button" data-d="-1">▼</button></div>
+        <div class="roll"><button type="button" data-d="1">▲</button><span class="dg">0</span><button type="button" data-d="-1">▼</button></div>
+        <div class="roll"><button type="button" data-d="1">▲</button><span class="dg">0</span><button type="button" data-d="-1">▼</button></div>
+      </div>
+      <button class="unlock" id="unlockBtn" type="button">افتح القفل</button>
+      <p class="err" id="err"></p>
+    </div>
+
+    <!-- ---------- the four drawers ---------- -->
+    <div class="drawers" id="drawers">
+      <div class="dr locked cl" id="dr1">
+        <div class="dh" data-dr="dr1">
+          <span class="arw">▾</span>
+          <span class="bar"></span>
+          <span class="lbl">الرسالة</span>
+          <span class="num">١</span>
+        </div>
+        <div class="db"><div class="din">
+          <div class="sheet">
+            <h1 class="to">إلى <em class="nm">اسمها</em></h1>
+            <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+            <div class="sig">ENG. MOHAREB</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="dr locked cl" id="dr2">
+        <div class="dh" data-dr="dr2">
+          <span class="arw">▾</span>
+          <span class="bar"></span>
+          <span class="lbl">الصور</span>
+          <span class="num">٢</span>
+        </div>
+        <div class="db"><div class="din">
+          <p class="plabel">صور مطبوعة في الدرج</p>
+          <div class="pframe">
+            <div class="ph"><img src="assets/p1.png" alt=""></div>
+            <div class="ph"><img src="assets/p2.png" alt=""></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="dr locked cl" id="dr3">
+        <div class="dh" data-dr="dr3">
+          <span class="arw">▾</span>
+          <span class="bar"></span>
+          <span class="lbl">العدّ والأغنية</span>
+          <span class="num">٣</span>
+        </div>
+        <div class="db"><div class="din">
+          <div class="counter" id="counter"><b>0</b><b>0</b><b>0</b><b>0</b><b>0</b></div>
+          <div class="cap" id="cap">يوم مع بعض، و <b>0</b> ساعة و <b>0</b> دقيقة</div>
+          <div class="audio">
+            <button class="play" id="playBtn" type="button" aria-label="تشغيل الأغنية">▶</button>
+            <span class="atxt"><b>أغنية الدرج</b><span class="sname">song.mp3</span></span>
+            <audio id="song" src="assets/song.mp3" preload="none" loop></audio>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="dr locked cl" id="dr4">
+        <div class="dh" data-dr="dr4">
+          <span class="arw">▾</span>
+          <span class="bar"></span>
+          <span class="lbl">سؤالك</span>
+          <span class="num">٤</span>
+        </div>
+        <div class="db"><div class="din">
+          <div class="qsheet">
+            <div class="lbl">ورقة في آخر درج</div>
+            <div class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</div>
+            <label class="sr" for="ans">ردك</label>
+            <textarea id="ans" placeholder="اكتب ردك هنا..."></textarea>
+            <button class="send" id="ansBtn" type="button">ابعت الرد</button>
+            <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="foot">ENG. MOHAREB</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CODE = '4729';
+  var START = '2023-05-14';
+  var META={"design":"درج مقفول","to":"اسمها","from":"","phone":""};
+  var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
+
+  var chest = document.getElementById('chest');
+  var lock = document.getElementById('lock');
+  var err = document.getElementById('err');
+  var digits = [0,0,0,0];
+  var rollEls = document.querySelectorAll('.roll');
+
+  function paint(){
+    for (var i=0;i<rollEls.length;i++) rollEls[i].querySelector('.dg').textContent = digits[i];
+  }
+  rollEls.forEach(function(r, i){
+    r.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        digits[i] = (digits[i] + Number(b.getAttribute('data-d')) + 10) % 10;
+        paint(); err.textContent = '';
+      });
+    });
+  });
+  paint();
+
+  function unlocked(){
+    lock.classList.add('gone');
+    document.querySelectorAll('.dr').forEach(function(d){ d.classList.remove('locked'); });
+    setTimeout(function(){
+      ['dr1','dr2','dr3','dr4'].forEach(function(id, i){
+        setTimeout(function(){ document.getElementById(id).classList.remove('cl'); }, i*110);
+      });
+      tick();
+    }, 320);
+  }
+
+  document.getElementById('unlockBtn').addEventListener('click', function(){
+    if (digits.join('') === CODE) { unlocked(); }
+    else {
+      chest.classList.add('shake');
+      err.textContent = 'القفل مش فاتح — راجع الأرقام';
+      setTimeout(function(){ chest.classList.remove('shake'); }, 460);
+    }
+  });
+
+  /* ---- drawers ---- */
+  document.querySelectorAll('.dh').forEach(function(h){
+    h.addEventListener('click', function(){
+      var d = document.getElementById(h.getAttribute('data-dr'));
+      if (d.classList.contains('locked')) return;
+      d.classList.toggle('cl');
+    });
+  });
+
+  /* ---- the counter ---- */
+  function tick(){
+    var st = new Date(START + 'T00:00:00');
+    var diff = Math.max(0, Date.now() - st.getTime());
+    var days = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = String(days).padStart(5,'0').split('');
+    var boxes = document.querySelectorAll('#counter b');
+    for (var i=0;i<boxes.length;i++) boxes[i].textContent = s[i] || '0';
+    var cap = document.getElementById('cap');
+    if (cap) cap.innerHTML = 'يوم مع بعض، و <b>' + h + '</b> ساعة و <b>' + m + '</b> دقيقة';
+  }
+  setInterval(tick, 30000);
+  tick();
+
+  /* ---- the song ---- */
+  var audio = document.getElementById('song');
+  var playBtn = document.getElementById('playBtn');
+  playBtn.addEventListener('click', function(){
+    if (audio.paused) {
+      audio.play().then(function(){ playBtn.textContent='❚❚'; playBtn.classList.add('on'); }).catch(function(){});
+    } else { audio.pause(); playBtn.textContent='▶'; playBtn.classList.remove('on'); }
+  });
+  audio.addEventListener('ended', function(){ playBtn.textContent='▶'; playBtn.classList.remove('on'); });
+
+  /* ---- the reply ---- */
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
+    var fd = new URLSearchParams();
+    fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
+    fd.set('نوع الرسالة: ', 'رد على صفحة');
+    fd.set('كود الصفحة: ', CODE);
+    fd.set('التصميم: ', META.design || '');
+    fd.set('المبلغ: ', META.price || '');
+    fd.set('اسم صاحب الصفحة: ', META.to || '');
+    fd.set('اسم الزبون: ', META.from || '');
+    fd.set('رقم الزبون: ', META.phone || '');
+    fd.set('الرد: ', v);
+    fd.set('لينك الصفحة: ', location.href.split('#')[0]);
+    fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
+    fd.set('_gotcha', '');
+    btn.disabled = true; btn.textContent = 'بنبعت…';
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
+      .then(function(r){
+        if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
+          btn.textContent = 'اتبعت ✓';
+          document.getElementById('ans').value = '';
+          document.getElementById('ans').placeholder = 'وصل ردك ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
+        } else { throw new Error('status ' + r.status); }
+      })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = old;
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+      });
+  });
+})();
+</script>
+</body>
+</html>
