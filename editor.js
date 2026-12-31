@@ -44,7 +44,7 @@
     if (!OFFER) { el.style.display='none'; return; }
     var left = (OFFER.total||0) - (OFFER.used||0);
     el.style.display='block';
-    el.textContent = OFFER.label + ' · فاضل ' + String(left).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}) + ' طلبات';
+    el.textContent = OFFER.label + ' · فاضل ' + String(left).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}) + ' طلبات مجانية';
   }
   var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'', pageCode:'' };
   var root = null;
@@ -413,12 +413,12 @@
     if (box) box.style.display = free ? 'none' : '';
     if (note) note.style.display = free ? 'none' : '';
     if (shot) shot.style.display = free ? 'none' : '';
-    if (head) head.textContent = free ? 'العرض — أول ٣ طلبات مجاني' : 'الدفع — اتصالات كاش';
+    if (head) head.textContent = free ? OFFER.label : 'الدفع — اتصالات كاش';
     var h3 = $('mhPayStep') && $('mhPayStep').querySelector('h3');
-    if (h3) h3.textContent = free ? 'العرض — أول ٣ طلبات مجاني' : 'الدفع — اتصالات كاش';
+    if (h3) h3.textContent = free ? OFFER.label : 'الدفع — اتصالات كاش';
     var ol = $('mhOffer');
     if (ol) {
-      if (free) { ol.style.display='block'; ol.textContent = OFFER.label + ' · فاضل ' + String((OFFER.total||0)-(OFFER.used||0)).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}) + ' طلبات'; }
+      if (free) { ol.style.display='block'; ol.textContent = OFFER.label + ' · فاضل ' + String((OFFER.total||0)-(OFFER.used||0)).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}) + ' طلبات مجانية'; }
       else { ol.style.display='none'; }
     }
     $('mhConfirm').textContent = free ? 'ابعت الطلب — مجاني' : 'أكدت التحويل — ابعت الطلب';
