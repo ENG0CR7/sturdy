@@ -6,7 +6,7 @@
     <p class="font-cairo text-sm text-stone-600 mb-5">اكتب الكود اللي وصلك</p>
     <input id="gcode" type="password" inputmode="numeric" maxlength="4" dir="ltr" autocomplete="off" spellcheck="false" placeholder="&#8226;&#8226;&#8226;&#8226;"
       class="w-full text-center text-2xl font-bold tracking-[0.5em] rounded-2xl border-2 border-gold/40 bg-white px-4 py-3 text-burgundy focus:outline-none focus:border-burgundy">
-    <button id="gopen" type="button" class="mt-4 w-full bg-gradient-to-r from-burgundy to-rose-deep text-white font-cairo font-bold text-base px-8 py-3.5 rounded-full shadow-lg active:scale-95 transition-all">افتح الرسالة</button>
+    <button id="gopen" type="button" class="mt-4 w-full bg-gradient-to-r from-burgundy to-rose-deep text-white font-cairo font-bold text-base px-8 py-3.5 rounded-full shadow-lg active:scale-95 transition-all">افتحي الرسالة</button>
     <p id="gerr" class="mt-3 font-cairo text-sm text-rose-deep min-h-[1.2em]"></p>
   </div>
 </div>
@@ -97,14 +97,14 @@ tailwind.config = { theme: { extend: {
             <div class="relative z-10 flex flex-col items-center">
                 <span class="font-cairo text-xs tracking-wider text-rose-deep/80 bg-rose-soft/60 px-4 py-1.5 rounded-full mb-5 font-semibold">رسالة من صاحب</span>
                 <h1 id="envelope-title" class="font-ruqaa text-4xl sm:text-5xl text-burgundy mb-3 leading-relaxed">إلى جني</h1>
-                <p class="font-amiri text-lg sm:text-xl text-stone-600 mb-8 max-w-xs leading-relaxed">كلام على قلبي من زمان ومحتاج أقوله... دوس على الختم وهتلاقي الرسالة</p>
-                <button id="open-letter-btn" type="button" aria-label="افتح الرسالة" class="wax-seal group relative w-28 h-28 rounded-full flex flex-col items-center justify-center text-cream border-4 border-gold/60 cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose-deep/30 transition-transform active:scale-95">
+                <p class="font-amiri text-lg sm:text-xl text-stone-600 mb-8 max-w-xs leading-relaxed">كلام على قلبي من زمان ومحتاج أقوله... دوسي على الختم وهتلاقي الرسالة</p>
+                <button id="open-letter-btn" type="button" aria-label="افتحي الرسالة" class="wax-seal group relative w-28 h-28 rounded-full flex flex-col items-center justify-center text-cream border-4 border-gold/60 cursor-pointer focus:outline-none focus:ring-4 focus:ring-rose-deep/30 transition-transform active:scale-95">
                     <svg class="w-8 h-8 text-gold-light group-hover:scale-110 transition-transform duration-300 mb-0.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 2.2l2.95 6.36 6.95.85-5.14 4.78 1.36 6.86L12 17.6l-6.12 3.45 1.36-6.86L2.1 9.41l6.95-.85z"></path>
                     </svg>
                     <span id="seal-name" class="font-ruqaa text-base text-gold-light leading-none">جني</span>
                 </button>
-                <button id="open-letter-text-btn" type="button" class="mt-6 font-cairo text-sm font-bold text-burgundy hover:text-rose-deep underline decoration-gold decoration-2 underline-offset-4 cursor-pointer p-2">افتح الرسالة</button>
+                <button id="open-letter-text-btn" type="button" class="mt-6 font-cairo text-sm font-bold text-burgundy hover:text-rose-deep underline decoration-gold decoration-2 underline-offset-4 cursor-pointer p-2">افتحي الرسالة</button>
             </div>
         </div>
     </div>
@@ -118,7 +118,7 @@ tailwind.config = { theme: { extend: {
                 <div class="corner-ornament bottom-3 left-3 border-b-2 border-l-2 rounded-bl-md"></div>
                 <header class="text-center mb-6 relative">
                     <div class="inline-flex flex-col items-center justify-center mb-2 px-4 py-1 rounded-full">
-                        <span id="header-note" class="font-cairo text-xs tracking-wider text-rose-deep/80 font-semibold mb-1.5">إلى صاحبي</span>
+                        <span id="header-note" class="font-cairo text-xs tracking-wider text-rose-deep/80 font-semibold mb-1.5">إلى صاحبتي</span>
                         <div class="inline-flex items-center justify-center gap-3 text-gold">
                             <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-gold to-transparent"></span>
                             <svg class="w-5 h-5 text-rose-deep" fill="currentColor" viewBox="0 0 24 24">
@@ -165,8 +165,8 @@ tailwind.config = { theme: { extend: {
                     <div class="text-center mb-5">
                         <span id="reply-badge" class="font-cairo text-xs tracking-wider text-rose-deep/80 bg-rose-soft/60 px-4 py-1.5 rounded-full font-semibold">✉️ ردّك يهمني</span>
                     </div>
-                    <p id="reply-prompt" class="text-center font-cairo text-sm text-stone-600 mb-3 leading-relaxed">خلصت قراية؟ اكتبلي أي حاجة في بالك</p>
-                    <textarea id="reply-text" rows="4" class="w-full rounded-2xl border-2 border-gold/40 bg-cream px-4 py-3 font-amiri text-lg text-stone-800 leading-relaxed focus:outline-none focus:border-burgundy transition-colors" placeholder="هنا اكتب ردك..."></textarea>
+                    <p id="reply-prompt" class="text-center font-cairo text-sm text-stone-600 mb-3 leading-relaxed">خلصتي قراية؟ اكتبيلي أي حاجة في بالك</p>
+                    <textarea id="reply-text" rows="4" class="w-full rounded-2xl border-2 border-gold/40 bg-cream px-4 py-3 font-amiri text-lg text-stone-800 leading-relaxed focus:outline-none focus:border-burgundy transition-colors" placeholder="هنا اكتبي ردك..."></textarea>
                     <div class="mt-4 flex justify-center">
                         <button id="send-reply-btn" type="button" class="flex items-center justify-center gap-2 bg-gradient-to-r from-burgundy to-rose-deep hover:from-rose-deep hover:to-burgundy text-white font-cairo font-bold text-base px-8 py-3.5 rounded-full shadow-lg shadow-burgundy/25 hover:shadow-xl transition-all duration-300 active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-wait">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -186,13 +186,13 @@ tailwind.config = { theme: { extend: {
     
 <script>
 /* ---- what the order fills (rewritten by tools/publish_page.py) ---- */
-var ORDER = {"name": "جني", "from": "يوسف", "message": "هنا نص الرسالة — بكلام يوسف", "ask": "إيه أحلى موقف بينا لسه فاكره؟", "date": "2024-01-01", "code": "4820", "phone": "", "price": "150 جنيه", "timeline": [], "voices": [], "poem": "هنا البيت", "poemSub": "وهنا السطر اللي تحته", "closing": "من يوسف."};
+var ORDER = {"name": "جني", "from": "يوسف", "message": "إحنا صحاب من زمان، ومش بنحكي لبعض حاجة بجد. ولا إنتي بتسمعيني، ولا أنا بقول، وكل واحد فينا شايل حاجته لوحده. بس عارفة إيه؟ مع كل ده إنتي أقرب واحدة ليا. وأقرب من أصحابي الولاد كمان.", "ask": "إيه أحلى موقف بينا لسه فاكره؟", "date": "2024-01-01", "code": "4820", "phone": "", "price": "150 جنيه", "timeline": [], "voices": [], "poem": "إنتي غالية على قلبي، ومش عارف أقولها بطريقة تانية. فيه ناس بنكلمهم كل يوم ومش حاسين بيهم، وناس مش بنتكلم معاهم كتير بس مكانهم ثابت. إنتي من التانية.", "poemSub": "صحبة مش محتاجة كلام كتير عشان تفضل صحبة. ولو الكلام قل، مش معناه إن الحاجة اتغيرت.", "closing": "من يوسف"};
 var CONF = {
   pageTitle:'رسالة من صاحب',
-  headerNote:'إلى صاحبي',
+  headerNote:'إلى صاحبتي',
   replyBadge:'✉️ ردّك يهمني',
-  replyPrompt:'خلصت قراية؟ اكتبلي أي حاجة في بالك',
-  replyPlaceholder:'هنا اكتب ردك...',
+  replyPrompt:'خلصتي قراية؟ اكتبيلي أي حاجة في بالك',
+  replyPlaceholder:'هنا اكتبي ردك...',
   replyButtonText:'إرسال الرد',
   speed: 42
 };
@@ -339,7 +339,7 @@ var REPLY_TO='https://flowform.to/'+['abokamalmostafa','555','@gmail','.com'].jo
 $('send-reply-btn').onclick=function(){
   var v=($('reply-text').value||'').trim();
   var st=$('reply-status'), btn=this, lbl=$('send-reply-text');
-  if(!v){ st.textContent='اكتب حاجة الأول'; $('reply-text').focus(); return }
+  if(!v){ st.textContent='اكتبي حاجة الأول'; $('reply-text').focus(); return }
   btn.disabled=true; lbl.textContent='بنبعت…'; st.textContent='';
   var fd=new URLSearchParams();
   fd.set('_subject','رد على صفحة '+CODE+' — رسالة من القلب');
