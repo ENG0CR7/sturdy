@@ -23,7 +23,8 @@
     'فانوس':['#06222b','#f2b544',"'Cairo', 'Segoe UI', sans-serif",true],
     'تذكرة':['#101a33','#c8402f',"'Tajawal', 'Segoe UI', sans-serif",true],
     'حكايتنا':['#0a0a0a','#ff5a76',"'Cairo', 'Segoe UI', sans-serif",true],
-    'رسالة من القلب':['#fffcf9','#7a1c36',"'Amiri', Georgia, serif",false]
+    'رسالة من القلب':['#fffcf9','#7a1c36',"'Amiri', Georgia, serif",false],
+    'ظرف بريدي':['#f7eedb','#b03a38',"'Amiri', Georgia, serif",false]
   };
   var DESIGNS = Object.keys(PALETTE);
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];

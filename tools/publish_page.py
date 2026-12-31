@@ -17,6 +17,7 @@ DESIGNS = {
     "مظروف": "mazrouf", "درج": "darg", "كاسيت": "kasit",
     "ستارة": "setara", "فانوس": "fanoos", "تذكرة": "tazkara",
     "حكايتنا": "hikayatna", "رسالة من القلب": "risala",
+    "ظرف بريدي": "barid",
 }
 # (what the customer pays, the list price it is discounted from)
 PRICES = {"hikayatna": (150, 200), "risala": (150, 200)}
