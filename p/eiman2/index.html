@@ -394,21 +394,6 @@
         </div>
       </section>
 
-      <section class="act" id="a2">
-        <p class="eyebrow">الفصل الأول</p>
-        <h2 class="actitle">المشاهد</h2>
-        <div class="setframe">
-          <div class="scenes" id="scenes">
-            <div class="wipe" id="wipe"></div>
-          </div>
-        </div>
-        <div class="scenenav">
-          <button class="arrow" id="prevScene" type="button" aria-label="المشهد اللي قبله">›</button>
-          <div class="sceneof">مشهد <bdi id="scn">1</bdi> من <bdi id="scnt">2</bdi></div>
-          <button class="arrow" id="nextScene" type="button" aria-label="المشهد اللي بعده">‹</button>
-        </div>
-        <p class="aside">كل صورة مشهد، والستارة بتقفل وتفتح بينهم</p>
-      </section>
 
       <section class="act" id="a3">
         <p class="eyebrow">الفصل الأول</p>
@@ -476,7 +461,7 @@
 
   <nav class="rail" id="rail">
     <button class="nav" id="back" type="button">السابق</button>
-    <div class="stops" id="stops"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stops" id="stops"><i></i><i></i><i></i><i></i><i></i></div>
     <button class="nav" id="fwd" type="button">التالي</button>
   </nav>
 </div>
@@ -526,16 +511,12 @@
   }
 
   /* ---------- acts ---------- */
-  var IDS=['a1','a2','a3','a4','a5','a6'];
-  var NAMES=['الافتتاحية','المشاهد','الليلة رقم','الأوركسترا','الجمهور','تصفيق'];
-  var HAS_SCENES = document.querySelectorAll('#scenes img').length > 0;
-  var SKIP = HAS_SCENES ? -1 : 1;
-  if(!HAS_SCENES){ var _a2=document.getElementById('a2'); if(_a2) _a2.style.display='none'; }
-  var ORD=['الافتتاحية','الفصل الأول','الفصل الأول','الفصل الثاني','الفصل الثالث','الفصل الرابع'];
+  var IDS=['a1','a3','a4','a5','a6'];
+  var NAMES=['الافتتاحية','الليلة رقم','الأوركسترا','الجمهور','تصفيق'];
+  var ORD=['الافتتاحية','الفصل الأول','الفصل الثاني','الفصل الثالث','الفصل الرابع'];
   var cur=0, moving=false;
 
   function setAct(i){
-    if(IDS[i]==='a2' && typeof showScene==='function') setTimeout(function(){ showScene(scn); }, 60);
     if(i===0) setTimeout(typeLetter, 60);
     for(var k=0;k<IDS.length;k++) document.getElementById(IDS[k]).classList.toggle('on', k===i);
     for(var s=0;s<stops.length;s++) stops[s].className = s===i?'on':'';
@@ -548,7 +529,6 @@
   }
 
   function goto(i){
-    if(i===SKIP) i += (i>cur ? 1 : -1);
     if(moving || i<0 || i>=IDS.length || i===cur) return;
     moving=true;
     wrap.classList.remove('open');
@@ -580,12 +560,9 @@
 
   (function(){
     var ol=document.getElementById('prog');
-    var shown=0;
     NAMES.forEach(function(nm,idx){
-      if(idx===SKIP) return;
-      shown++;
       var li=document.createElement('li');
-      li.innerHTML='<span class="no">'+shown+'</span><span class="nm">'+nm+'</span><span class="ar">›</span>';
+      li.innerHTML='<span class="no">'+(idx+1)+'</span><span class="nm">'+nm+'</span><span class="ar">›</span>';
       li.addEventListener('click',function(){ goto(idx); });
       ol.appendChild(li);
     });
@@ -594,7 +571,6 @@
   document.getElementById('fwd').addEventListener('click',function(){ goto(cur+1); });
   document.getElementById('back').addEventListener('click',function(){ goto(cur-1); });
   for(var i=0;i<stops.length;i++){
-    if(i===SKIP){ stops[i].style.display='none'; continue; }
     (function(k){ stops[k].style.cursor='pointer'; stops[k].addEventListener('click',function(){ goto(k); }); })(i);
   }
 
@@ -674,28 +650,6 @@
     frame();
   }
 
-  /* ---------- scenes ---------- */
-  var scenesEl=document.getElementById('scenes');
-  var imgs=[].slice.call(scenesEl.querySelectorAll('img'));
-  var scn=0, wipe=document.getElementById('wipe');
-  function showScene(i){
-    if(!imgs.length) return;
-    scn=(i+imgs.length)%imgs.length;
-    wipe.classList.remove('run');
-    void wipe.offsetWidth;
-    wipe.classList.add('run');
-    setTimeout(function(){
-      for(var k=0;k<imgs.length;k++) imgs[k].className = k===scn?'on':'';
-      document.getElementById('scn').textContent=scn+1;
-      document.getElementById('scnt').textContent=imgs.length;
-      var one=imgs.length<2;
-      document.getElementById('prevScene').disabled=one;
-      document.getElementById('nextScene').disabled=one;
-    },190);
-  }
-  document.getElementById('nextScene').addEventListener('click',function(){ showScene(scn+1); });
-  document.getElementById('prevScene').addEventListener('click',function(){ showScene(scn-1); });
-  if(imgs.length) showScene(0);
 
   /* ---------- orchestra ---------- */
   var au=document.getElementById('au'), pit=document.getElementById('pit'), cue=document.getElementById('cue');
