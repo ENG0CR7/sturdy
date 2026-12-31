@@ -75,7 +75,7 @@
   +     '<h3>الدفع — اتصالات كاش</h3>'
   +     '<div class="pay"><div class="head"><b>الدفع — اتصالات كاش</b><span class="amt" id="mhAmt"></span></div>'
   +       '<div class="num"><span>01159691190</span><button class="copy" type="button" id="mhCopyNum">انسخ الرقم</button></div>'
-  +       '<div class="num"><span id="mhCode"></span><button class="copy" type="button" id="mhCopyCode">انسخ الكود</button></div>'
+  +       '<div class="num"><span id="mhPayCode"></span><button class="copy" type="button" id="mhCopyCode">انسخ الكود</button></div>'
   +       '<div class="imp">مهم: اكتب كود الطلب في خانة الملاحظات في التحويل</div></div>'
   +     '<p class="note" style="margin:12px 0 8px">ارفع صورة التحويل (اختياري) — بتتشال لوحدها بعد ٢٤ ساعة.</p>'
   +     '<input type="file" class="file" id="mhShot" accept="image/*">'
@@ -378,7 +378,7 @@
     sparkle(this);
     if (!st.code) st.code = makeCode();
     $('mhAmt').textContent = 'المبلغ: ' + amount();
-    $('mhCode').textContent = st.code;
+    $('mhPayCode').textContent = st.code;
     $('mhSheet').classList.add('on');
     $('mhPayStep').style.display = 'block';
     $('mhDone').classList.remove('on');
