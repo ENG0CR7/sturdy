@@ -172,6 +172,7 @@
       card.appendChild(actions);
       logBox.appendChild(card); scrollDown();
 
+      field.value = ''; field.style.height = '';
       field.disabled = true; sendBtn.disabled = true; field.placeholder = 'اضغط «ابعت الطلب»';
 
       go.addEventListener('click', function () {
@@ -237,6 +238,7 @@
       await bot('فريق ENG. MOHAREB هيرد عليك على ' + answers.contact + ' في أقرب وقت. لو حابب تضيف حاجة، ابعتها في نفس المحادثة.');
       var note = el('div', 'oc-note', 'شكراً لثقتك 💛');
       logBox.appendChild(note); scrollDown();
+      field.value = ''; field.style.height = '';
       field.disabled = true; sendBtn.disabled = true; field.placeholder = 'تم إرسال طلبك';
       setStep(5);
     } else {
@@ -254,7 +256,7 @@
         else { copy.textContent = 'مش متاح'; }
       });
       chipsBox.innerHTML = ''; chipsBox.appendChild(copy);
-      field.disabled = true; sendBtn.disabled = true;
+      field.value = ''; field.disabled = true; sendBtn.disabled = true;
     }
   }
 
