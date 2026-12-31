@@ -71,7 +71,7 @@ Repo: `ENG0CR7/sturdy`, branch `main`, GitHub Pages. Local checkout lives at `/w
    `/home/sandbox/.vault/github-token-sturdy-and-sara-b226b0/password` **in the workspace box**
    (that is where `push_site.py` reads it). Delete the file after the push.
 
-5. **Wait for the Pages build**, 40–60 seconds. Before screenshotting anything, confirm the
+5. **Wait for the Pages build**, 45–90 seconds. Before screenshotting anything, confirm the
    live HTML actually contains the new page's marker:
 
    ```bash
@@ -214,7 +214,7 @@ Nothing in this pipeline pushes `index.html` at the repo root. Do not "fix" it.
   deliberate. The owner's own number must never appear on any page; the reply number always
   belongs to the sender, never to him.
 - **Prices.** One offer only: ١٥٠ جنيه. No tiers, no أساسي/مميز wording anywhere.
-- **Pages build lag.** 40–60 s, see §1 step 5.
+- **Pages build lag.** 45–90 s; a 60 s sleep has been too short, see §1 step 5.
 
 ---
 
