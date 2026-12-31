@@ -61,7 +61,7 @@
   +     '<p class="msg ed" id="mhMsg" contenteditable="true" spellcheck="false" data-ph="اضغط هنا واكتب رسالتك…"></p>'
   +     '<div class="ask" id="mhAskWrap">'
   +       '<div class="asklbl">سؤالك — والرد بيوصلك</div>'
-  +       '<p class="ask ed" id="mhAsk" contenteditable="true" spellcheck="false" data-ph="اكتب سؤال تحب تسمع الرد عليه…"></p>'
+  +       '<p class="askq ed" id="mhAsk" contenteditable="true" spellcheck="false" data-ph="اكتب سؤال تحب تسمع الرد عليه…"></p>'
   +       '<div class="askreply"><span id="mhAskTo">الرد بيتبعتلك</span><span class="askbtn">ابعت الرد</span></div>'
   +     '</div>'
   +     '<div id="mhCounter"></div>'
