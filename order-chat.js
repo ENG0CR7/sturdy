@@ -331,13 +331,9 @@
       var v = field.value;
       if (!pending) return;
       if (pending.kind === 'choice') return;
-      if (pending.opts.multiline) {
-        if (v.trim().length === 0) return;
-        answer(v.trim());
-      } else {
-        if (v.trim().length === 0) return;
-        answer(v.trim());
-      }
+      if (v.trim().length === 0) return;
+      field.value = ''; field.style.height = '';
+      answer(v.trim());
     });
 
     field.addEventListener('input', function () {
