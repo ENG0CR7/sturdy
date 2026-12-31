@@ -2,168 +2,339 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d120c">
 <meta name="robots" content="noindex">
 <title>درج — ENG. MOHAREB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--wood:#2b1a12;--wood2:#3d2418;--brass:#c9a227;--brass-lite:#e6c96a;--cream:#f7efe2;--ink:#2a1c12;--dim:#c9b9a4}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%}
-  body{background:#1d120c;background-image:radial-gradient(circle at 50% -10%, #4a2c1c 0%, transparent 60%);
-    color:var(--cream);font-family:'Tajawal',sans-serif;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;
-    padding:20px 16px 40px}
-  .cabinet{width:100%;max-width:430px}
-  .brand{font-family:'Reem Kufi',sans-serif;font-size:.6rem;letter-spacing:5px;color:var(--brass-lite);text-align:center;margin-bottom:14px}
-  /* ---- gate: a brass keypad on the drawer face ---- */
-  .gate{background:linear-gradient(180deg,#3a2317,#2a1810);border:1px solid rgba(201,162,39,.45);border-radius:14px;
-    padding:20px 16px;box-shadow:inset 0 1px 0 rgba(255,220,150,.18), 0 18px 40px rgba(0,0,0,.45)}
-  .gate.gone{display:none}
-  .gate.shake{animation:shk .42s}
-  @keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-  .plate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-  .plate b{font-size:1rem;color:var(--brass-lite);font-weight:700}
-  .handle{width:86px;height:10px;border-radius:6px;background:linear-gradient(180deg,var(--brass-lite),#8c6f14);
-    box-shadow:0 2px 0 rgba(0,0,0,.4)}
-  .dots{display:flex;gap:10px;direction:ltr;margin:6px 0 14px}
-  .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(201,162,39,.6)}
-  .dots i.on{background:var(--brass-lite)}
-  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
-  .key{border:1px solid rgba(201,162,39,.5);border-radius:9px;padding:13px 0;font-family:'Tajawal';font-size:1.05rem;
-    background:linear-gradient(180deg,#4a2e1d,#33200f);color:var(--brass-lite);cursor:pointer;box-shadow:0 3px 0 #1b1009}
-  .key:active{transform:translateY(3px);box-shadow:none}
-  .key.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--dim)}
-  .err{min-height:18px;font-size:.76rem;color:#e2766c;margin-top:10px}
-  /* ---- drawer ---- */
-  .drawer-wrap{position:relative;overflow:hidden;border-radius:14px;opacity:0;pointer-events:none}
-  .drawer-wrap.live{opacity:1;pointer-events:auto}
-  .drawer{background:linear-gradient(180deg,#432a1a,#2d1a10);border:1px solid rgba(201,162,39,.35);border-radius:14px;
-    padding:18px 14px 20px;transform:translateY(-102%);transition:transform .95s cubic-bezier(.22,.9,.16,1);
-    box-shadow:0 30px 60px rgba(0,0,0,.5)}
-  .drawer.open{transform:none}
-  .drawer .handle{width:120px;margin:0 auto 16px}
-  .sheet{background:var(--cream);color:var(--ink);border-radius:12px;padding:18px 14px;text-align:center;
-    box-shadow:0 10px 24px rgba(0,0,0,.35)}
-  .sheet .to{font-size:1.4rem;margin:0 0 10px}
-  .sheet .to em{font-style:normal;color:#8a6a12}
-  .sheet .msg{font-size:.98rem;line-height:2.05;margin:0 0 14px;white-space:pre-wrap}
-  .brassline{height:2px;background:linear-gradient(90deg,transparent,var(--brass),transparent);margin:14px 0}
-  .count{display:flex;flex-direction:column;align-items:center;gap:2px}
-  .count b{font-size:2.1rem;color:#8a6a12;line-height:1}
-  .count span{font-size:.76rem;color:#6a5747}
-  .count i{font-style:normal;font-size:.64rem;color:#6a5747}
-  .song{display:flex;flex-wrap:wrap;align-items:center;gap:8px;text-align:right;margin-top:4px}
-  .song .ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-    background:#2a1810;color:var(--brass-lite);flex:0 0 auto}
-  .song .meta{display:flex;flex-direction:column;flex:1 1 auto}
-  .song .meta b{font-size:.8rem;color:#2a1c12}
-  .song .meta small{font-size:.64rem;color:#6a5747}
-  .song audio{width:100%;margin-top:6px}
-  .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
-  .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-  .ask{margin-top:14px;border:1px dashed rgba(138,106,18,.5);border-radius:10px;padding:11px;text-align:right;background:#fffdf6}
-  .ask b{display:block;font-size:.88rem;color:#8a6a12;margin-bottom:7px}
-  .ask textarea{width:100%;min-height:62px;border-radius:8px;border:1px solid rgba(138,106,18,.35);padding:8px;font-family:inherit;font-size:.88rem;resize:vertical}
-  .ask button{margin-top:7px;width:100%;border:0;border-radius:8px;padding:10px;font-family:inherit;font-weight:700;background:#8a6a12;color:#fff8e6;cursor:pointer}
-  .ask small{display:block;margin-top:6px;font-size:.6rem;color:#6a5747}
-  .dbox{margin-top:12px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#432a1a,#2d1a10);border:1px solid rgba(201,162,39,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
-  .dbox .front{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
-  .dbox .front .handle{width:70px;height:8px;margin:0;flex:0 0 auto}
-  .dbox .front b{font-family:'Tajawal',sans-serif;font-size:.86rem;color:var(--brass-lite);flex:1 1 auto;text-align:right}
-  .dbox .front .chev{color:var(--brass);font-size:.8rem;transition:transform .3s}
-  .dbox.open .front .chev{transform:rotate(180deg)}
-  .dbox .inner{max-height:0;overflow:hidden;transition:max-height .55s ease;background:var(--cream);color:var(--ink)}
-  .dbox.open .inner{max-height:1100px}
-  .dbox .pad2{padding:14px;text-align:center}
-  .foot{margin-top:12px;font-size:.58rem;letter-spacing:3px;color:rgba(201,185,164,.6);text-align:center}
-  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+:root{
+  --wood:#2a1911;--wood2:#3b2317;--wood3:#4a2d1d;--brass:#c9a227;--brass-l:#e8ce78;
+  --cream:#f7efe2;--ink:#2a1c12;--dim:#c2b09a;--felt:#2c3a30;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:#150d09;background-image:radial-gradient(circle at 50% -6%,#4a2c1c 0%,transparent 58%);
+  color:var(--cream);font-family:'Tajawal',Tahoma,sans-serif;min-height:100dvh;
+  display:flex;justify-content:center;padding:16px 13px 28px;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+.room{width:100%;max-width:420px}
+.brand{font-family:'Reem Kufi',sans-serif;font-size:9px;letter-spacing:5px;color:var(--brass-l);
+  text-align:center;margin-bottom:11px;opacity:.85}
+
+/* ---------- the cabinet ---------- */
+.cab{
+  position:relative;border-radius:12px;padding:12px 11px 14px;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 9px),
+    linear-gradient(180deg,#4a2c1c,#33200f 55%,#2a1911);
+  border:1px solid rgba(201,162,39,.32);
+  box-shadow:inset 0 1px 0 rgba(255,225,160,.14),0 26px 60px rgba(0,0,0,.6);
+}
+.cab::before,.cab::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--brass-l),#7d6110);top:9px;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.cab::before{right:9px}.cab::after{left:9px}
+.cabtop{display:flex;align-items:center;justify-content:center;gap:9px;padding:2px 0 11px}
+.cabtop .name{font-family:'Reem Kufi',sans-serif;font-size:13px;letter-spacing:3px;color:var(--brass-l)}
+.cabtop .plate2{font:700 8px 'Tajawal';letter-spacing:2px;color:#a08a63;border:1px solid rgba(201,162,39,.3);
+  border-radius:20px;padding:3px 9px}
+
+/* ---------- the lock panel ---------- */
+.lock{padding:2px 4px 12px;overflow:hidden;max-height:340px;
+  transition:max-height .45s ease,opacity .35s ease,padding .45s ease}
+.lock.off{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
+.lockrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.lockrow b{font:700 11px 'Tajawal';color:var(--brass-l);letter-spacing:.5px}
+.keyhole{width:20px;height:26px;border-radius:4px;position:relative;flex:0 0 auto;
+  background:linear-gradient(180deg,#9a7a18,#5b460c);border:1px solid rgba(0,0,0,.55);
+  box-shadow:inset 0 1px 0 rgba(255,225,150,.4)}
+.keyhole::before{content:"";position:absolute;left:50%;top:5px;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#0b0603}
+.keyhole::after{content:"";position:absolute;left:50%;top:11px;transform:translateX(-50%);width:4px;height:9px;background:#0b0603;border-radius:0 0 2px 2px}
+.wheels{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;direction:ltr}
+.wheel{background:linear-gradient(180deg,#1b1009,#2b1a0e);border:1px solid rgba(201,162,39,.45);border-radius:9px;
+  padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:2px;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.7)}
+.wheel button{border:0;background:transparent;color:var(--brass);font-size:11px;line-height:1;
+  padding:5px 12px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.wheel button:active{color:#fff2c4}
+.wheel b{font:700 22px/1 'Tajawal';color:var(--brass-l);background:#120b06;border-radius:4px;
+  width:100%;text-align:center;padding:3px 0;text-shadow:0 0 8px rgba(232,206,120,.45)}
+.unlock{width:100%;margin-top:11px;border:0;border-radius:8px;padding:12px;cursor:pointer;
+  font:700 13px 'Tajawal';color:#2a1c08;background:linear-gradient(180deg,var(--brass-l),#a8861c);
+  box-shadow:0 3px 0 #6d5410,0 8px 16px rgba(0,0,0,.35)}
+.unlock:active{transform:translateY(2px);box-shadow:0 1px 0 #6d5410}
+.err{min-height:16px;font:600 10.5px 'Tajawal';color:#e88a7a;text-align:center;margin:7px 0 0}
+.shake{animation:shk .4s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shk{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+
+/* ---------- the drawers ---------- */
+.drawers{display:flex;flex-direction:column;gap:6px}
+.dr{border-radius:7px;background:linear-gradient(180deg,#241509,#1a0f07);border:1px solid rgba(0,0,0,.55);
+  overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,225,160,.07);
+  transition:box-shadow .35s ease,border-color .35s ease}
+.dr.open{box-shadow:0 16px 30px rgba(0,0,0,.55);border-color:rgba(201,162,39,.42)}
+.dr .front{display:flex;align-items:center;gap:10px;width:100%;border:0;cursor:pointer;padding:15px 12px;
+  background:linear-gradient(180deg,#563320,#3f2412 62%,#311c0d);
+  border-top:1px solid rgba(255,220,160,.14);border-bottom:1px solid rgba(0,0,0,.65);
+  text-align:right;transition:box-shadow .35s ease}
+.dr.open .front{box-shadow:inset 0 -4px 10px rgba(0,0,0,.55)}
+.dr .front .plate{font:700 9px 'Tajawal';letter-spacing:2px;color:var(--brass-l);border:1px solid rgba(201,162,39,.45);
+  border-radius:4px;padding:4px 9px;background:rgba(0,0,0,.3);flex:0 0 auto}
+.dr .front .nm{flex:1 1 auto;min-width:0;font:700 13.5px 'Tajawal';color:#f0e3c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr .front .hnd{width:54px;height:9px;border-radius:5px;flex:0 0 auto;
+  background:linear-gradient(180deg,#f3dc9a,var(--brass-l) 40%,#8c6f14);
+  box-shadow:0 2px 3px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.35)}
+.dr .front .ch{font-style:normal;font-size:9px;color:var(--brass);flex:0 0 auto;transition:transform .35s}
+.dr.open .front .ch{transform:rotate(180deg)}
+.dr.locked .front{opacity:.5;cursor:default}
+.dr .inner{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.3,.9,.2,1);
+  background:linear-gradient(180deg,#0f0905,#241309);box-shadow:inset 0 14px 18px -14px #000}
+.dr.open .inner{max-height:1300px}
+.dr .tray{padding:12px 11px 14px;opacity:0;transform:translateY(-7px);
+  transition:opacity .4s ease .1s,transform .45s ease .1s}
+.dr.open .tray{opacity:1;transform:none}
+
+/* paper inside a drawer */
+.paper{background:var(--cream);color:var(--ink);border-radius:6px;padding:17px 14px;text-align:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);border-top:3px solid rgba(201,162,39,.5)}
+.paper .to{font:700 25px/1.5 'Tajawal';margin:0 0 6px}
+.paper .to em{font-style:normal;color:#8a6a12;border-bottom:2px solid rgba(138,106,18,.3)}
+.paper .msg{font:400 15px/2 'Tajawal';margin:0;white-space:pre-wrap;color:#2f2115}
+.paper .sig{margin-top:12px;font:600 9px 'Tajawal';letter-spacing:3px;color:#a89170}
+
+/* prints lying in the felt */
+.prints{background:
+    radial-gradient(circle at 50% 0,rgba(0,0,0,.5),transparent 60%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 2px,transparent 2px 5px),
+    var(--felt);
+  border-radius:6px;padding:11px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prints img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#fffdf6;padding:5px;
+  box-shadow:0 6px 14px rgba(0,0,0,.55);transform:rotate(-1.5deg);border:1px solid rgba(0,0,0,.35)}
+.prints img:nth-child(2n){transform:rotate(1.8deg)}
+.cap{font:600 9px 'Tajawal';letter-spacing:2px;color:#a08a63;text-align:center;margin:0 0 8px}
+
+/* mechanical day counter */
+.odo{display:flex;justify-content:center;gap:3px;direction:ltr;padding:2px 0}
+.cell{width:27px;height:41px;overflow:hidden;position:relative;border-radius:4px;
+  background:linear-gradient(180deg,#0b0603,#1d1108);border:1px solid rgba(201,162,39,.35);
+  box-shadow:inset 0 3px 8px rgba(0,0,0,.85)}
+.cell .strip{position:absolute;left:0;right:0;top:0;transition:transform .7s cubic-bezier(.3,.9,.2,1)}
+.cell .strip span{display:block;height:41px;line-height:41px;text-align:center;
+  font:700 23px 'Tajawal';color:var(--brass-l);text-shadow:0 0 10px rgba(232,206,120,.4)}
+.cell.dim .strip span{color:rgba(232,206,120,.28);text-shadow:none}
+.odolbl{text-align:center;font:600 9.5px 'Tajawal';letter-spacing:2px;color:#a08a63;margin:7px 0 0}
+
+/* song */
+.song{display:flex;align-items:center;gap:10px;margin-top:11px;padding:10px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(201,162,39,.3);border-radius:7px}
+.song button{width:40px;height:40px;border-radius:50%;flex:0 0 auto;cursor:pointer;border:1px solid rgba(201,162,39,.6);
+  background:radial-gradient(circle at 35% 30%,#4a2d1d,#150d08);color:var(--brass-l);font-size:13px;display:grid;place-items:center}
+.song button.on{background:radial-gradient(circle at 35% 30%,var(--brass-l),#8c6f14);color:#2a1c08}
+.sm{flex:1 1 auto;min-width:0;text-align:right}
+.sm b{display:block;font:700 11px 'Tajawal';color:#ecdfc7}
+.sm small{display:block;font:600 9.5px 'Tajawal';color:#a08a63;direction:ltr;text-align:right;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* question inside the last drawer */
+.ask{background:var(--cream);color:var(--ink);border-radius:6px;padding:14px;border-top:3px solid rgba(201,162,39,.5);
+  box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.ask h4{margin:0 0 7px;font:700 9px 'Tajawal';letter-spacing:3px;color:#a89170}
+.ask .q{font:700 13px/1.75 'Tajawal';margin:0 0 9px;color:#2f2115}
+.ask textarea{width:100%;min-height:72px;border:1px solid rgba(138,106,18,.35);border-radius:5px;padding:9px;
+  font:400 13px/1.7 'Tajawal';color:#2f2115;background:#fffdf6;resize:vertical;outline:none}
+.ask textarea:focus{border-color:#8a6a12}
+.ask button{margin-top:8px;width:100%;border:0;border-radius:5px;padding:12px;cursor:pointer;
+  font:700 13px 'Tajawal';color:#2a1c08;background:linear-gradient(180deg,var(--brass-l),#a8861c);
+  box-shadow:0 3px 0 #6d5410}
+.ask button:active{transform:translateY(2px);box-shadow:none}
+.ask .note{display:block;margin-top:7px;font:600 9px 'Tajawal';color:#a89170;text-align:center}
+.cabfoot{text-align:center;font:600 8px 'Tajawal';letter-spacing:3px;color:#8a7452;padding-top:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="cabinet">
+<div class="room">
   <div class="brand">ENG. MOHAREB</div>
-  <div class="gate" id="gate">
-    <div class="plate"><b>درج مقفول</b><span class="handle"></span></div>
-    <p style="margin:0 0 8px;font-size:.82rem;color:var(--dim)">اكتب الكود اللي وصلك عشان الدرج يتفتح</p>
-    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-    <div class="pad" id="pad"></div>
-    <div class="err" id="err"></div>
-  </div>
-  <div class="drawer-wrap" id="wrap">
-    <div class="drawer" id="drawer">
-      <div class="handle"></div>
-      <div class="sheet">
-        <p class="to">إلى <em>سارة</em></p>
-        <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
-        <div class="brassline"></div>
-        <p class="hintd" style="font-size:.62rem;color:#6a5747;margin:0">تحت الدرج ده تلات أدراج — اسحب كل واحد من مقبضه</p>
-      </div>
+  <div class="cab">
+    <div class="cabtop">
+      <span class="plate2">خزانة</span><span class="name">درج</span><span class="plate2">٤ أدراج</span>
     </div>
-  </div>
 
-    <div class="dbox" id="dbox1">
-      <div class="front"><span class="handle"></span><b>درج الصور</b><span class="chev">▾</span></div>
-      <div class="inner"><div class="pad2">
-        <div class="photos"><img src="assets/p1.png" alt=""><img src="assets/p2.png" alt=""></div>
-      </div></div>
-    </div>
-    <div class="dbox" id="dbox2">
-      <div class="front"><span class="handle"></span><b>درج العداد</b><span class="chev">▾</span></div>
-      <div class="inner"><div class="pad2">
-        <div class="count"><b id="days">0</b><span>يوم مع بعض</span><i id="live"></i></div>
-        <div class="brassline"></div>
-        <div class="song"><span class="ico">♪</span><div class="meta"><b>أغنية الصفحة</b><small>song.mp3</small></div>
-          <audio controls preload="metadata" src="assets/song.mp3"></audio></div>
-      </div></div>
-    </div>
-    <div class="dbox" id="dbox3">
-      <div class="front"><span class="handle"></span><b>درج سؤالك</b><span class="chev">▾</span></div>
-      <div class="inner"><div class="pad2">
-                <div class="ask"><b>إيه أحلى حاجة حصلت ليك السنة دي؟</b>
-          <textarea id="ans" placeholder="اكتب ردك هنا…"></textarea>
-          <button id="ansBtn" type="button">ابعت الرد</button>
-          <small>الرد بيوصل لصاحب الصفحة</small></div>
-        <div class="foot">ENG. MOHAREB</div>
+    <section class="lock" id="lock">
+      <div class="lockrow"><b>قفل بأربع بكرات — ركّب الكود</b><span class="keyhole" aria-hidden="true"></span></div>
+      <div class="wheels" id="wheels"></div>
+      <button class="unlock" id="go" type="button">افتح القفل</button>
+      <p class="err" id="err"></p>
+    </section>
 
-      </div></div>
+    <div class="drawers" id="drawers">
+      <article class="dr locked" id="dr1">
+        <button class="front" type="button" data-dr="dr1">
+          <span class="plate">١</span><span class="nm">الرسالة</span><span class="hnd"></span><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="inner"><div><div class="tray">
+          <div class="paper">
+            <p class="to">إلى <em class="who">اسمها</em></p>
+            <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
+            <div class="sig">ENG. MOHAREB</div>
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="dr locked" id="dr2">
+        <button class="front" type="button" data-dr="dr2">
+          <span class="plate">٢</span><span class="nm">الصور</span><span class="hnd"></span><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="inner"><div><div class="tray">
+          <p class="cap">صور مطبوعة في الدرج</p>
+          <div class="prints">
+            <img src="assets/p1.png" alt="">
+            <img src="assets/p2.png" alt="">
+          </div>
+        </div></div></div>
+      </article>
+
+      <article class="dr locked" id="dr3">
+        <button class="front" type="button" data-dr="dr3">
+          <span class="plate">٣</span><span class="nm">العدّ والأغنية</span><span class="hnd"></span><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="inner"><div><div class="tray">
+          <div class="odo" id="odo"></div>
+          <p class="odolbl" id="odolbl">يوم مع بعض</p>
+          <div class="song">
+            <button id="pb" type="button" aria-label="شغّل الأغنية">▶</button>
+            <div class="sm"><b>أغنية الدرج</b><small>song.mp3</small></div>
+          </div>
+          <audio id="au" preload="metadata" src="assets/song.mp3" loop></audio>
+        </div></div></div>
+      </article>
+
+      <article class="dr locked" id="dr4">
+        <button class="front" type="button" data-dr="dr4">
+          <span class="plate">٤</span><span class="nm">سؤالك</span><span class="hnd"></span><i class="ch" aria-hidden="true">▾</i>
+        </button>
+        <div class="inner"><div><div class="tray">
+          <div class="ask">
+            <h4>ورقة في آخر درج</h4>
+            <p class="q">إيه أحلى حاجة حصلت ليك السنة دي؟</p>
+            <textarea id="ans" rows="3" placeholder="اكتب ردك هنا…"></textarea>
+            <button id="ansBtn" type="button">ابعت الرد</button>
+            <small class="note" id="note">الرد بيوصل لصاحب الصفحة</small>
+          </div>
+        </div></div></div>
+      </article>
     </div>
+    <div class="cabfoot">ENG. MOHAREB</div>
+  </div>
 </div>
 <script>
 (function(){
-  var CODE='4729', START='2023-05-14', entered='';
-  var META={"design":"درج","to":"سارة","from":"","phone":""};
-  var gate=document.getElementById('gate'), dots=document.getElementById('dots').children, err=document.getElementById('err');
-  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
-    var b=document.createElement('button'); b.type='button'; b.className='key'+(k===''?' ghost':''); b.textContent=k;
-    if(k==='') b.disabled=true;
-    b.addEventListener('click',function(){
-      if(k==='⌫'){entered=entered.slice(0,-1);paint();return;}
-      if(entered.length>=4) return; entered+=k; paint(); if(entered.length===4) setTimeout(check,180);
-    });
-    document.getElementById('pad').appendChild(b);
+  'use strict';
+  var CODE = '4729';
+  var START = '2023-05-14';
+  var META={"design":"درج","to":"اسمها","from":"","phone":""};
+  var dig = [0,0,0,0];
+  var wheels = document.getElementById('wheels');
+  var err = document.getElementById('err');
+  var lock = document.getElementById('lock');
+
+  dig.forEach(function(v, i){
+    var w = document.createElement('div');
+    w.className = 'wheel';
+    w.innerHTML = '<button type="button" aria-label="زيادة">▲</button><b>0</b><button type="button" aria-label="نقص">▼</button>';
+    var num = w.querySelector('b');
+    w.querySelectorAll('button')[0].addEventListener('click', function(){ dig[i] = (dig[i] + 1) % 10; num.textContent = dig[i]; err.textContent = ''; });
+    w.querySelectorAll('button')[1].addEventListener('click', function(){ dig[i] = (dig[i] + 9) % 10; num.textContent = dig[i]; err.textContent = ''; });
+    wheels.appendChild(w);
   });
-  function paint(){for(var i=0;i<dots.length;i++)dots[i].className=i<entered.length?'on':'';}
-  function check(){
-    if(entered===CODE){ gate.classList.add('gone'); var w=document.getElementById('wrap'); w.classList.add('live');
-      setTimeout(function(){document.getElementById('drawer').classList.add('open');},60); tick(); return; }
-    err.textContent='الكود مش صح، جرّب تاني'; gate.classList.add('shake');
-    setTimeout(function(){gate.classList.remove('shake');},460); entered=''; paint();
+
+  function unlock(){
+    lock.classList.add('off');
+    setTimeout(function(){ lock.style.display = 'none'; }, 420);
+    Array.prototype.forEach.call(document.querySelectorAll('.dr'), function(d){ d.classList.remove('locked'); });
+    openDrawer(document.getElementById('dr1'));
+  }
+
+  document.getElementById('go').addEventListener('click', function(){
+    if (dig.join('') === CODE) { unlock(); return; }
+    err.textContent = 'الكود مش صح — لف البكرات وجرّب تاني';
+    document.getElementById('wheels').classList.add('shake');
+    setTimeout(function(){ document.getElementById('wheels').classList.remove('shake'); }, 420);
+  });
+
+  function setOpen(dr, on){
+    var inner = dr.querySelector('.inner');
+    if (on) {
+      dr.classList.add('open');
+      inner.style.maxHeight = inner.scrollHeight + 'px';
+      setTimeout(function(){ if (dr.classList.contains('open')) inner.style.maxHeight = 'none'; }, 700);
+    } else {
+      inner.style.maxHeight = inner.scrollHeight + 'px';
+      requestAnimationFrame(function(){ dr.classList.remove('open'); inner.style.maxHeight = '0px'; });
+    }
+  }
+  function openDrawer(dr){
+    if (!dr || dr.classList.contains('locked')) return;
+    setOpen(dr, true);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.dr .front'), function(f){
+    f.addEventListener('click', function(){
+      var dr = document.getElementById(f.getAttribute('data-dr'));
+      if (!dr || dr.classList.contains('locked')) return;
+      setOpen(dr, !dr.classList.contains('open'));
+    });
+  });
+
+  /* ---- mechanical day counter ---- */
+  var odo = document.getElementById('odo'), cells = [];
+  for (var i = 0; i < 5; i++) {
+    var c = document.createElement('div');
+    c.className = 'cell';
+    var st = document.createElement('div');
+    st.className = 'strip';
+    for (var d = 0; d < 10; d++) { var s = document.createElement('span'); s.textContent = d; st.appendChild(s); }
+    c.appendChild(st); odo.appendChild(c); cells.push(c);
+  }
+  function setOdo(n){
+    var str = String(n);
+    while (str.length < 5) str = '0' + str;
+    str = str.slice(-5);
+    var firstNonZero = 0;
+    while (firstNonZero < 4 && str.charAt(firstNonZero) === '0') firstNonZero++;
+    for (var k = 0; k < 5; k++) {
+      cells[k].querySelector('.strip').style.transform = 'translateY(-' + (+str.charAt(k) * 41) + 'px)';
+      cells[k].classList.toggle('dim', k < firstNonZero);
+    }
   }
   function tick(){
-    var ms=Date.now()-new Date(START+'T00:00:00').getTime(); if(!(ms>0))ms=0;
-    var d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);
-    document.getElementById('days').textContent=d;
-    document.getElementById('live').textContent='و'+h+' ساعة و'+m+' دقيقة';
+    var ms = Date.now() - new Date(START + 'T00:00:00').getTime();
+    if (!(ms > 0)) ms = 0;
+    var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    setOdo(d);
+    var l = document.getElementById('odolbl');
+    if (l) l.textContent = 'يوم مع بعض · و ' + h + ' ساعة و ' + m + ' دقيقة';
   }
-  setInterval(tick,30000);
-  ['dbox1','dbox2','dbox3'].forEach(function(id){
-    var box=document.getElementById(id); if(!box) return;
-    box.querySelector('.front').addEventListener('click',function(){ box.classList.toggle('open'); });
+  tick(); setInterval(tick, 30000);
+
+  /* ---- song ---- */
+  var au = document.getElementById('au'), pb = document.getElementById('pb');
+  pb.addEventListener('click', function(){
+    if (au.paused) { au.play().then(function(){ pb.textContent = '❚❚'; pb.classList.add('on'); }).catch(function(){}); }
+    else { au.pause(); pb.textContent = '▶'; pb.classList.remove('on'); }
   });
+  au.addEventListener('ended', function(){ pb.textContent = '▶'; pb.classList.remove('on'); });
+
+  /* ---- reply: emails the answer to the page owner ---- */
   var REPLY_TO = 'https://flowform.to/' + ['abokamalmostafa','555','@gmail','.com'].join('');
-  function sendReply(v, btn){
-    var note = btn.parentNode.querySelector('small, .note'), old = btn.textContent;
+  document.getElementById('ansBtn').addEventListener('click', function(){
+    var btn = this, old = btn.textContent;
+    var v = (document.getElementById('ans').value || '').trim();
+    if (!v) { document.getElementById('ans').focus(); return; }
     var fd = new URLSearchParams();
     fd.set('_subject', 'رد على صفحة ' + CODE + ' — ' + (META.design || ''));
     fd.set('نوع الرسالة: ', 'رد على صفحة');
@@ -178,24 +349,20 @@
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
     fd.set('_gotcha', '');
     btn.disabled = true; btn.textContent = 'بنبعت…';
-    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: fd.toString(), redirect:'manual' })
+    fetch(REPLY_TO, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body: fd.toString(), redirect:'manual' })
       .then(function(r){
         if (r.type === 'opaqueredirect' || r.ok || (r.status >= 300 && r.status < 400)) {
           btn.textContent = 'اتبعت ✓';
           document.getElementById('ans').value = '';
           document.getElementById('ans').placeholder = 'وصل ردك ✓';
-          if (note) note.textContent = 'وصل الرد ✓';
+          document.getElementById('note').textContent = 'وصل الرد ✓';
         } else { throw new Error('status ' + r.status); }
       })
       .catch(function(){
         btn.disabled = false; btn.textContent = old;
-        if (note) note.textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
+        document.getElementById('note').textContent = 'مش عارفين نبعت دلوقتي — جرّب تاني';
       });
-  }
-  document.getElementById('ansBtn').addEventListener('click', function(){
-    var v = (document.getElementById('ans').value || '').trim();
-    if (!v) { document.getElementById('ans').focus(); return; }
-    sendReply(v, this);
   });
 })();
 </script>

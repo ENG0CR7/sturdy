@@ -83,9 +83,8 @@ body{
   padding:4px 11px;flex:0 0 auto;background:#fffdf6}
 .crease .ch{font-style:normal;font-size:9px;color:#b09a7c;transition:transform .35s}
 .fold.open .crease .ch{transform:rotate(180deg)}
-.fold .in{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.3,.9,.2,1)}
-.fold.open .in{grid-template-rows:1fr}
-.fold .in>div{overflow:hidden}
+.fold .in{max-height:0;overflow:hidden;transition:max-height .65s cubic-bezier(.3,.9,.2,1)}
+.fold.open .in{max-height:1200px}
 .fold .in .fbody{opacity:0;transform:translateY(-6px);transition:opacity .4s ease .15s,transform .45s ease .15s}
 .fold.open .in .fbody{opacity:1;transform:none}
 .to{font:700 27px/1.5 'Amiri',Georgia,serif;margin:0 0 6px;color:var(--ink);text-align:center}
@@ -180,7 +179,7 @@ body{
     <div class="sheet">
       <section class="fold f1 open">
         <div class="in"><div class="fbody">
-          <p class="to">إلى <em class="nm">سارة</em></p>
+          <p class="to">إلى <em class="nm">اسمها</em></p>
           <p class="msg">كل سنة وانتوا مع بعض، وكل يوم بيزيد حبي ليك.</p>
         </div></div>
       </section>
@@ -238,7 +237,7 @@ body{
   'use strict';
   var CODE = '4729';
   var START = '2023-05-14';
-  var META={"design":"مظروف","to":"سارة","from":"","phone":""};
+  var META={"design":"مظروف","to":"اسمها","from":"","phone":""};
   var gate = document.getElementById('gate');
   var pw = document.getElementById('pw');
   var err = document.getElementById('err');
@@ -265,16 +264,29 @@ body{
 
   document.getElementById('go').addEventListener('click', check);
 
+  function setOpen(sec, on){
+    var inner = sec.querySelector('.in');
+    if (on) {
+      sec.classList.add('open');
+      inner.style.maxHeight = inner.scrollHeight + 'px';
+      setTimeout(function(){ if (sec.classList.contains('open')) inner.style.maxHeight = 'none'; }, 750);
+    } else {
+      inner.style.maxHeight = inner.scrollHeight + 'px';
+      requestAnimationFrame(function(){ sec.classList.remove('open'); inner.style.maxHeight = '0px'; });
+    }
+  }
   Array.prototype.forEach.call(document.querySelectorAll('.crease'), function(btn){
     btn.addEventListener('click', function(){
       var sec = document.getElementById(btn.getAttribute('data-fold'));
-      var on = sec.classList.toggle('open');
+      var on = !sec.classList.contains('open');
+      setOpen(sec, on);
       btn.querySelector('b').textContent = on ? 'اقفل' : 'افتح';
       if (on && btn.getAttribute('data-fold') === 'fold3') {
         document.getElementById('recv').classList.add('land');
       }
     });
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.fold.open .in'), function(el){ el.style.maxHeight = 'none'; });
   pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
 
   function tick(){
