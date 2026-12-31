@@ -342,10 +342,10 @@ travels into the order, the reply email and the built page:
 `offer.json` at the repo root is the whole mechanism — one file, no server:
 
 ```json
-{"label":"أول ٥ طلبات — أي تصميم مجاني","sub":"أي تصميم من التسعة، البريميوم كمان","total":5,"used":0,"active":true}
+{"label":"أول 5 طلبات — أي تصميم مجاني","sub":"أي تصميم من التسعة، البريميوم كمان","total":5,"used":0,"active":true}
 ```
 
-- `gallery/index.html` fetches it and shows the banner with «فاضل N طلبات مجانية». When `used >= total`, or
+- `gallery/index.html` fetches it and shows the banner with «فاضل N طلبات مجانية» — the count in Latin digits on purpose (the Arabic ٥ reads as 0). When `used >= total`, or
   `active` is false, the banner does not render at all.
 - `editor.js` fetches the same file. While the offer is live the payment block is hidden, the amount
   reads «مجاني — العرض ساري», the button reads «ابعت الطلب — مجاني», and the order email carries
