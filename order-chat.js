@@ -10,7 +10,7 @@
   /* Transfer-screenshot upload. Set endpoint to a free anonymous host that expires files on its
      own (uguu.se style, no account). While it is empty the chat skips the upload step and the
      order email carries no screenshot line. */
-  var UPLOAD = { endpoint: '', field: 'files[]', ttl: '' };
+  var UPLOAD = { endpoint: 'https://qu.ax/upload', field: 'files[]', expiry: '1', ttl: '24h' };
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -349,6 +349,7 @@
   function uploadImage(file) {
     var body = new FormData();
     body.append(UPLOAD.field, file, file.name || 'transfer.png');
+    if (UPLOAD.expiry) body.append('expiry', UPLOAD.expiry);
     return fetch(UPLOAD.endpoint, { method: 'POST', body: body })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) {
