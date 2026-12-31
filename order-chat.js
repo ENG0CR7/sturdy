@@ -9,7 +9,11 @@
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
-  var PACKAGES = ['أساسي — ١٥٠ جنيه', 'مميز — ٢٠٠ جنيه', 'بريميوم — ٣٠٠ جنيه'];
+  var PACKAGES = [
+    'أساسي — ١٥٠ جنيه — من غير أي تعديل',
+    'مميز — ٢٠٠ جنيه — تعديل مجاني لمدة ٣ أيام',
+    'بريميوم — ٣٠٠ جنيه — تسليم في ساعة، ولينك باسمه'
+  ];
 
   var PAGE_URL = location.origin + location.pathname;
 
@@ -110,19 +114,25 @@
     }
     setStep(1);
 
+    await bot('اختار الباقة الأول 👇 كل باقة واللي فيها:');
+    do {
+      answers.package = await askChoice(PACKAGES);
+    } while (PACKAGES.indexOf(answers.package) < 0);
+    setStep(2);
+
     await bot('الصفحة لمين؟ اكتب اسم اللي بتحبه 💛');
     do {
       answers.name = (await askText({ placeholder: 'مثلاً: سارة' })).trim();
       if (answers.name.length < 2) await reject('اكتب الاسم من فضلك');
     } while (answers.name.length < 2);
-    setStep(2);
+    setStep(3);
 
     await bot('اكتب الرسالة اللي عايزها على الصفحة. خد وقتك، دي أهم خطوة.');
     do {
       answers.message = (await askText({ placeholder: 'اكتب رسالتك هنا…', multiline: true })).trim();
       if (answers.message.length < 10) await reject('اكتب الرسالة كاملة (١٠ حروف على الأقل)');
     } while (answers.message.length < 10);
-    setStep(3);
+    setStep(4);
 
     await bot('المناسبة إيه؟');
     answers.occasion = await askChoice(OCCASIONS.concat(['حاجة تانية']));
@@ -130,12 +140,6 @@
       await bot('اكتب المناسبة');
       answers.occasion = (await askText({ placeholder: 'مثلاً: عيد جوازنا' })).trim() || 'مناسبة خاصة';
     }
-    setStep(4);
-
-    await bot('اختار الباقة 👇');
-    do {
-      answers.package = await askChoice(PACKAGES);
-    } while (PACKAGES.indexOf(answers.package) < 0);
     setStep(5);
 
     await bot('أرد عليك فين؟');
@@ -316,14 +320,14 @@
     finished = true;
 
     if (ok) {
+      showPayment();
       await bot('تم استلام طلبك ✓');
       await bot('فريق ENG. MOHAREB هيرد عليك على ' + answers.contact + ' في أقرب وقت. لو حابب تضيف حاجة، ابعتها في نفس المحادثة.');
-      showPayment();
       var note = el('div', 'oc-note', 'شكراً لثقتك 💛');
       logBox.appendChild(note); scrollDown();
       field.value = ''; field.style.height = '';
       field.disabled = true; sendBtn.disabled = true; field.placeholder = 'تم إرسال طلبك';
-      setStep(5);
+      setStep(6);
     } else {
       await bot('معلش، مافيش اتصال بالنت دلوقتي. طلبك جاهز — ابعته بالإيميل من اللينك ده:');
       var p = el('div', 'oc-msg oc-bot');
