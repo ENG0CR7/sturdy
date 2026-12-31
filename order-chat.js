@@ -7,6 +7,10 @@
   var MAILTO   = ['abokamalmostafa', '555', '@gmail', '.com'].join('');
   var PAY_NUMBER = '01159691190';
   var PAY_WA = '201159691190';
+  /* Transfer-screenshot upload. Set endpoint to a free anonymous host that expires files on its
+     own (uguu.se style, no account). While it is empty the chat skips the upload step and the
+     order email carries no screenshot line. */
+  var UPLOAD = { endpoint: '', field: 'files[]', ttl: '' };
 
   var DESIGNS = ['وردي دافي','نص الليل','تحت القمر','قبل ما تنامي','أمنية ونجمة','ليلة مطر','صباح الخير','أول مرة','مودرن هادي','ورق مجلة','غلاف مجلة','خطة مرتبة','تذكرتين','دفتر صغير','١٦٠ حرف','أيام الكاسيت'];
   var OCCASIONS = ['عيد ميلاد','ذكرى','عيد حب','خطوبة أو جواز','من غير مناسبة'];
@@ -40,7 +44,7 @@
   var PAGE_URL = location.origin + location.pathname;
 
   var overlay, sheet, logBox, chipsBox, form, field, sendBtn, closeBtn, dots;
-  var answers = { design: '', name: '', message: '', occasion: '', package: '', replyTo: '', code: '' };
+  var answers = { design: '', name: '', message: '', occasion: '', package: '', replyTo: '', code: '', receipt: '' };
   var pending = null;      // {resolve, kind, opts}
   var busy = false, finished = false, built = false;
 
@@ -222,7 +226,7 @@
       });
       again.addEventListener('click', function () {
         card.removeChild(actions);
-        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.replyTo = ''; answers.code = '';
+        answers.name = ''; answers.message = ''; answers.occasion = ''; answers.package = ''; answers.replyTo = ''; answers.code = ''; answers.receipt = '';
         logBox.removeChild(card);
         resolve('edit');
       });
@@ -240,6 +244,7 @@
       'المناسبة: ' + answers.occasion,
       'الباقة: ' + answers.package,
       (answers.replyTo ? 'للرد: ' + answers.replyTo : null),
+      (answers.receipt ? 'صورة التحويل: ' + answers.receipt : null),
       'لينك الصفحة: ' + pageLink(),
       'صفحة الطلب: ' + PAGE_URL
     ].filter(Boolean).join('\n');
@@ -341,6 +346,63 @@
     logBox.appendChild(box); scrollDown();
   }
 
+  function uploadImage(file) {
+    var body = new FormData();
+    body.append(UPLOAD.field, file, file.name || 'transfer.png');
+    return fetch(UPLOAD.endpoint, { method: 'POST', body: body })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        t = (t || '').trim();
+        if (/^https?:\/\/\S+$/.test(t)) return t;
+        try {
+          var j = JSON.parse(t);
+          if (j && j.files && j.files[0] && j.files[0].url) return j.files[0].url;
+          if (j && j.url) return j.url;
+        } catch (e) {}
+        return '';
+      })
+      .catch(function () { return ''; });
+  }
+
+  async function askUpload() {
+    if (!UPLOAD.endpoint) return;
+    await bot('ارفع صورة التحويل 👇');
+    answers.receipt = await new Promise(function (resolve) {
+      var wrap = el('div', 'oc-upload');
+      var input = document.createElement('input');
+      input.type = 'file'; input.accept = 'image/*'; input.className = 'oc-file';
+      var go = el('button', 'oc-copy oc-pay-mail', 'ارفع الصورة');
+      go.type = 'button';
+      var skip = el('button', 'oc-copy', 'كمّل من غير الصورة');
+      skip.type = 'button';
+      var status = el('div', 'oc-pay-note', '');
+      wrap.appendChild(input); wrap.appendChild(go); wrap.appendChild(skip); wrap.appendChild(status);
+      logBox.appendChild(wrap); scrollDown();
+
+      go.addEventListener('click', function () {
+        if (!input.files || !input.files[0]) { status.textContent = 'اختار الصورة الأول'; return; }
+        go.disabled = true; skip.disabled = true;
+        status.textContent = 'بنرفع الصورة…';
+        uploadImage(input.files[0]).then(function (url) {
+          if (url) {
+            status.textContent = 'وصلت الصورة ✓';
+            wrap.parentNode && wrap.parentNode.removeChild(wrap);
+            resolve(url);
+          } else {
+            status.textContent = 'الصورة مش رضيت تترفع. جرّب تاني، أو كمّل واكتب الكود في الملاحظات.';
+            go.disabled = false; skip.disabled = false;
+          }
+        });
+      });
+      skip.addEventListener('click', function () {
+        wrap.parentNode && wrap.parentNode.removeChild(wrap);
+        resolve('');
+      });
+    });
+    if (answers.receipt) await bot('وصلت صورة التحويل ✓');
+    else await bot('صورة التحويل مش اترفعت. اكتب كود الطلب (' + answers.code + ') في خانة الملاحظات في التحويل عشان نعرف طلبك.');
+  }
+
   async function submit() {
     if (!answers.code) answers.code = makeCode();
     if (!pkgOf(answers.package)) {
@@ -350,6 +412,7 @@
       } while (!pkgOf(answers.package));
     }
     showPayment();
+    await askUpload();
 
     var fd = new URLSearchParams();
     fd.set('_subject', 'طلب جديد — ' + answers.design + ' — ' + answers.name);
@@ -361,6 +424,7 @@
     fd.set('المناسبة: ', answers.occasion);
     fd.set('الباقة: ', answers.package);
     if (answers.replyTo) fd.set('للرد: ', answers.replyTo);
+    if (answers.receipt) fd.set('صورة التحويل: ', answers.receipt);
     fd.set('لينك الصفحة: ', pageLink());
     fd.set('صفحة الطلب: ', PAGE_URL);
     fd.set('الوقت: ', new Date().toLocaleString('ar-EG'));
@@ -519,7 +583,7 @@
     if (!logBox.childNodes.length || finished) {
       logBox.innerHTML = '';
       chipsBox.innerHTML = '';
-      answers.name = answers.message = answers.occasion = answers.package = answers.replyTo = answers.code = '';
+      answers.name = answers.message = answers.occasion = answers.package = answers.replyTo = answers.code = answers.receipt = '';
       finished = false;
       setStep(0);
       start();
