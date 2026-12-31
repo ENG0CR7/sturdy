@@ -35,9 +35,16 @@
     var left = (o.total||0) - (o.used||0);
     if (!o.active || left <= 0) return;
     OFFER = o;
-    var el = document.getElementById('mhOffer');
-    if (el) { el.style.display='block'; el.textContent = o.label + ' · فاضل ' + left + ' طلبات'; }
+    paintOffer();
   }).catch(function(){});
+  function paintOffer(){
+    var el = document.getElementById('mhOffer');
+    if (!el) return;
+    if (!OFFER) { el.style.display='none'; return; }
+    var left = (OFFER.total||0) - (OFFER.used||0);
+    el.style.display='block';
+    el.textContent = OFFER.label + ' · فاضل ' + left + ' طلبات';
+  }
   var st = { design:'', pkg:'', from:'', name:'', message:'', ask:'', occasion:'', start:'', song:null, photos:[], style:'a', receipt:'', code:'', replyTo:'', pageCode:'' };
   var root = null;
 
@@ -393,6 +400,7 @@
     return errs;
   }
   function openPayment(){
+    paintOffer();
     var errs = validate();
     if (errs.length) { alert(errs.join('\n')); return; }
     sparkle(this);
