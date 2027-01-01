@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ENG. MOHAREB — التصميمات</title>
-<meta name="description" content="ست تصاميم لصفحة رسالة مخصوصة: اختار الشكل اللي يشبهكم. ENG. MOHAREB">
+<meta name="description" content="9 تصاميم لصفحة رسالة مخصوصة: اختار الشكل اللي يشبهكم. ENG. MOHAREB">
 <meta name="theme-color" content="#0a1024">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,7 +260,7 @@
 
   <header>
     <div class="brand">ENG. MOHAREB</div>
-    <h1>صفحة <em>باسم اللي بتحبه</em></h1>
+    <h1><b id="dcount">9</b> تصميمات، وصفحة واحدة <em>باسم اللي بتحبه</em></h1>
     <p class="sub">رسالة وأغنية وصور في صفحة واحدة، مقفولة بكود سري — وبتوصلها لينك على واتساب.</p>
     <div class="pricebar"><span class="from">من</span> <b>١٠٠</b> جنيه <span>خصم على التصميمات التسعة</span></div>
     <div class="cta-top"><a class="cta" href="#designs">اختار تصميمك ↓</a></div>
@@ -464,6 +464,12 @@
   <div class="foot">ENG. MOHAREB</div>
 </div>
 <script>
+/* the header counts the cards that are really on the page */
+(function(){
+  var n=document.querySelectorAll('.grid .card').length, el=document.getElementById('dcount');
+  if(el && n) el.textContent=n;
+})();
+
 /* the offer lives in /offer.json so it can be closed from one place */
 fetch('../offer.json', {cache:'no-store'}).then(function(r){ return r.json() }).then(function(o){
   var left = (o.total||0) - (o.used||0);
