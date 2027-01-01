@@ -148,6 +148,18 @@
   .inside2{text-align:center;font-size:.88rem;line-height:1.9;color:#7b6a5c;margin:10px auto 0;max-width:26em}
 
 
+  .cbox{display:flex;flex-direction:column;gap:8px}
+  .cbox>.card{flex:1}
+  .wa-order{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:9px 10px;border-radius:11px;text-decoration:none;
+    background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.42);
+    color:#0b3d24;font-family:var(--font);font-size:.76rem;font-weight:700;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .wa-order svg{width:15px;height:15px;fill:#128c4a;flex:0 0 auto}
+  .wa-order:active{transform:scale(.985)}
+  @media (hover:hover){ .wa-order:hover{background:rgba(37,211,102,.24);border-color:rgba(37,211,102,.7)} }
   .cta-wrap{margin-top:26px;text-align:center}
   .cta{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -256,12 +268,13 @@
 
   <ol class="steps">
     <li><b>١</b><span>اختار التصميم</span></li>
-    <li><b>٢</b><span>اكتب الاسم والرسالة</span></li>
-    <li><b>٣</b><span>ادفع واستلم اللينك</span></li>
+    <li><b>٢</b><span>ابعتهولنا واتساب</span></li>
+    <li><b>٣</b><span>إحنا نعمل الصفحة ونبعتهالك</span></li>
   </ol>
 
   <h2 class="designs" id="designs">التصاميم</h2>
   <div class="grid">
+      <div class="cbox">
       <a class="card" href="../d/makhtoum/" data-design="ظرف مختوم" aria-label="ظرف مختوم — شوف التصميم">
         <div class="pv" style="--pbg:#e7d7bd;--pac:#a8402f;--ptx:#3b2b1a;--pfont:'Tajawal',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -278,6 +291,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%B8%D8%B1%D9%81%20%D9%85%D8%AE%D8%AA%D9%88%D9%85%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/moqfal/" data-design="درج مقفول" aria-label="درج مقفول — شوف التصميم">
         <div class="pv" style="--pbg:#130b08;--pac:#d8b45a;--ptx:#efe0c6;--pfont:'Tajawal',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -294,6 +310,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%AF%D8%B1%D8%AC%20%D9%85%D9%82%D9%81%D9%88%D9%84%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card premium" href="../d/hikayatna-asl/" data-design="حكايتنا" aria-label="حكايتنا — شوف التصميم">
         <div class="pv" style="--pbg:#0b0a0c;--pac:#ff3b63;--ptx:#ffd6de;--pfont:'Cairo',sans-serif;--prad:26px"><span class="badge">بريميوم</span>
           <div class="pv-card">
@@ -310,6 +329,9 @@
           <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%AD%D9%83%D8%A7%D9%8A%D8%AA%D9%86%D8%A7%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card premium" href="../d/khasa/" data-design="رسالة خاصة" aria-label="رسالة خاصة — شوف التصميم">
         <div class="pv" style="--pbg:#fbeeec;--pac:#7b1e2b;--ptx:#7b1e2b;--pfont:'Tajawal',sans-serif;--prad:26px"><span class="badge">بريميوم</span>
           <div class="pv-card">
@@ -326,6 +348,9 @@
           <span class="pr"><s>٢٠٠</s> <b>١٥٠</b> جنيه <i>خصم ٢٥٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%AE%D8%A7%D8%B5%D8%A9%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/setara/" data-design="ستارة" aria-label="ستارة — شوف التصميم">
         <div class="pv" style="--pbg:#5c0f1b;--pac:#e2b757;--ptx:#fbf3e4;--pfont:'Amiri',Georgia,serif;--prad:26px">
           <div class="pv-card">
@@ -342,6 +367,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/tazkara/" data-design="تذكرة" aria-label="تذكرة — شوف التصميم">
         <div class="pv" style="--pbg:#101a33;--pac:#c8402f;--ptx:#f6efdd;--pfont:'Tajawal',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -358,6 +386,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%AA%D8%B0%D9%83%D8%B1%D8%A9%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/fanoos/" data-design="فانوس" aria-label="فانوس — شوف التصميم">
         <div class="pv" style="--pbg:#06222b;--pac:#f2b544;--ptx:#f4e9cf;--pfont:'Cairo',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -374,6 +405,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D9%81%D8%A7%D9%86%D9%88%D8%B3%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/kasit/" data-design="كاسيت" aria-label="كاسيت — شوف التصميم">
         <div class="pv" style="--pbg:#1b1f24;--pac:#ff7a2f;--ptx:#f2f0eb;--pfont:'Reem Kufi',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -390,6 +424,9 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D9%83%D8%A7%D8%B3%D9%8A%D8%AA%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
+      <div class="cbox">
       <a class="card" href="../d/rasala-hob/" data-design="رسالة حب" aria-label="رسالة حب — شوف التصميم">
         <div class="pv" style="--pbg:#231f26;--pac:#e0bac6;--ptx:#ede7e3;--pfont:'Cairo',sans-serif;--prad:26px">
           <div class="pv-card">
@@ -406,6 +443,8 @@
           <span class="pr"><s>١٥٠</s> <b>١٠٠</b> جنيه <i>خصم ٣٣٪</i></span>
         </div>
       </a>
+      <a class="wa-order" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%C2%AB%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D8%AD%D8%A8%C2%BB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>كلّمنا على واتساب</a>
+      </div>
 
   </div>
 
@@ -413,9 +452,7 @@
   <p class="inside2">الرد على سؤالك بيوصلنا وإحنا نبعتهولك على واتساب.</p>
 
   <div class="cta-wrap">
-    <button type="button" class="cta oc-cta" data-edit-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.4 3 10.6c0 2.3 1.2 4.4 3.2 5.8-.2 1.2-.8 2.4-1.7 3.3-.2.2 0 .6.3.6 2.1-.2 3.8-1 4.9-1.8 1 .3 2 .4 3.3.4 5.1 0 9-3.4 9-7.6S17.1 3 12 3z"/></svg>
-      اطلب من هنا — من ١٠٠ جنيه
-    </button>
+    <a class="cta oc-cta" href="https://wa.me/201558435174?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20ENG.%20MOHAREB%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2zm5.5 12.4c-.3-.2-1.7-.9-2-1s-.5-.1-.7.2-.8 1-.9 1.2-.3.2-.6.1c-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2s0-.3.1-.5l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 1.8.7 2.5.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.3-.6-.4z"/></svg>اطلب على واتساب — من ١٠٠ جنيه</a>
     <nav class="soc" aria-label="حسابات ENG. MOHAREB">
       <a class="soc-a" href="https://www.tiktok.com/@moharebcr7" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3h-2.6v11.4a2.5 2.5 0 1 1-2.1-2.5V9.2a5.1 5.1 0 1 0 4.7 5.1V9.1a6.2 6.2 0 0 0 3.5 1.1V7.6a3.6 3.6 0 0 1-3.5-3.6V3z"/></svg></a>
       <a class="soc-a" href="https://www.facebook.com/profile.php?id=61598010910383" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.3h2.5l.4-2.9h-2.9V9c0-.8.2-1.4 1.5-1.4h1.5V5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.1H8v2.9h2.4V21h3.1z"/></svg></a>
@@ -426,7 +463,6 @@
   <p class="note">التصميمات اللي فوق نماذج للشكل — الصفحة النهائية بتتعمل باسمكم وبرسالتكم إنتو، ومحدش يشوفها غيركم.</p>
   <div class="foot">ENG. MOHAREB</div>
 </div>
-<script src="../editor.js?v=21" defer></script>
 <script>
 /* the offer lives in /offer.json so it can be closed from one place */
 fetch('../offer.json', {cache:'no-store'}).then(function(r){ return r.json() }).then(function(o){
